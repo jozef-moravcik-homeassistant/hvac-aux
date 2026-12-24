@@ -1,0 +1,44 @@
+# Integration for AUX HVAC Devices
+# Author: Jozef Moravcik
+# email: jozef.moravcik@moravcik.eu
+
+type: entities
+title: Settings - Cooling mode
+grid_options:
+  columns: 24
+  rows: auto
+show_header_toggle: false
+entities:
+  - entity: switch.hvac_aux_1_cool_mode_on_off
+    name:
+      type: entity
+  - entity: number.hvac_aux_1_tao_cmax
+    name:
+      type: entity
+  - entity: number.hvac_aux_1_tao_cmin
+    name:
+      type: entity
+  - entity: number.hvac_aux_1_tsetac_c1
+    name:
+      type: entity
+  - entity: number.hvac_aux_1_tsetac_c2
+    name:
+      type: entity
+  - entity: number.hvac_aux_1_tao_c1
+    name:
+      type: entity
+  - entity: number.hvac_aux_1_tao_c2
+    name:
+      type: entity
+  - entity: number.hvac_aux_1_dtsc_off
+    name:
+      type: entity
+  - entity: number.hvac_aux_1_dtsc_on
+    name:
+      type: entity
+  - entity: select.hvac_aux_1_c_emission_1
+    name:
+      type: entity
+  - entity: select.hvac_aux_1_c_emission_2
+    name:
+      type: entity

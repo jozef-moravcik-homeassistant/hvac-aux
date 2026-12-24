@@ -1,0 +1,27 @@
+# Integration for AUX HVAC Devices
+# Author: Jozef Moravcik
+# email: jozef.moravcik@moravcik.eu
+
+type: entities
+title: Heat pump control
+grid_options:
+  rows: auto
+  columns: 24
+show_header_toggle: false
+state_color: false
+entities:
+  - entity: number.hvac_aux_1_temperature_setpoint
+    name:
+      type: entity
+  - entity: switch.hvac_aux_1_on_off
+    name:
+      type: entity
+  - entity: select.hvac_aux_1_indoor_unit_operating_mode
+    name:
+      type: entity
+  - entity: select.hvac_aux_1_silent_mode
+    name:
+      type: entity
+  - entity: number.hvac_aux_1_power_input_setting
+    name:
+      type: entity

@@ -1,0 +1,44 @@
+# Integration for AUX HVAC Devices
+# Author: Jozef Moravcik
+# email: jozef.moravcik@moravcik.eu
+
+type: entities
+title: Settings - Heating mode
+grid_options:
+  columns: 24
+  rows: auto
+show_header_toggle: false
+entities:
+  - entity: switch.hvac_aux_1_heat_mode_on_off
+    name:
+      type: entity
+  - entity: number.hvac_aux_1_tao_hmax
+    name:
+      type: entity
+  - entity: number.hvac_aux_1_tao_hmin
+    name:
+      type: entity
+  - entity: number.hvac_aux_1_tsetac_h1
+    name:
+      type: entity
+  - entity: number.hvac_aux_1_tsetac_h2
+    name:
+      type: entity
+  - entity: number.hvac_aux_1_tao_h1
+    name:
+      type: entity
+  - entity: number.hvac_aux_1_tao_h2
+    name:
+      type: entity
+  - entity: number.hvac_aux_1_dtsh_off
+    name:
+      type: entity
+  - entity: number.hvac_aux_1_dtsh_on
+    name:
+      type: entity
+  - entity: select.hvac_aux_1_h_emission_1
+    name:
+      type: entity
+  - entity: select.hvac_aux_1_h_emission_2
+    name:
+      type: entity

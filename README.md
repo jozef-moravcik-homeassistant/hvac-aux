@@ -202,24 +202,26 @@ The setting **RTU over TCP/UDP** must be the *opposite* of the conversion settin
 
 The following pictures show an example dashboard in Home Assistant. They were taken with a heat pump simulator, so the values are only illustrative.
 
+The code of each card is linked below its picture. To use it:
+
+1. Open your dashboard, click **Edit** (✏️) and then **+ Add card** → **Manual**
+2. Paste the content of the file and save the card
+
+> ℹ️ The blue headers in the pictures are additional styling of the example dashboard and are not part of the code.
+
+> 💡 The number in the entity IDs (`hvac_aux_1_...`) is the number of the device. Change it if you want to show another device.
+
 ### Control
 
 ![Card: Heat pump control](docs/images/card_control.png)
 
-```yaml
-type: entities
-title: Heat pump control
-entities:
-  - entity: number.hvac_aux_1_temperature_setpoint
-  - entity: switch.hvac_aux_1_on_off
-  - entity: select.hvac_aux_1_indoor_unit_operating_mode
-  - entity: select.hvac_aux_1_silent_mode
-  - entity: number.hvac_aux_1_power_input_setting
-```
+📄 Code of this card: [card_control.yaml](docs/card_control.yaml)
 
 ### Sensors
 
 ![Card: Heat pump sensors](docs/images/card_sensors.png)
+
+📄 Code of this card: [card_sensors.yaml](docs/card_sensors.yaml)
 
 ### Settings
 
@@ -229,21 +231,31 @@ entities:
 
 ![Card: Settings - DHW mode](docs/images/card_settings_dhw.png)
 
+📄 Code of this card: [card_settings_dhw.yaml](docs/card_settings_dhw.yaml)
+
 **Heating**
 
 ![Card: Settings - Heating mode](docs/images/card_settings_heating.png)
+
+📄 Code of this card: [card_settings_heating.yaml](docs/card_settings_heating.yaml)
 
 **Cooling**
 
 ![Card: Settings - Cooling mode](docs/images/card_settings_cooling.png)
 
+📄 Code of this card: [card_settings_cooling.yaml](docs/card_settings_cooling.yaml)
+
 **Automatic mode**
 
 ![Card: Settings - Automatic mode](docs/images/card_settings_automatic.png)
 
+📄 Code of this card: [card_settings_automatic.yaml](docs/card_settings_automatic.yaml)
+
 **Other parameters**
 
 ![Card: Settings - Other parameters](docs/images/card_settings_other.png)
+
+📄 Code of this card: [card_settings_other.yaml](docs/card_settings_other.yaml)
 
 > ℹ️ The two circulation pump intervals are read only: the controller of the heat pump froze when they were written.
 
@@ -282,23 +294,7 @@ The final COP of each day is stored in the long-term statistics, so it can be sh
 
 ![Card: COP by day](docs/images/card_cop_by_day.png)
 
-```yaml
-type: statistics-graph
-title: COP by day
-chart_type: bar
-period: day
-days_to_show: 30
-stat_types:
-  - mean
-min_y_axis: 0
-entities:
-  - entity: hvac_aux:hvac_aux_1_heating_cop
-    name: Heating
-    color: "#e8590c"
-  - entity: hvac_aux:hvac_aux_1_cooling_cop
-    name: Cooling
-    color: "#0298d1"
-```
+📄 Code of this card: [card_cop_by_day.yaml](docs/card_cop_by_day.yaml)
 
 ### Clock of the heat pump
 

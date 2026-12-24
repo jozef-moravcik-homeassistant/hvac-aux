@@ -1,0 +1,17 @@
+# Integration for AUX HVAC Devices
+# Author: Jozef Moravcik
+# email: jozef.moravcik@moravcik.eu
+
+type: entities
+title: Settings - Automatic mode
+grid_options:
+  columns: 24
+  rows: auto
+show_header_toggle: false
+entities:
+  - entity: number.hvac_aux_1_tao_autocmin
+    name:
+      type: entity
+  - entity: number.hvac_aux_1_tao_autohmax
+    name:
+      type: entity

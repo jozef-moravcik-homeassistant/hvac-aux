@@ -1,0 +1,218 @@
+# Integration for AUX HVAC Devices
+# Author: Jozef Moravcik
+# email: jozef.moravcik@moravcik.eu
+
+type: entities
+title: Heat pump sensors
+grid_options:
+  columns: 24
+  rows: auto
+entities:
+  - type: section
+    label: Operating data
+  - entity: sensor.hvac_aux_1_outdoor_unit_operating_mode
+    name:
+      type: entity
+  - entity: sensor.hvac_aux_1_water_flow
+    name:
+      type: entity
+  - entity: sensor.hvac_aux_1_fan_speed
+    name:
+      type: entity
+  - entity: sensor.hvac_aux_1_target_frequency
+    name:
+      type: entity
+  - entity: sensor.hvac_aux_1_compressor_frequency
+    name:
+      type: entity
+  - entity: sensor.hvac_aux_1_compressor_pressure
+    name:
+      type: entity
+  - entity: binary_sensor.hvac_aux_1_defrost
+    name:
+      type: entity
+  - entity: binary_sensor.hvac_aux_1_plate_e_heater
+    name:
+      type: entity
+  - entity: binary_sensor.hvac_aux_1_et_e_heater
+    name:
+      type: entity
+  - entity: binary_sensor.hvac_aux_1_chassis_heater
+    name:
+      type: entity
+  - entity: sensor.hvac_aux_1_communication_status
+    name:
+      type: entity
+  - type: section
+    label: Energy data
+  - entity: sensor.hvac_aux_1_total_power_consumption_daily
+    name:
+      type: entity
+  - type: divider
+  - entity: sensor.hvac_aux_1_output_heating_power
+    name:
+      type: entity
+  - entity: sensor.hvac_aux_1_output_heating_energy_daily
+    name:
+      type: entity
+  - entity: sensor.hvac_aux_1_heating_cop_daily
+    name:
+      type: entity
+  - type: divider
+  - entity: sensor.hvac_aux_1_output_cooling_power
+    name:
+      type: entity
+  - entity: sensor.hvac_aux_1_output_cooling_energy_daily
+    name:
+      type: entity
+  - entity: sensor.hvac_aux_1_cooling_cop_daily
+    name:
+      type: entity
+  - type: divider
+  - entity: sensor.hvac_aux_1_inverter_input_current
+    name:
+      type: entity
+  - entity: sensor.hvac_aux_1_compressor_current
+    name:
+      type: entity
+  - entity: sensor.hvac_aux_1_dc_bus_voltage
+    name:
+      type: entity
+  - type: section
+    label: Temperature sensors
+  - entity: sensor.hvac_aux_1_two_b
+    name:
+      type: entity
+  - entity: sensor.hvac_aux_1_plate_water_output_temperature
+    name:
+      type: entity
+  - entity: sensor.hvac_aux_1_plate_water_input_temperature
+    name:
+      type: entity
+  - entity: sensor.hvac_aux_1_water_tank_temperature
+    name:
+      type: entity
+  - entity: sensor.hvac_aux_1_buffer_tank_temperature
+    name:
+      type: entity
+  - entity: sensor.hvac_aux_1_plate_fluid_output_temperature
+    name:
+      type: entity
+  - entity: sensor.hvac_aux_1_plate_fluid_input_temperature
+    name:
+      type: entity
+  - entity: sensor.hvac_aux_1_room_temperature
+    name:
+      type: entity
+  - entity: sensor.hvac_aux_1_target_water_temperature
+    name:
+      type: entity
+  - entity: sensor.hvac_aux_1_second_zone_target_water_temperature
+    name:
+      type: entity
+  - entity: sensor.hvac_aux_1_under_floor_heating_inlet_water_temperature
+    name:
+      type: entity
+  - entity: sensor.hvac_aux_1_outdoor_temperature
+    name:
+      type: entity
+  - entity: sensor.hvac_aux_1_outdoor_exchanger_temperature
+    name:
+      type: entity
+  - entity: sensor.hvac_aux_1_suction_temperature
+    name:
+      type: entity
+  - entity: sensor.hvac_aux_1_discharge_temperature
+    name:
+      type: entity
+  - entity: sensor.hvac_aux_1_inverter_module_temperature
+    name:
+      type: entity
+  - entity: sensor.hvac_aux_1_solar_temperature
+    name:
+      type: entity
+  - type: section
+    label: Valves
+  - entity: sensor.hvac_aux_1_expansion_valve
+    name:
+      type: entity
+  - entity: binary_sensor.hvac_aux_1_magnetic_valve_1_1
+    name:
+      type: entity
+  - entity: binary_sensor.hvac_aux_1_magnetic_valve_1_2
+    name:
+      type: entity
+  - entity: binary_sensor.hvac_aux_1_magnetic_valve_2
+    name:
+      type: entity
+  - entity: binary_sensor.hvac_aux_1_magnetic_valve_3_1
+    name:
+      type: entity
+  - entity: binary_sensor.hvac_aux_1_magnetic_valve_3_2
+    name:
+      type: entity
+  - entity: binary_sensor.hvac_aux_1_internal_water_pump
+    name:
+      type: entity
+  - entity: binary_sensor.hvac_aux_1_external_water_pump
+    name:
+      type: entity
+  - type: section
+    label: Circulation pumps
+  - entity: binary_sensor.hvac_aux_1_water_pump_for_dhw
+    name:
+      type: entity
+  - entity: binary_sensor.hvac_aux_1_water_pump_s
+    name:
+      type: entity
+  - entity: binary_sensor.hvac_aux_1_water_pump_flh
+    name:
+      type: entity
+  - type: section
+    label: Heating coils
+  - entity: binary_sensor.hvac_aux_1_pipe_backup_heater
+    name:
+      type: entity
+  - entity: binary_sensor.hvac_aux_1_tank_backup_heater
+    name:
+      type: entity
+  - entity: binary_sensor.hvac_aux_1_pipe_backup_heater_1
+    name:
+      type: entity
+  - entity: binary_sensor.hvac_aux_1_pipe_backup_heater_2
+    name:
+      type: entity
+  - type: section
+    label: Auxiliary heating
+  - entity: binary_sensor.hvac_aux_1_gas
+    name:
+      type: entity
+  - type: section
+    label: Heat pump information
+  - entity: sensor.hvac_aux_1_power_of_outdoor_unit
+    name:
+      type: entity
+  - entity: sensor.hvac_aux_1_odu_error_code
+    name:
+      type: entity
+  - entity: sensor.hvac_aux_1_odu_error
+    name:
+      type: entity
+  - entity: sensor.hvac_aux_1_idu_error_code
+    name:
+      type: entity
+  - entity: sensor.hvac_aux_1_idu_error
+    name:
+      type: entity
+  - entity: sensor.hvac_aux_1_odu_software
+    name:
+      type: entity
+  - entity: sensor.hvac_aux_1_idu_software
+    name:
+      type: entity
+  - entity: sensor.hvac_aux_1_wired_controller_software
+    name:
+      type: entity
+  - entity: sensor.hvac_aux_1_clock_deviation
+    name:
+      type: entity

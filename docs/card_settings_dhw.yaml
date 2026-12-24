@@ -1,0 +1,50 @@
+# Integration for AUX HVAC Devices
+# Author: Jozef Moravcik
+# email: jozef.moravcik@moravcik.eu
+
+type: entities
+title: Settings - DHW mode
+grid_options:
+  columns: 24
+  rows: auto
+show_header_toggle: false
+entities:
+  - entity: switch.hvac_aux_1_dhw_mode_on_off
+    name:
+      type: entity
+  - entity: switch.hvac_aux_1_dhw_desinfect
+    name:
+      type: entity
+  - entity: switch.hvac_aux_1_dhw_priority_on_off
+    name:
+      type: entity
+  - entity: switch.hvac_aux_1_dhw_pump_on_off
+    name:
+      type: entity
+  - entity: number.hvac_aux_1_tao_dhwmax
+    name:
+      type: entity
+  - entity: number.hvac_aux_1_tao_dhwmin
+    name:
+      type: entity
+  - entity: number.hvac_aux_1_twt_di
+    name:
+      type: entity
+  - entity: number.hvac_aux_1_t_tbh_delay
+    name:
+      type: entity
+  - entity: number.hvac_aux_1_t_di_hightemp
+    name:
+      type: entity
+  - entity: number.hvac_aux_1_t_di_max
+    name:
+      type: entity
+  - entity: number.hvac_aux_1_t_dhwhp_restrict
+    name:
+      type: entity
+  - entity: number.hvac_aux_1_t_dhwhp_max
+    name:
+      type: entity
+  - entity: number.hvac_aux_1_dhw_pump_run_time
+    name:
+      type: entity

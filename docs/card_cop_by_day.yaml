@@ -1,0 +1,23 @@
+# Integration for AUX HVAC Devices
+# Author: Jozef Moravcik
+# email: jozef.moravcik@moravcik.eu
+
+type: statistics-graph
+title: COP by day
+chart_type: bar
+period: day
+days_to_show: 30
+stat_types:
+  - mean
+min_y_axis: 0
+grid_options:
+  columns: 24
+  rows: auto
+hide_legend: false
+entities:
+  - entity: hvac_aux:hvac_aux_1_heating_cop
+    name: Heating
+    color: '#e8590c'
+  - entity: hvac_aux:hvac_aux_1_cooling_cop
+    name: Cooling
+    color: '#0298d1'

@@ -1,0 +1,20 @@
+# Integration for AUX HVAC Devices
+# Author: Jozef Moravcik
+# email: jozef.moravcik@moravcik.eu
+
+type: entities
+title: Settings - Other parameters
+grid_options:
+  columns: 24
+  rows: auto
+show_header_toggle: false
+entities:
+  - entity: number.hvac_aux_1_tao_pump_on
+    name:
+      type: entity
+  - entity: sensor.hvac_aux_1_t_pump_on
+    name:
+      type: entity
+  - entity: sensor.hvac_aux_1_t_pump_off
+    name:
+      type: entity
