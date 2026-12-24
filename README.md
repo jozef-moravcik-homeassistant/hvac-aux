@@ -109,6 +109,8 @@ All three models offer the same functions. You can add any number of devices.
 
 ![HVAC AUX integration page](docs/images/integration_page.png)
 
+![HVAC AUX device info](docs/images/device_info.png)
+
 All parameters except the device name can be changed later with the **Configure** button (⚙️) of the device.
 
 ---

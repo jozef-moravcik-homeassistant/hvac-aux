@@ -5,7 +5,7 @@
 """Constants of the HVAC AUX integration."""
 
 DOMAIN = "hvac_aux"
-MANUFACTURER = "AUX"
+MANUFACTURER = "Jozef Moravčík"
 
 # Shown as "Service code", "Modbus register address" and "Access"
 ATTR_SERVICE_CODE = "service_code"
