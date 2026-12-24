@@ -13,6 +13,10 @@ email: jozef.moravcik@moravcik.eu
 
 ---
 
+<p align="center">
+  <img src="docs/images/banner.png" width="567" alt="AUX heat pumps for Home Assistant">
+</p>
+
 ## 📋 Introduction
 
 **HVAC AUX** is a Home Assistant custom integration for **monitoring, control and configuration of AUX heat pumps**. It connects directly to the Modbus line of the unit and makes the whole heat pump available in Home Assistant: its operating data, its control and its service settings.
