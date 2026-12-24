@@ -1,0 +1,641 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Zařízení AUX",
+        "description": "Základní nastavení tepelného čerpadla nebo klimatizace",
+        "data": {
+          "name": "Název zařízení",
+          "model": "Model",
+          "modbus_device_id": "Modbus Device ID"
+        }
+      },
+      "modbus_connection_type": {
+        "title": "Připojení Modbus",
+        "description": "Vyberte typ připojení Modbus",
+        "data": {
+          "modbus_connection_type": "Typ připojení"
+        }
+      },
+      "modbus_existing_node": {
+        "title": "Existující Modbus Node",
+        "description": "Vyberte existující Modbus node definovaný v systému",
+        "data": {
+          "modbus_node_name": "Modbus Node"
+        }
+      },
+      "modbus_usb": {
+        "title": "Modbus – USB port (sériový)",
+        "description": "Nastavení sériového (USB) připojení Modbus",
+        "data": {
+          "port": "USB port (port)",
+          "baudrate": "Přenosová rychlost (baudrate)",
+          "bytesize": "Velikost dat (bytesize)",
+          "stopbits": "Stop bity (stopbits)",
+          "parity": "Parita (parity)",
+          "delay": "Zpoždění v sekundách (delay)",
+          "message_wait_millisecond": "Čekání na zprávu v milisekundách (message_wait_millisecond)",
+          "timeout": "Časový limit v sekundách (timeout)"
+        }
+      },
+      "modbus_tcp": {
+        "title": "Modbus – TCP server",
+        "description": "Nastavení připojení Modbus TCP",
+        "data": {
+          "host": "IP adresa / název hostitele (host)",
+          "port": "Port (port)",
+          "message_wait_millisecond": "Čekání na zprávu v milisekundách (message_wait_millisecond)",
+          "timeout": "Časový limit v sekundách (timeout)",
+          "rtu_conversion": "RTU over TCP/UDP (převodník v transparentním režimu)"
+        },
+        "data_description": {
+          "rtu_conversion": "Zapněte pouze tehdy, má-li převodník vypnutou vlastní konverzi Modbus TCP → RTU (transparentní režim). Pokud převodník převádí Modbus TCP na RTU sám, nechte vypnuté."
+        }
+      },
+      "modbus_udp": {
+        "title": "Modbus – UDP server",
+        "description": "Nastavení připojení Modbus UDP",
+        "data": {
+          "host": "IP adresa / název hostitele (host)",
+          "port": "Port (port)",
+          "message_wait_millisecond": "Čekání na zprávu v milisekundách (message_wait_millisecond)",
+          "timeout": "Časový limit v sekundách (timeout)",
+          "rtu_conversion": "RTU over TCP/UDP (převodník v transparentním režimu)"
+        },
+        "data_description": {
+          "rtu_conversion": "Zapněte pouze tehdy, má-li převodník vypnutou vlastní konverzi Modbus TCP → RTU (transparentní režim). Pokud převodník převádí Modbus TCP na RTU sám, nechte vypnuté."
+        }
+      },
+      "communication": {
+        "title": "Komunikace",
+        "description": "Čtení a zápis údajů",
+        "data": {
+          "interval": "Interval [s]",
+          "write_attempts": "Počet opakování zápisu"
+        },
+        "data_description": {
+          "interval": "Jak často se načítají údaje ze zařízení (5 až 60 s).",
+          "write_attempts": "Kolikrát se zápis zopakuje, než zařízení potvrdí novou hodnotu (5 až 100)."
+        }
+      }
+    },
+    "error": {
+      "no_modbus_nodes": "V systému nebyly nalezeny žádné Modbus nodes. Nejprve definujte alespoň jeden Modbus hub.",
+      "no_serial_ports": "Nebyly nalezeny žádné volné sériové porty. Všechny porty již mohou být používány.",
+      "already_configured": "Toto zařízení (stejné připojení a Device ID) je již nakonfigurováno."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Zařízení AUX",
+        "description": "Základní nastavení tepelného čerpadla nebo klimatizace",
+        "data": {
+          "model": "Model",
+          "modbus_device_id": "Modbus Device ID"
+        }
+      },
+      "modbus_connection_type": {
+        "title": "Připojení Modbus",
+        "description": "Vyberte typ připojení Modbus",
+        "data": {
+          "modbus_connection_type": "Typ připojení"
+        }
+      },
+      "modbus_existing_node": {
+        "title": "Existující Modbus Node",
+        "description": "Vyberte existující Modbus node definovaný v systému",
+        "data": {
+          "modbus_node_name": "Modbus Node"
+        }
+      },
+      "modbus_usb": {
+        "title": "Modbus – USB port (sériový)",
+        "description": "Nastavení sériového (USB) připojení Modbus",
+        "data": {
+          "port": "USB port (port)",
+          "baudrate": "Přenosová rychlost (baudrate)",
+          "bytesize": "Velikost dat (bytesize)",
+          "stopbits": "Stop bity (stopbits)",
+          "parity": "Parita (parity)",
+          "delay": "Zpoždění v sekundách (delay)",
+          "message_wait_millisecond": "Čekání na zprávu v milisekundách (message_wait_millisecond)",
+          "timeout": "Časový limit v sekundách (timeout)"
+        }
+      },
+      "modbus_tcp": {
+        "title": "Modbus – TCP server",
+        "description": "Nastavení připojení Modbus TCP",
+        "data": {
+          "host": "IP adresa / název hostitele (host)",
+          "port": "Port (port)",
+          "message_wait_millisecond": "Čekání na zprávu v milisekundách (message_wait_millisecond)",
+          "timeout": "Časový limit v sekundách (timeout)",
+          "rtu_conversion": "RTU over TCP/UDP (převodník v transparentním režimu)"
+        },
+        "data_description": {
+          "rtu_conversion": "Zapněte pouze tehdy, má-li převodník vypnutou vlastní konverzi Modbus TCP → RTU (transparentní režim). Pokud převodník převádí Modbus TCP na RTU sám, nechte vypnuté."
+        }
+      },
+      "modbus_udp": {
+        "title": "Modbus – UDP server",
+        "description": "Nastavení připojení Modbus UDP",
+        "data": {
+          "host": "IP adresa / název hostitele (host)",
+          "port": "Port (port)",
+          "message_wait_millisecond": "Čekání na zprávu v milisekundách (message_wait_millisecond)",
+          "timeout": "Časový limit v sekundách (timeout)",
+          "rtu_conversion": "RTU over TCP/UDP (převodník v transparentním režimu)"
+        },
+        "data_description": {
+          "rtu_conversion": "Zapněte pouze tehdy, má-li převodník vypnutou vlastní konverzi Modbus TCP → RTU (transparentní režim). Pokud převodník převádí Modbus TCP na RTU sám, nechte vypnuté."
+        }
+      },
+      "communication": {
+        "title": "Komunikace",
+        "description": "Čtení a zápis údajů",
+        "data": {
+          "interval": "Interval [s]",
+          "write_attempts": "Počet opakování zápisu"
+        },
+        "data_description": {
+          "interval": "Jak často se načítají údaje ze zařízení (5 až 60 s).",
+          "write_attempts": "Kolikrát se zápis zopakuje, než zařízení potvrdí novou hodnotu (5 až 100)."
+        }
+      }
+    },
+    "error": {
+      "no_modbus_nodes": "V systému nebyly nalezeny žádné Modbus nodes. Nejprve definujte alespoň jeden Modbus hub.",
+      "no_serial_ports": "Nebyly nalezeny žádné volné sériové porty. Všechny porty již mohou být používány.",
+      "already_configured": "Toto zařízení (stejné připojení a Device ID) je již nakonfigurováno."
+    }
+  },
+  "selector": {
+    "modbus_connection_type": {
+      "options": {
+        "existing_node": "Existující Modbus Node",
+        "usb": "USB port",
+        "tcp": "TCP server",
+        "udp": "UDP server"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "communication_status": {
+        "name": "Stav komunikace",
+        "state": {
+          "0": "Offline",
+          "1": "Online"
+        }
+      },
+      "power_of_outdoor_unit": {
+        "name": "Jmenovitý výkon venkovní jednotky"
+      },
+      "output_heating_power": {
+        "name": "Aktuální topný výkon"
+      },
+      "output_heating_energy_daily": {
+        "name": "Vyrobená tepelná energie - denní"
+      },
+      "output_cooling_power": {
+        "name": "Aktuální chladicí výkon"
+      },
+      "output_cooling_energy_daily": {
+        "name": "Vyrobená chladicí energie - denní"
+      },
+      "heating_cop_daily": {
+        "name": "COP topení - denní"
+      },
+      "cooling_cop_daily": {
+        "name": "COP chlazení - denní"
+      },
+      "outdoor_unit_operating_mode": {
+        "name": "Provozní režim venkovní jednotky",
+        "state": {
+          "stop": "Stop",
+          "cooling": "Chlazení",
+          "heating": "Topení",
+          "dhw": "TUV"
+        }
+      },
+      "compressor_frequency": {
+        "name": "Frekvence kompresoru"
+      },
+      "fan_speed": {
+        "name": "Otáčky ventilátoru"
+      },
+      "expansion_valve": {
+        "name": "Míra otevření expanzního ventilu"
+      },
+      "compressor_current": {
+        "name": "Vstupní proud kompresoru"
+      },
+      "target_frequency": {
+        "name": "Cílová frekvence"
+      },
+      "dc_bus_voltage": {
+        "name": "Napětí DC sběrnice invertoru"
+      },
+      "inverter_input_current": {
+        "name": "Vstupní proud invertoru"
+      },
+      "inverter_module_temperature": {
+        "name": "Teplota modulu invertoru"
+      },
+      "suction_temperature": {
+        "name": "Teplota chladiva na vstupu do kompresoru"
+      },
+      "discharge_temperature": {
+        "name": "Teplota chladiva na výstupu z kompresoru"
+      },
+      "outdoor_exchanger_temperature": {
+        "name": "Teplota venkovního výměníku"
+      },
+      "outdoor_temperature": {
+        "name": "Venkovní teplota"
+      },
+      "compressor_pressure": {
+        "name": "Tlak chladiva v kompresorovém okruhu"
+      },
+      "two_b": {
+        "name": "Teplota vody na konečném výstupu (za topnou spirálou)"
+      },
+      "plate_water_input_temperature": {
+        "name": "Teplota vody na vstupu do výměníku"
+      },
+      "plate_water_output_temperature": {
+        "name": "Teplota vody na výstupu z výměníku"
+      },
+      "water_tank_temperature": {
+        "name": "Teplota vody v zásobníku TUV"
+      },
+      "plate_fluid_output_temperature": {
+        "name": "Teplota chladiva na výstupu z výměníku"
+      },
+      "plate_fluid_input_temperature": {
+        "name": "Teplota chladiva na vstupu do výměníku"
+      },
+      "room_temperature": {
+        "name": "Pokojová teplota"
+      },
+      "odu_error_code": {
+        "name": "Chybový kód venkovní jednotky"
+      },
+      "idu_error_code": {
+        "name": "Chybový kód vnitřní jednotky"
+      },
+      "odu_error": {
+        "name": "Porucha venkovní jednotky",
+        "state": {
+          "no_error": "Bez poruchy",
+          "forced_operation": "Nucený provoz nebo provoz s pevnou frekvencí",
+          "module_protection": "Ochrana výkonového modulu nebo chyba měření fázového proudu kompresoru",
+          "driver_hardware": "Hardwarová ochrana pohonu kompresoru nebo porucha jeho paměti EEPROM",
+          "driver_software_protection": "Softwarová ochrana modulu pohonu",
+          "overcurrent": "Nadproudová ochrana",
+          "ac_voltage": "Ochrana proti přepětí nebo podpětí v síti",
+          "module_temperature_sensor": "Porucha snímače teploty modulu IPM/PFC",
+          "module_overheat": "Ochrana modulu IPM/PFC proti přehřátí",
+          "fan": "Porucha DC ventilátoru venkovní jednotky",
+          "compressor_start": "Porucha rozběhu nebo ztráta synchronizace kompresoru",
+          "pfc": "Ochrana PFC nebo chyba předpětí PFC",
+          "high_pressure_switch": "Ochrana – spínač vysokého tlaku",
+          "low_pressure": "Ochrana proti nízkému tlaku",
+          "outdoor_temperature_sensor": "Porucha snímače venkovní teploty",
+          "defrost_sensor": "Porucha snímače odmrazování venkovní jednotky",
+          "discharge_sensor": "Porucha snímače teploty na výtlaku kompresoru",
+          "suction_sensor": "Porucha snímače teploty nasávaného chladiva",
+          "indoor_unit_communication": "Porucha komunikace mezi venkovní a vnitřní jednotkou",
+          "driver_communication": "Porucha komunikace mezi deskou pohonu a hlavní deskou",
+          "fan_driver_communication": "Porucha komunikace mezi hlavní deskou a modulem pohonu DC ventilátoru",
+          "unit_count": "Nesprávně nastavený počet venkovních jednotek nebo adresa",
+          "eeprom": "Porucha paměti EEPROM nebo nastavení přepínačů hlavní desky",
+          "four_way_valve": "Porucha přepínání čtyřcestného ventilu",
+          "discharge_temperature_high": "Příliš vysoká teplota na výtlaku kompresoru",
+          "high_pressure_sensor": "Porucha snímače vysokého tlaku",
+          "high_pressure": "Ochrana proti vysokému tlaku",
+          "discharge_temperature_low": "Příliš nízká teplota na výtlaku kompresoru"
+        }
+      },
+      "idu_error": {
+        "name": "Porucha vnitřní jednotky",
+        "state": {
+          "no_error": "Bez poruchy",
+          "expansion_board_communication": "Porucha komunikace s rozšiřující deskou",
+          "floor_heating_inlet_sensor": "Porucha snímače teploty vody na vstupu podlahového topení (TWI_FLH)",
+          "solar_sensor": "Porucha snímače teploty soláru (Tsolar)",
+          "final_outlet_sensor": "Porucha snímače teploty vody na konečném výstupu (Two2)",
+          "inlet_sensor": "Porucha snímače teploty vody na vstupu (Twi)",
+          "outlet_sensor": "Porucha snímače teploty vody na výstupu (Two1)",
+          "water_tank_sensor": "Porucha snímače teploty vody v zásobníku TUV (Twt)",
+          "anti_freezing_low_pressure": "Protimrazová ochrana – spínač nízkého tlaku (AFLP)",
+          "flow_switch_early_closing": "Porucha průtokového spínače vody – předčasné sepnutí",
+          "refrigerant_liquid_sensor": "Porucha snímače teploty kapalného chladiva (Tici)",
+          "refrigerant_gas_sensor": "Porucha snímače teploty plynného chladiva (Tico)",
+          "water_pump": "Porucha vodního čerpadla vnitřní jednotky",
+          "water_flow": "Porucha průtoku vody",
+          "eeprom": "Porucha paměti EEPROM",
+          "outdoor_unit_communication": "Porucha komunikace mezi vnitřní a venkovní jednotkou",
+          "controller_communication": "Porucha komunikace mezi ovladačem a vnitřní jednotkou",
+          "electric_heating_overheat": "Ochrana elektrického ohřevu proti přehřátí"
+        }
+      },
+      "odu_software": {
+        "name": "Software venkovní jednotky"
+      },
+      "idu_software": {
+        "name": "Software vnitřní jednotky"
+      },
+      "target_water_temperature": {
+        "name": "Cílová teplota vody hlavní zóny"
+      },
+      "second_zone_target_water_temperature": {
+        "name": "Cílová teplota vody druhé zóny"
+      },
+      "buffer_tank_temperature": {
+        "name": "Teplota vody v akumulační nádrži"
+      },
+      "under_floor_heating_inlet_water_temperature": {
+        "name": "Teplota vody na vstupu do podlahového topení"
+      },
+      "solar_temperature": {
+        "name": "Teplota vody ze solárního systému"
+      },
+      "water_flow": {
+        "name": "Průtok vody"
+      },
+      "clock_deviation": {
+        "name": "Odchylka hodin čerpadla"
+      },
+      "total_power_consumption_daily": {
+        "name": "Spotřeba elektřiny - denní"
+      },
+      "wired_controller_software": {
+        "name": "Verze softwaru připojeného ovladače"
+      },
+      "t_pump_on": {
+        "name": "Interval chodu oběhového čerpadla – doba zapnutí"
+      },
+      "t_pump_off": {
+        "name": "Interval chodu oběhového čerpadla – doba vypnutí"
+      }
+    },
+    "binary_sensor": {
+      "magnetic_valve_1_1": {
+        "name": "Třícestný ventil topení/TUV – výstup 1 (MV1_1)"
+      },
+      "magnetic_valve_1_2": {
+        "name": "Třícestný ventil topení/TUV – výstup 2 (MV1_2)"
+      },
+      "magnetic_valve_2": {
+        "name": "Dvoucestný ventil radiátory / fan-coil (MV2)"
+      },
+      "internal_water_pump": {
+        "name": "Interní oběhové čerpadlo"
+      },
+      "external_water_pump": {
+        "name": "Externí oběhové čerpadlo"
+      },
+      "water_pump_for_dhw": {
+        "name": "Oběhové čerpadlo TUV"
+      },
+      "pipe_backup_heater": {
+        "name": "Záložní průtoková topná spirála"
+      },
+      "tank_backup_heater": {
+        "name": "Záložní topná spirála v zásobníku"
+      },
+      "magnetic_valve_3_1": {
+        "name": "Směšovací ventil podlahového topení – výstup 1 (MV3_1)"
+      },
+      "magnetic_valve_3_2": {
+        "name": "Směšovací ventil podlahového topení – výstup 2 (MV3_2)"
+      },
+      "water_pump_s": {
+        "name": "Oběhové čerpadlo solárního okruhu"
+      },
+      "water_pump_flh": {
+        "name": "Oběhové čerpadlo podlahového topení"
+      },
+      "plate_e_heater": {
+        "name": "Elektrický ohřev výměníku (ochrana proti zamrznutí)"
+      },
+      "et_e_heater": {
+        "name": "Elektrický ohřev expanzní nádoby (ET)"
+      },
+      "gas": {
+        "name": "Přídavný zdroj tepla – plynový kotel (AHS)"
+      },
+      "defrost": {
+        "name": "Odmrazování venkovní jednotky"
+      },
+      "chassis_heater": {
+        "name": "Ohřev vany venkovní jednotky"
+      },
+      "pipe_backup_heater_1": {
+        "name": "Průtoková záložní topná spirála 1"
+      },
+      "pipe_backup_heater_2": {
+        "name": "Průtoková záložní topná spirála 2"
+      }
+    },
+    "switch": {
+      "on_off": {
+        "name": "ON/OFF"
+      },
+      "dhw_mode_on_off": {
+        "name": "Povolení režimu ohřevu TUV"
+      },
+      "dhw_desinfect": {
+        "name": "Povolení pravidelné dezinfekce zásobníku TUV"
+      },
+      "dhw_priority_on_off": {
+        "name": "Priorita ohřevu TUV před topením a chlazením"
+      },
+      "dhw_pump_on_off": {
+        "name": "Povolení oběhového čerpadla TUV"
+      },
+      "cool_mode_on_off": {
+        "name": "Povolení režimu chlazení"
+      },
+      "heat_mode_on_off": {
+        "name": "Povolení režimu topení"
+      }
+    },
+    "select": {
+      "indoor_unit_operating_mode": {
+        "name": "Provozní režim",
+        "state": {
+          "auto": "Auto",
+          "cooling": "Chlazení",
+          "heating": "Topení"
+        }
+      },
+      "silent_mode": {
+        "name": "Tichý režim",
+        "state": {
+          "off": "Vypnutý",
+          "type_1": "Typ 1",
+          "type_2": "Typ 2"
+        }
+      },
+      "c_emission_1": {
+        "name": "Typ chladicích těles v zóně 1",
+        "state": {
+          "radiators": "Radiátory",
+          "floor_heating": "Podlahové topení",
+          "fan_coil_unit": "Fan coil"
+        }
+      },
+      "c_emission_2": {
+        "name": "Typ chladicích těles v zóně 2",
+        "state": {
+          "radiators": "Radiátory",
+          "floor_heating": "Podlahové topení",
+          "fan_coil_unit": "Fan coil"
+        }
+      },
+      "h_emission_1": {
+        "name": "Typ topných těles v zóně 1",
+        "state": {
+          "radiators": "Radiátory",
+          "floor_heating": "Podlahové topení",
+          "fan_coil_unit": "Fan coil"
+        }
+      },
+      "h_emission_2": {
+        "name": "Typ topných těles v zóně 2",
+        "state": {
+          "radiators": "Radiátory",
+          "floor_heating": "Podlahové topení",
+          "fan_coil_unit": "Fan coil"
+        }
+      }
+    },
+    "number": {
+      "temperature_setpoint": {
+        "name": "Nastavení teploty"
+      },
+      "tao_dhwmax": {
+        "name": "Maximální venkovní teplota pro ohřev TUV čerpadlem"
+      },
+      "tao_dhwmin": {
+        "name": "Minimální venkovní teplota pro ohřev TUV čerpadlem"
+      },
+      "twt_di": {
+        "name": "Teplota vody při dezinfekci TUV"
+      },
+      "t_tbh_delay": {
+        "name": "Zpoždění zapnutí topné spirály v zásobníku TUV po startu kompresoru"
+      },
+      "t_di_hightemp": {
+        "name": "Doba udržení dezinfekční teploty"
+      },
+      "t_di_max": {
+        "name": "Maximální celková doba dezinfekčního cyklu"
+      },
+      "t_dhwhp_restrict": {
+        "name": "Doba vyhrazená pro topení/chlazení mezi dvěma ohřevy TUV"
+      },
+      "t_dhwhp_max": {
+        "name": "Maximální souvislá doba ohřevu TUV čerpadlem"
+      },
+      "dhw_pump_run_time": {
+        "name": "Doba chodu oběhového čerpadla TUV po spuštění"
+      },
+      "tao_cmax": {
+        "name": "Maximální venkovní teplota pro chlazení"
+      },
+      "tao_cmin": {
+        "name": "Minimální venkovní teplota pro chlazení"
+      },
+      "tsetac_c1": {
+        "name": "Ekvitermní křivka chlazení – teplota vody v bodě 1"
+      },
+      "tsetac_c2": {
+        "name": "Ekvitermní křivka chlazení – teplota vody v bodě 2"
+      },
+      "tao_c1": {
+        "name": "Ekvitermní křivka chlazení – venkovní teplota v bodě 1"
+      },
+      "tao_c2": {
+        "name": "Ekvitermní křivka chlazení – venkovní teplota v bodě 2"
+      },
+      "dtsc_off": {
+        "name": "Hystereze vypnutí při chlazení"
+      },
+      "dtsc_on": {
+        "name": "Hystereze zapnutí při chlazení"
+      },
+      "tao_autocmin": {
+        "name": "Režim Auto – venkovní teplota, nad kterou čerpadlo chladí"
+      },
+      "tao_autohmax": {
+        "name": "Režim Auto – venkovní teplota, pod kterou čerpadlo topí"
+      },
+      "tao_hmax": {
+        "name": "Maximální venkovní teplota pro topení"
+      },
+      "tao_hmin": {
+        "name": "Minimální venkovní teplota pro topení"
+      },
+      "tsetac_h1": {
+        "name": "Ekvitermní křivka topení – teplota vody v bodě 1"
+      },
+      "tsetac_h2": {
+        "name": "Ekvitermní křivka topení – teplota vody v bodě 2"
+      },
+      "tao_h1": {
+        "name": "Ekvitermní křivka topení – venkovní teplota v bodě 1"
+      },
+      "tao_h2": {
+        "name": "Ekvitermní křivka topení – venkovní teplota v bodě 2"
+      },
+      "dtsh_off": {
+        "name": "Hystereze vypnutí při topení"
+      },
+      "dtsh_on": {
+        "name": "Hystereze zapnutí při topení"
+      },
+      "power_input_setting": {
+        "name": "Nastavení výkonu"
+      },
+      "tao_pump_on": {
+        "name": "Venkovní teplota, pod kterou se zapíná oběhové čerpadlo (ochrana proti zamrznutí)"
+      }
+    }
+  },
+  "exceptions": {
+    "write_failed": {
+      "message": "{name}: zařízení nepotvrdilo hodnotu {value} v registru {address} ani po {attempts} pokusech."
+    },
+    "device_offline": {
+      "message": "{name}: zařízení je offline, hodnotu nelze zapsat."
+    },
+    "heating_not_enabled": {
+      "message": "Režim Topení nelze použít, protože topení není povoleno. Chcete-li tento režim použít, nejprve povolte topení."
+    },
+    "cooling_not_enabled": {
+      "message": "Režim Chlazení nelze použít, protože chlazení není povoleno. Chcete-li tento režim použít, nejprve povolte chlazení."
+    },
+    "cooling_in_use": {
+      "message": "Aktuálně máte zvolený provozní režim Chlazení, proto nemůžete chlazení zakázat. Nejprve změňte provozní režim na Auto nebo Topení a potom můžete chlazení zakázat."
+    },
+    "heating_in_use": {
+      "message": "Aktuálně máte zvolený provozní režim Topení, proto nemůžete topení zakázat. Nejprve změňte provozní režim na Auto nebo Chlazení a potom můžete topení zakázat."
+    },
+    "write_in_progress": {
+      "message": "Probíhá zápis do čerpadla, počkejte na jeho dokončení."
+    },
+    "auto_mode_off": {
+      "message": "V režimu Auto nelze teplotu změnit, když je čerpadlo vypnuté. Zapněte čerpadlo nebo zvolte režim Topení nebo Chlazení."
+    },
+    "auto_mode_undecided": {
+      "message": "Čerpadlo se ještě nerozhodlo, zda bude topit nebo chladit, proto teplotu zatím nelze změnit. Zkuste to za chvíli."
+    },
+    "write_cancelled": {
+      "message": "Zapínání bylo zrušeno, protože čerpadlo bylo mezitím vypnuto."
+    }
+  }
+}

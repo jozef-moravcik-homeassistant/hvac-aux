@@ -1,0 +1,641 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "AUX-Gerät",
+        "description": "Grundeinstellungen der Wärmepumpe oder Klimaanlage",
+        "data": {
+          "name": "Gerätename",
+          "model": "Modell",
+          "modbus_device_id": "Modbus Device ID"
+        }
+      },
+      "modbus_connection_type": {
+        "title": "Modbus-Verbindung",
+        "description": "Art der Modbus-Verbindung auswählen",
+        "data": {
+          "modbus_connection_type": "Verbindungsart"
+        }
+      },
+      "modbus_existing_node": {
+        "title": "Vorhandener Modbus Node",
+        "description": "Einen im System definierten Modbus Node auswählen",
+        "data": {
+          "modbus_node_name": "Modbus Node"
+        }
+      },
+      "modbus_usb": {
+        "title": "Modbus – USB-Anschluss (seriell)",
+        "description": "Serielle Modbus-Verbindung (USB) einrichten",
+        "data": {
+          "port": "USB-Anschluss (port)",
+          "baudrate": "Baudrate (baudrate)",
+          "bytesize": "Datenbits (bytesize)",
+          "stopbits": "Stoppbits (stopbits)",
+          "parity": "Parität (parity)",
+          "delay": "Verzögerung in Sekunden (delay)",
+          "message_wait_millisecond": "Wartezeit zwischen Nachrichten in Millisekunden (message_wait_millisecond)",
+          "timeout": "Zeitüberschreitung in Sekunden (timeout)"
+        }
+      },
+      "modbus_tcp": {
+        "title": "Modbus – TCP-Server",
+        "description": "Modbus-TCP-Verbindung einrichten",
+        "data": {
+          "host": "IP-Adresse / Hostname (host)",
+          "port": "Port (port)",
+          "message_wait_millisecond": "Wartezeit zwischen Nachrichten in Millisekunden (message_wait_millisecond)",
+          "timeout": "Zeitüberschreitung in Sekunden (timeout)",
+          "rtu_conversion": "RTU over TCP/UDP (Konverter im transparenten Modus)"
+        },
+        "data_description": {
+          "rtu_conversion": "Nur aktivieren, wenn die eigene Umwandlung Modbus TCP → RTU im Konverter ausgeschaltet ist (transparenter Modus). Wandelt der Konverter Modbus TCP selbst in RTU um, deaktiviert lassen."
+        }
+      },
+      "modbus_udp": {
+        "title": "Modbus – UDP-Server",
+        "description": "Modbus-UDP-Verbindung einrichten",
+        "data": {
+          "host": "IP-Adresse / Hostname (host)",
+          "port": "Port (port)",
+          "message_wait_millisecond": "Wartezeit zwischen Nachrichten in Millisekunden (message_wait_millisecond)",
+          "timeout": "Zeitüberschreitung in Sekunden (timeout)",
+          "rtu_conversion": "RTU over TCP/UDP (Konverter im transparenten Modus)"
+        },
+        "data_description": {
+          "rtu_conversion": "Nur aktivieren, wenn die eigene Umwandlung Modbus TCP → RTU im Konverter ausgeschaltet ist (transparenter Modus). Wandelt der Konverter Modbus TCP selbst in RTU um, deaktiviert lassen."
+        }
+      },
+      "communication": {
+        "title": "Kommunikation",
+        "description": "Lesen und Schreiben der Daten",
+        "data": {
+          "interval": "Intervall [s]",
+          "write_attempts": "Anzahl der Schreibversuche"
+        },
+        "data_description": {
+          "interval": "Wie oft die Daten vom Gerät gelesen werden (5 bis 60 s).",
+          "write_attempts": "Wie oft ein Schreibvorgang wiederholt wird, bis das Gerät den neuen Wert bestätigt (5 bis 100)."
+        }
+      }
+    },
+    "error": {
+      "no_modbus_nodes": "Im System wurden keine Modbus Nodes gefunden. Bitte zuerst mindestens einen Modbus-Hub definieren.",
+      "no_serial_ports": "Keine freien seriellen Anschlüsse gefunden. Möglicherweise werden bereits alle verwendet.",
+      "already_configured": "Dieses Gerät (gleiche Verbindung und Device ID) ist bereits konfiguriert."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "AUX-Gerät",
+        "description": "Grundeinstellungen der Wärmepumpe oder Klimaanlage",
+        "data": {
+          "model": "Modell",
+          "modbus_device_id": "Modbus Device ID"
+        }
+      },
+      "modbus_connection_type": {
+        "title": "Modbus-Verbindung",
+        "description": "Art der Modbus-Verbindung auswählen",
+        "data": {
+          "modbus_connection_type": "Verbindungsart"
+        }
+      },
+      "modbus_existing_node": {
+        "title": "Vorhandener Modbus Node",
+        "description": "Einen im System definierten Modbus Node auswählen",
+        "data": {
+          "modbus_node_name": "Modbus Node"
+        }
+      },
+      "modbus_usb": {
+        "title": "Modbus – USB-Anschluss (seriell)",
+        "description": "Serielle Modbus-Verbindung (USB) einrichten",
+        "data": {
+          "port": "USB-Anschluss (port)",
+          "baudrate": "Baudrate (baudrate)",
+          "bytesize": "Datenbits (bytesize)",
+          "stopbits": "Stoppbits (stopbits)",
+          "parity": "Parität (parity)",
+          "delay": "Verzögerung in Sekunden (delay)",
+          "message_wait_millisecond": "Wartezeit zwischen Nachrichten in Millisekunden (message_wait_millisecond)",
+          "timeout": "Zeitüberschreitung in Sekunden (timeout)"
+        }
+      },
+      "modbus_tcp": {
+        "title": "Modbus – TCP-Server",
+        "description": "Modbus-TCP-Verbindung einrichten",
+        "data": {
+          "host": "IP-Adresse / Hostname (host)",
+          "port": "Port (port)",
+          "message_wait_millisecond": "Wartezeit zwischen Nachrichten in Millisekunden (message_wait_millisecond)",
+          "timeout": "Zeitüberschreitung in Sekunden (timeout)",
+          "rtu_conversion": "RTU over TCP/UDP (Konverter im transparenten Modus)"
+        },
+        "data_description": {
+          "rtu_conversion": "Nur aktivieren, wenn die eigene Umwandlung Modbus TCP → RTU im Konverter ausgeschaltet ist (transparenter Modus). Wandelt der Konverter Modbus TCP selbst in RTU um, deaktiviert lassen."
+        }
+      },
+      "modbus_udp": {
+        "title": "Modbus – UDP-Server",
+        "description": "Modbus-UDP-Verbindung einrichten",
+        "data": {
+          "host": "IP-Adresse / Hostname (host)",
+          "port": "Port (port)",
+          "message_wait_millisecond": "Wartezeit zwischen Nachrichten in Millisekunden (message_wait_millisecond)",
+          "timeout": "Zeitüberschreitung in Sekunden (timeout)",
+          "rtu_conversion": "RTU over TCP/UDP (Konverter im transparenten Modus)"
+        },
+        "data_description": {
+          "rtu_conversion": "Nur aktivieren, wenn die eigene Umwandlung Modbus TCP → RTU im Konverter ausgeschaltet ist (transparenter Modus). Wandelt der Konverter Modbus TCP selbst in RTU um, deaktiviert lassen."
+        }
+      },
+      "communication": {
+        "title": "Kommunikation",
+        "description": "Lesen und Schreiben der Daten",
+        "data": {
+          "interval": "Intervall [s]",
+          "write_attempts": "Anzahl der Schreibversuche"
+        },
+        "data_description": {
+          "interval": "Wie oft die Daten vom Gerät gelesen werden (5 bis 60 s).",
+          "write_attempts": "Wie oft ein Schreibvorgang wiederholt wird, bis das Gerät den neuen Wert bestätigt (5 bis 100)."
+        }
+      }
+    },
+    "error": {
+      "no_modbus_nodes": "Im System wurden keine Modbus Nodes gefunden. Bitte zuerst mindestens einen Modbus-Hub definieren.",
+      "no_serial_ports": "Keine freien seriellen Anschlüsse gefunden. Möglicherweise werden bereits alle verwendet.",
+      "already_configured": "Dieses Gerät (gleiche Verbindung und Device ID) ist bereits konfiguriert."
+    }
+  },
+  "selector": {
+    "modbus_connection_type": {
+      "options": {
+        "existing_node": "Vorhandener Modbus Node",
+        "usb": "USB-Anschluss",
+        "tcp": "TCP-Server",
+        "udp": "UDP-Server"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "communication_status": {
+        "name": "Kommunikationsstatus",
+        "state": {
+          "0": "Offline",
+          "1": "Online"
+        }
+      },
+      "power_of_outdoor_unit": {
+        "name": "Nennleistung der Außeneinheit"
+      },
+      "output_heating_power": {
+        "name": "Aktuelle Heizleistung"
+      },
+      "output_heating_energy_daily": {
+        "name": "Erzeugte Wärmeenergie - täglich"
+      },
+      "output_cooling_power": {
+        "name": "Aktuelle Kühlleistung"
+      },
+      "output_cooling_energy_daily": {
+        "name": "Erzeugte Kälteenergie - täglich"
+      },
+      "heating_cop_daily": {
+        "name": "COP Heizen - täglich"
+      },
+      "cooling_cop_daily": {
+        "name": "COP Kühlen - täglich"
+      },
+      "outdoor_unit_operating_mode": {
+        "name": "Betriebsart der Außeneinheit",
+        "state": {
+          "stop": "Stopp",
+          "cooling": "Kühlen",
+          "heating": "Heizen",
+          "dhw": "Warmwasser"
+        }
+      },
+      "compressor_frequency": {
+        "name": "Verdichterfrequenz"
+      },
+      "fan_speed": {
+        "name": "Lüfterdrehzahl"
+      },
+      "expansion_valve": {
+        "name": "Öffnungsgrad des Expansionsventils"
+      },
+      "compressor_current": {
+        "name": "Eingangsstrom des Verdichters"
+      },
+      "target_frequency": {
+        "name": "Sollfrequenz"
+      },
+      "dc_bus_voltage": {
+        "name": "Zwischenkreisspannung des Inverters"
+      },
+      "inverter_input_current": {
+        "name": "Eingangsstrom des Inverters"
+      },
+      "inverter_module_temperature": {
+        "name": "Temperatur des Invertermoduls"
+      },
+      "suction_temperature": {
+        "name": "Kältemitteltemperatur am Verdichtereintritt"
+      },
+      "discharge_temperature": {
+        "name": "Kältemitteltemperatur am Verdichteraustritt"
+      },
+      "outdoor_exchanger_temperature": {
+        "name": "Temperatur des Außenwärmetauschers"
+      },
+      "outdoor_temperature": {
+        "name": "Außentemperatur"
+      },
+      "compressor_pressure": {
+        "name": "Kältemitteldruck im Verdichterkreis"
+      },
+      "two_b": {
+        "name": "Wassertemperatur am Endaustritt (nach dem Heizstab)"
+      },
+      "plate_water_input_temperature": {
+        "name": "Wassertemperatur am Wärmetauschereintritt"
+      },
+      "plate_water_output_temperature": {
+        "name": "Wassertemperatur am Wärmetauscheraustritt"
+      },
+      "water_tank_temperature": {
+        "name": "Wassertemperatur im Warmwasserspeicher"
+      },
+      "plate_fluid_output_temperature": {
+        "name": "Kältemitteltemperatur am Wärmetauscheraustritt"
+      },
+      "plate_fluid_input_temperature": {
+        "name": "Kältemitteltemperatur am Wärmetauschereintritt"
+      },
+      "room_temperature": {
+        "name": "Raumtemperatur"
+      },
+      "odu_error_code": {
+        "name": "Fehlercode der Außeneinheit"
+      },
+      "idu_error_code": {
+        "name": "Fehlercode der Inneneinheit"
+      },
+      "odu_error": {
+        "name": "Störung der Außeneinheit",
+        "state": {
+          "no_error": "Keine Störung",
+          "forced_operation": "Zwangsbetrieb oder Betrieb mit fester Frequenz",
+          "module_protection": "Schutz des Leistungsmoduls oder Fehler der Phasenstrommessung des Verdichters",
+          "driver_hardware": "Hardwareschutz des Verdichterantriebs oder Fehler seines EEPROM",
+          "driver_software_protection": "Softwareschutz des Treibermoduls",
+          "overcurrent": "Überstromschutz",
+          "ac_voltage": "Über- oder Unterspannungsschutz (Netz)",
+          "module_temperature_sensor": "Störung des Temperaturfühlers im IPM/PFC-Modul",
+          "module_overheat": "Überhitzungsschutz des IPM/PFC-Moduls",
+          "fan": "Störung des DC-Lüfters der Außeneinheit",
+          "compressor_start": "Anlauffehler oder Synchronisationsverlust des Verdichters",
+          "pfc": "PFC-Schutz oder Fehler der PFC-Vorspannung",
+          "high_pressure_switch": "Schutz – Hochdruckschalter",
+          "low_pressure": "Niederdruckschutz",
+          "outdoor_temperature_sensor": "Störung des Außentemperaturfühlers",
+          "defrost_sensor": "Störung des Abtaufühlers der Außeneinheit",
+          "discharge_sensor": "Störung des Temperaturfühlers am Verdichteraustritt (Heißgas)",
+          "suction_sensor": "Störung des Sauggas-Temperaturfühlers",
+          "indoor_unit_communication": "Kommunikationsfehler zwischen Außen- und Inneneinheit",
+          "driver_communication": "Kommunikationsfehler zwischen Treiber- und Hauptplatine",
+          "fan_driver_communication": "Kommunikationsfehler zwischen Hauptplatine und Treibermodul des DC-Lüfters",
+          "unit_count": "Falsche Anzahl der Außeneinheiten oder falsche Adresse eingestellt",
+          "eeprom": "Störung des EEPROM oder der DIP-Schalter-Einstellung der Hauptplatine",
+          "four_way_valve": "Umschaltfehler des Vierwegeventils",
+          "discharge_temperature_high": "Heißgastemperatur am Verdichteraustritt zu hoch",
+          "high_pressure_sensor": "Störung des Hochdrucksensors",
+          "high_pressure": "Hochdruckschutz",
+          "discharge_temperature_low": "Heißgastemperatur am Verdichteraustritt zu niedrig"
+        }
+      },
+      "idu_error": {
+        "name": "Störung der Inneneinheit",
+        "state": {
+          "no_error": "Keine Störung",
+          "expansion_board_communication": "Kommunikationsfehler mit der Erweiterungsplatine",
+          "floor_heating_inlet_sensor": "Störung des Wassertemperaturfühlers am Eintritt der Fußbodenheizung (TWI_FLH)",
+          "solar_sensor": "Störung des Solar-Temperaturfühlers (Tsolar)",
+          "final_outlet_sensor": "Störung des Wassertemperaturfühlers am Endaustritt (Two2)",
+          "inlet_sensor": "Störung des Wassertemperaturfühlers am Eintritt (Twi)",
+          "outlet_sensor": "Störung des Wassertemperaturfühlers am Austritt (Two1)",
+          "water_tank_sensor": "Störung des Temperaturfühlers im Warmwasserspeicher (Twt)",
+          "anti_freezing_low_pressure": "Frostschutz – Niederdruckschalter (AFLP)",
+          "flow_switch_early_closing": "Störung des Wasserströmungsschalters – vorzeitiges Schließen",
+          "refrigerant_liquid_sensor": "Störung des Temperaturfühlers für flüssiges Kältemittel (Tici)",
+          "refrigerant_gas_sensor": "Störung des Temperaturfühlers für gasförmiges Kältemittel (Tico)",
+          "water_pump": "Störung der Wasserpumpe der Inneneinheit",
+          "water_flow": "Störung des Wasserdurchflusses",
+          "eeprom": "EEPROM-Fehler",
+          "outdoor_unit_communication": "Kommunikationsfehler zwischen Innen- und Außeneinheit",
+          "controller_communication": "Kommunikationsfehler zwischen Bedienteil und Inneneinheit",
+          "electric_heating_overheat": "Überhitzungsschutz der Elektroheizung"
+        }
+      },
+      "odu_software": {
+        "name": "Software der Außeneinheit"
+      },
+      "idu_software": {
+        "name": "Software der Inneneinheit"
+      },
+      "target_water_temperature": {
+        "name": "Soll-Wassertemperatur der Hauptzone"
+      },
+      "second_zone_target_water_temperature": {
+        "name": "Soll-Wassertemperatur der zweiten Zone"
+      },
+      "buffer_tank_temperature": {
+        "name": "Wassertemperatur im Pufferspeicher"
+      },
+      "under_floor_heating_inlet_water_temperature": {
+        "name": "Wassertemperatur am Eintritt der Fußbodenheizung"
+      },
+      "solar_temperature": {
+        "name": "Wassertemperatur der Solaranlage"
+      },
+      "water_flow": {
+        "name": "Wasserdurchfluss"
+      },
+      "clock_deviation": {
+        "name": "Uhrabweichung der Wärmepumpe"
+      },
+      "total_power_consumption_daily": {
+        "name": "Stromverbrauch - täglich"
+      },
+      "wired_controller_software": {
+        "name": "Softwareversion des kabelgebundenen Bedienteils"
+      },
+      "t_pump_on": {
+        "name": "Intervall der Umwälzpumpe – Einschaltdauer"
+      },
+      "t_pump_off": {
+        "name": "Intervall der Umwälzpumpe – Ausschaltdauer"
+      }
+    },
+    "binary_sensor": {
+      "magnetic_valve_1_1": {
+        "name": "Dreiwegeventil Heizung/Warmwasser – Ausgang 1 (MV1_1)"
+      },
+      "magnetic_valve_1_2": {
+        "name": "Dreiwegeventil Heizung/Warmwasser – Ausgang 2 (MV1_2)"
+      },
+      "magnetic_valve_2": {
+        "name": "Zweiwegeventil Heizkörper / Gebläsekonvektor (MV2)"
+      },
+      "internal_water_pump": {
+        "name": "Interne Umwälzpumpe"
+      },
+      "external_water_pump": {
+        "name": "Externe Umwälzpumpe"
+      },
+      "water_pump_for_dhw": {
+        "name": "Warmwasser-Zirkulationspumpe"
+      },
+      "pipe_backup_heater": {
+        "name": "Reserve-Heizstab im Durchlauf"
+      },
+      "tank_backup_heater": {
+        "name": "Reserve-Heizstab im Speicher"
+      },
+      "magnetic_valve_3_1": {
+        "name": "Mischventil der Fußbodenheizung – Ausgang 1 (MV3_1)"
+      },
+      "magnetic_valve_3_2": {
+        "name": "Mischventil der Fußbodenheizung – Ausgang 2 (MV3_2)"
+      },
+      "water_pump_s": {
+        "name": "Umwälzpumpe des Solarkreises"
+      },
+      "water_pump_flh": {
+        "name": "Umwälzpumpe der Fußbodenheizung"
+      },
+      "plate_e_heater": {
+        "name": "Elektroheizung des Wärmetauschers (Frostschutz)"
+      },
+      "et_e_heater": {
+        "name": "Elektroheizung des Ausdehnungsgefäßes (ET)"
+      },
+      "gas": {
+        "name": "Zusätzliche Wärmequelle – Gaskessel (AHS)"
+      },
+      "defrost": {
+        "name": "Abtauung der Außeneinheit"
+      },
+      "chassis_heater": {
+        "name": "Wannenheizung der Außeneinheit"
+      },
+      "pipe_backup_heater_1": {
+        "name": "Reserve-Heizstab im Durchlauf 1"
+      },
+      "pipe_backup_heater_2": {
+        "name": "Reserve-Heizstab im Durchlauf 2"
+      }
+    },
+    "switch": {
+      "on_off": {
+        "name": "ON/OFF"
+      },
+      "dhw_mode_on_off": {
+        "name": "Warmwasserbereitung freigeben"
+      },
+      "dhw_desinfect": {
+        "name": "Regelmäßige Desinfektion des Warmwasserspeichers freigeben"
+      },
+      "dhw_priority_on_off": {
+        "name": "Vorrang der Warmwasserbereitung vor Heizen und Kühlen"
+      },
+      "dhw_pump_on_off": {
+        "name": "Warmwasser-Zirkulationspumpe freigeben"
+      },
+      "cool_mode_on_off": {
+        "name": "Kühlbetrieb freigeben"
+      },
+      "heat_mode_on_off": {
+        "name": "Heizbetrieb freigeben"
+      }
+    },
+    "select": {
+      "indoor_unit_operating_mode": {
+        "name": "Betriebsart",
+        "state": {
+          "auto": "Auto",
+          "cooling": "Kühlen",
+          "heating": "Heizen"
+        }
+      },
+      "silent_mode": {
+        "name": "Leisebetrieb",
+        "state": {
+          "off": "Aus",
+          "type_1": "Typ 1",
+          "type_2": "Typ 2"
+        }
+      },
+      "c_emission_1": {
+        "name": "Art der Kühlflächen in Zone 1",
+        "state": {
+          "radiators": "Heizkörper",
+          "floor_heating": "Fußbodenheizung",
+          "fan_coil_unit": "Gebläsekonvektor"
+        }
+      },
+      "c_emission_2": {
+        "name": "Art der Kühlflächen in Zone 2",
+        "state": {
+          "radiators": "Heizkörper",
+          "floor_heating": "Fußbodenheizung",
+          "fan_coil_unit": "Gebläsekonvektor"
+        }
+      },
+      "h_emission_1": {
+        "name": "Art der Heizflächen in Zone 1",
+        "state": {
+          "radiators": "Heizkörper",
+          "floor_heating": "Fußbodenheizung",
+          "fan_coil_unit": "Gebläsekonvektor"
+        }
+      },
+      "h_emission_2": {
+        "name": "Art der Heizflächen in Zone 2",
+        "state": {
+          "radiators": "Heizkörper",
+          "floor_heating": "Fußbodenheizung",
+          "fan_coil_unit": "Gebläsekonvektor"
+        }
+      }
+    },
+    "number": {
+      "temperature_setpoint": {
+        "name": "Temperatureinstellung"
+      },
+      "tao_dhwmax": {
+        "name": "Maximale Außentemperatur für die Warmwasserbereitung mit der Wärmepumpe"
+      },
+      "tao_dhwmin": {
+        "name": "Minimale Außentemperatur für die Warmwasserbereitung mit der Wärmepumpe"
+      },
+      "twt_di": {
+        "name": "Wassertemperatur bei der Warmwasser-Desinfektion"
+      },
+      "t_tbh_delay": {
+        "name": "Einschaltverzögerung des Heizstabs im Warmwasserspeicher nach dem Verdichterstart"
+      },
+      "t_di_hightemp": {
+        "name": "Haltezeit der Desinfektionstemperatur"
+      },
+      "t_di_max": {
+        "name": "Maximale Gesamtdauer der Desinfektion"
+      },
+      "t_dhwhp_restrict": {
+        "name": "Zeit für Heizen/Kühlen zwischen zwei Warmwasserbereitungen"
+      },
+      "t_dhwhp_max": {
+        "name": "Maximale ununterbrochene Dauer der Warmwasserbereitung mit der Wärmepumpe"
+      },
+      "dhw_pump_run_time": {
+        "name": "Laufzeit der Warmwasser-Zirkulationspumpe nach dem Start"
+      },
+      "tao_cmax": {
+        "name": "Maximale Außentemperatur für das Kühlen"
+      },
+      "tao_cmin": {
+        "name": "Minimale Außentemperatur für das Kühlen"
+      },
+      "tsetac_c1": {
+        "name": "Kühlkurve – Wassertemperatur an Punkt 1"
+      },
+      "tsetac_c2": {
+        "name": "Kühlkurve – Wassertemperatur an Punkt 2"
+      },
+      "tao_c1": {
+        "name": "Kühlkurve – Außentemperatur an Punkt 1"
+      },
+      "tao_c2": {
+        "name": "Kühlkurve – Außentemperatur an Punkt 2"
+      },
+      "dtsc_off": {
+        "name": "Ausschalthysterese beim Kühlen"
+      },
+      "dtsc_on": {
+        "name": "Einschalthysterese beim Kühlen"
+      },
+      "tao_autocmin": {
+        "name": "Betriebsart Auto – Außentemperatur, über der die Wärmepumpe kühlt"
+      },
+      "tao_autohmax": {
+        "name": "Betriebsart Auto – Außentemperatur, unter der die Wärmepumpe heizt"
+      },
+      "tao_hmax": {
+        "name": "Maximale Außentemperatur für das Heizen"
+      },
+      "tao_hmin": {
+        "name": "Minimale Außentemperatur für das Heizen"
+      },
+      "tsetac_h1": {
+        "name": "Heizkurve – Wassertemperatur an Punkt 1"
+      },
+      "tsetac_h2": {
+        "name": "Heizkurve – Wassertemperatur an Punkt 2"
+      },
+      "tao_h1": {
+        "name": "Heizkurve – Außentemperatur an Punkt 1"
+      },
+      "tao_h2": {
+        "name": "Heizkurve – Außentemperatur an Punkt 2"
+      },
+      "dtsh_off": {
+        "name": "Ausschalthysterese beim Heizen"
+      },
+      "dtsh_on": {
+        "name": "Einschalthysterese beim Heizen"
+      },
+      "power_input_setting": {
+        "name": "Leistungseinstellung"
+      },
+      "tao_pump_on": {
+        "name": "Außentemperatur, unter der die Umwälzpumpe einschaltet (Frostschutz)"
+      }
+    }
+  },
+  "exceptions": {
+    "write_failed": {
+      "message": "{name}: Das Gerät hat den Wert {value} im Register {address} auch nach {attempts} Versuchen nicht bestätigt."
+    },
+    "device_offline": {
+      "message": "{name}: Das Gerät ist offline, der Wert kann nicht geschrieben werden."
+    },
+    "heating_not_enabled": {
+      "message": "Die Betriebsart Heizen kann nicht verwendet werden, weil das Heizen nicht freigegeben ist. Geben Sie zuerst das Heizen frei, um diese Betriebsart zu verwenden."
+    },
+    "cooling_not_enabled": {
+      "message": "Die Betriebsart Kühlen kann nicht verwendet werden, weil das Kühlen nicht freigegeben ist. Geben Sie zuerst das Kühlen frei, um diese Betriebsart zu verwenden."
+    },
+    "cooling_in_use": {
+      "message": "Derzeit ist die Betriebsart Kühlen ausgewählt, daher kann das Kühlen nicht gesperrt werden. Ändern Sie zuerst die Betriebsart auf Auto oder Heizen, danach können Sie das Kühlen sperren."
+    },
+    "heating_in_use": {
+      "message": "Derzeit ist die Betriebsart Heizen ausgewählt, daher kann das Heizen nicht gesperrt werden. Ändern Sie zuerst die Betriebsart auf Auto oder Kühlen, danach können Sie das Heizen sperren."
+    },
+    "write_in_progress": {
+      "message": "Es wird gerade in die Wärmepumpe geschrieben. Bitte warten Sie, bis der Vorgang abgeschlossen ist."
+    },
+    "auto_mode_off": {
+      "message": "In der Betriebsart Auto kann die Temperatur nicht geändert werden, solange die Wärmepumpe ausgeschaltet ist. Schalten Sie die Wärmepumpe ein oder wählen Sie die Betriebsart Heizen oder Kühlen."
+    },
+    "auto_mode_undecided": {
+      "message": "Die Wärmepumpe hat sich noch nicht zwischen Heizen und Kühlen entschieden, daher kann die Temperatur derzeit nicht geändert werden. Versuchen Sie es in Kürze erneut."
+    },
+    "write_cancelled": {
+      "message": "Das Einschalten wurde abgebrochen, weil die Wärmepumpe inzwischen ausgeschaltet wurde."
+    }
+  }
+}

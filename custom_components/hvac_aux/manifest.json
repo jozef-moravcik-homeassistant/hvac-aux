@@ -1,0 +1,17 @@
+{
+  "domain": "hvac_aux",
+  "name": "HVAC AUX",
+  "after_dependencies": ["modbus", "recorder"],
+  "categories": ["climate.heat_pumps_air_conditioning"],
+  "codeowners": ["@jozef-moravcik-homeassistant"],
+  "config_flow": true,
+  "connectivity": ["modbus"],
+  "dependencies": [],
+  "documentation": "https://github.com/jozef-moravcik-homeassistant/hvac-aux",
+  "integration_type": "device",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/jozef-moravcik-homeassistant/hvac-aux/issues",
+  "loggers": ["pymodbus"],
+  "requirements": ["pymodbus>=3.11.2"],
+  "version": "1.0.0"
+}

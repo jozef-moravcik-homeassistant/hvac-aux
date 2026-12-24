@@ -1,0 +1,641 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Dispozitiv AUX",
+        "description": "Setări de bază ale pompei de căldură sau ale aparatului de aer condiționat",
+        "data": {
+          "name": "Numele dispozitivului",
+          "model": "Model",
+          "modbus_device_id": "Modbus Device ID"
+        }
+      },
+      "modbus_connection_type": {
+        "title": "Conexiune Modbus",
+        "description": "Selectați tipul conexiunii Modbus",
+        "data": {
+          "modbus_connection_type": "Tipul conexiunii"
+        }
+      },
+      "modbus_existing_node": {
+        "title": "Modbus Node existent",
+        "description": "Selectați un Modbus Node existent, definit în sistem",
+        "data": {
+          "modbus_node_name": "Modbus Node"
+        }
+      },
+      "modbus_usb": {
+        "title": "Modbus – port USB (serial)",
+        "description": "Configurarea conexiunii Modbus seriale (USB)",
+        "data": {
+          "port": "Port USB (port)",
+          "baudrate": "Viteza de transfer (baudrate)",
+          "bytesize": "Dimensiunea datelor (bytesize)",
+          "stopbits": "Biți de stop (stopbits)",
+          "parity": "Paritate (parity)",
+          "delay": "Întârziere în secunde (delay)",
+          "message_wait_millisecond": "Așteptare între mesaje în milisecunde (message_wait_millisecond)",
+          "timeout": "Timp limită în secunde (timeout)"
+        }
+      },
+      "modbus_tcp": {
+        "title": "Modbus – server TCP",
+        "description": "Configurarea conexiunii Modbus TCP",
+        "data": {
+          "host": "Adresă IP / nume gazdă (host)",
+          "port": "Port (port)",
+          "message_wait_millisecond": "Așteptare între mesaje în milisecunde (message_wait_millisecond)",
+          "timeout": "Timp limită în secunde (timeout)",
+          "rtu_conversion": "RTU over TCP/UDP (convertor în mod transparent)"
+        },
+        "data_description": {
+          "rtu_conversion": "Activați numai dacă propria conversie Modbus TCP → RTU a convertorului este dezactivată (mod transparent). Dacă convertorul transformă singur Modbus TCP în RTU, lăsați dezactivat."
+        }
+      },
+      "modbus_udp": {
+        "title": "Modbus – server UDP",
+        "description": "Configurarea conexiunii Modbus UDP",
+        "data": {
+          "host": "Adresă IP / nume gazdă (host)",
+          "port": "Port (port)",
+          "message_wait_millisecond": "Așteptare între mesaje în milisecunde (message_wait_millisecond)",
+          "timeout": "Timp limită în secunde (timeout)",
+          "rtu_conversion": "RTU over TCP/UDP (convertor în mod transparent)"
+        },
+        "data_description": {
+          "rtu_conversion": "Activați numai dacă propria conversie Modbus TCP → RTU a convertorului este dezactivată (mod transparent). Dacă convertorul transformă singur Modbus TCP în RTU, lăsați dezactivat."
+        }
+      },
+      "communication": {
+        "title": "Comunicație",
+        "description": "Citirea și scrierea datelor",
+        "data": {
+          "interval": "Interval [s]",
+          "write_attempts": "Numărul de încercări de scriere"
+        },
+        "data_description": {
+          "interval": "Cât de des se citesc datele din dispozitiv (între 5 și 60 s).",
+          "write_attempts": "De câte ori se repetă scrierea până când dispozitivul confirmă noua valoare (între 5 și 100)."
+        }
+      }
+    },
+    "error": {
+      "no_modbus_nodes": "Nu a fost găsit niciun Modbus Node în sistem. Definiți mai întâi cel puțin un hub Modbus.",
+      "no_serial_ports": "Nu a fost găsit niciun port serial liber. Este posibil ca toate porturile să fie deja utilizate.",
+      "already_configured": "Acest dispozitiv (aceeași conexiune și același Device ID) este deja configurat."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Dispozitiv AUX",
+        "description": "Setări de bază ale pompei de căldură sau ale aparatului de aer condiționat",
+        "data": {
+          "model": "Model",
+          "modbus_device_id": "Modbus Device ID"
+        }
+      },
+      "modbus_connection_type": {
+        "title": "Conexiune Modbus",
+        "description": "Selectați tipul conexiunii Modbus",
+        "data": {
+          "modbus_connection_type": "Tipul conexiunii"
+        }
+      },
+      "modbus_existing_node": {
+        "title": "Modbus Node existent",
+        "description": "Selectați un Modbus Node existent, definit în sistem",
+        "data": {
+          "modbus_node_name": "Modbus Node"
+        }
+      },
+      "modbus_usb": {
+        "title": "Modbus – port USB (serial)",
+        "description": "Configurarea conexiunii Modbus seriale (USB)",
+        "data": {
+          "port": "Port USB (port)",
+          "baudrate": "Viteza de transfer (baudrate)",
+          "bytesize": "Dimensiunea datelor (bytesize)",
+          "stopbits": "Biți de stop (stopbits)",
+          "parity": "Paritate (parity)",
+          "delay": "Întârziere în secunde (delay)",
+          "message_wait_millisecond": "Așteptare între mesaje în milisecunde (message_wait_millisecond)",
+          "timeout": "Timp limită în secunde (timeout)"
+        }
+      },
+      "modbus_tcp": {
+        "title": "Modbus – server TCP",
+        "description": "Configurarea conexiunii Modbus TCP",
+        "data": {
+          "host": "Adresă IP / nume gazdă (host)",
+          "port": "Port (port)",
+          "message_wait_millisecond": "Așteptare între mesaje în milisecunde (message_wait_millisecond)",
+          "timeout": "Timp limită în secunde (timeout)",
+          "rtu_conversion": "RTU over TCP/UDP (convertor în mod transparent)"
+        },
+        "data_description": {
+          "rtu_conversion": "Activați numai dacă propria conversie Modbus TCP → RTU a convertorului este dezactivată (mod transparent). Dacă convertorul transformă singur Modbus TCP în RTU, lăsați dezactivat."
+        }
+      },
+      "modbus_udp": {
+        "title": "Modbus – server UDP",
+        "description": "Configurarea conexiunii Modbus UDP",
+        "data": {
+          "host": "Adresă IP / nume gazdă (host)",
+          "port": "Port (port)",
+          "message_wait_millisecond": "Așteptare între mesaje în milisecunde (message_wait_millisecond)",
+          "timeout": "Timp limită în secunde (timeout)",
+          "rtu_conversion": "RTU over TCP/UDP (convertor în mod transparent)"
+        },
+        "data_description": {
+          "rtu_conversion": "Activați numai dacă propria conversie Modbus TCP → RTU a convertorului este dezactivată (mod transparent). Dacă convertorul transformă singur Modbus TCP în RTU, lăsați dezactivat."
+        }
+      },
+      "communication": {
+        "title": "Comunicație",
+        "description": "Citirea și scrierea datelor",
+        "data": {
+          "interval": "Interval [s]",
+          "write_attempts": "Numărul de încercări de scriere"
+        },
+        "data_description": {
+          "interval": "Cât de des se citesc datele din dispozitiv (între 5 și 60 s).",
+          "write_attempts": "De câte ori se repetă scrierea până când dispozitivul confirmă noua valoare (între 5 și 100)."
+        }
+      }
+    },
+    "error": {
+      "no_modbus_nodes": "Nu a fost găsit niciun Modbus Node în sistem. Definiți mai întâi cel puțin un hub Modbus.",
+      "no_serial_ports": "Nu a fost găsit niciun port serial liber. Este posibil ca toate porturile să fie deja utilizate.",
+      "already_configured": "Acest dispozitiv (aceeași conexiune și același Device ID) este deja configurat."
+    }
+  },
+  "selector": {
+    "modbus_connection_type": {
+      "options": {
+        "existing_node": "Modbus Node existent",
+        "usb": "Port USB",
+        "tcp": "Server TCP",
+        "udp": "Server UDP"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "communication_status": {
+        "name": "Starea comunicației",
+        "state": {
+          "0": "Offline",
+          "1": "Online"
+        }
+      },
+      "power_of_outdoor_unit": {
+        "name": "Puterea nominală a unității exterioare"
+      },
+      "output_heating_power": {
+        "name": "Puterea de încălzire actuală"
+      },
+      "output_heating_energy_daily": {
+        "name": "Energie termică produsă - zilnică"
+      },
+      "output_cooling_power": {
+        "name": "Puterea de răcire actuală"
+      },
+      "output_cooling_energy_daily": {
+        "name": "Energie de răcire produsă - zilnică"
+      },
+      "heating_cop_daily": {
+        "name": "COP încălzire - zilnic"
+      },
+      "cooling_cop_daily": {
+        "name": "COP răcire - zilnic"
+      },
+      "outdoor_unit_operating_mode": {
+        "name": "Modul de funcționare al unității exterioare",
+        "state": {
+          "stop": "Oprit",
+          "cooling": "Răcire",
+          "heating": "Încălzire",
+          "dhw": "ACM"
+        }
+      },
+      "compressor_frequency": {
+        "name": "Frecvența compresorului"
+      },
+      "fan_speed": {
+        "name": "Turația ventilatorului"
+      },
+      "expansion_valve": {
+        "name": "Gradul de deschidere al ventilului de expansiune"
+      },
+      "compressor_current": {
+        "name": "Curentul de intrare al compresorului"
+      },
+      "target_frequency": {
+        "name": "Frecvența țintă"
+      },
+      "dc_bus_voltage": {
+        "name": "Tensiunea magistralei DC a invertorului"
+      },
+      "inverter_input_current": {
+        "name": "Curentul de intrare al invertorului"
+      },
+      "inverter_module_temperature": {
+        "name": "Temperatura modulului invertorului"
+      },
+      "suction_temperature": {
+        "name": "Temperatura agentului frigorific la intrarea în compresor"
+      },
+      "discharge_temperature": {
+        "name": "Temperatura agentului frigorific la ieșirea din compresor"
+      },
+      "outdoor_exchanger_temperature": {
+        "name": "Temperatura schimbătorului exterior"
+      },
+      "outdoor_temperature": {
+        "name": "Temperatura exterioară"
+      },
+      "compressor_pressure": {
+        "name": "Presiunea agentului frigorific în circuitul compresorului"
+      },
+      "two_b": {
+        "name": "Temperatura apei la ieșirea finală (după rezistență)"
+      },
+      "plate_water_input_temperature": {
+        "name": "Temperatura apei la intrarea în schimbător"
+      },
+      "plate_water_output_temperature": {
+        "name": "Temperatura apei la ieșirea din schimbător"
+      },
+      "water_tank_temperature": {
+        "name": "Temperatura apei din boilerul ACM"
+      },
+      "plate_fluid_output_temperature": {
+        "name": "Temperatura agentului frigorific la ieșirea din schimbător"
+      },
+      "plate_fluid_input_temperature": {
+        "name": "Temperatura agentului frigorific la intrarea în schimbător"
+      },
+      "room_temperature": {
+        "name": "Temperatura camerei"
+      },
+      "odu_error_code": {
+        "name": "Codul de eroare al unității exterioare"
+      },
+      "idu_error_code": {
+        "name": "Codul de eroare al unității interioare"
+      },
+      "odu_error": {
+        "name": "Defecțiune a unității exterioare",
+        "state": {
+          "no_error": "Fără defecțiuni",
+          "forced_operation": "Funcționare forțată sau cu frecvență fixă",
+          "module_protection": "Protecția modulului de putere sau eroare la măsurarea curentului de fază al compresorului",
+          "driver_hardware": "Protecția hardware a acționării compresorului sau defecțiune a memoriei sale EEPROM",
+          "driver_software_protection": "Protecția software a modulului de acționare",
+          "overcurrent": "Protecție la supracurent",
+          "ac_voltage": "Protecție la supratensiune sau tensiune scăzută a rețelei",
+          "module_temperature_sensor": "Defecțiune a senzorului de temperatură al modulului IPM/PFC",
+          "module_overheat": "Protecția modulului IPM/PFC la supraîncălzire",
+          "fan": "Defecțiune a ventilatorului DC al unității exterioare",
+          "compressor_start": "Eroare la pornire sau pierderea sincronizării compresorului",
+          "pfc": "Protecție PFC sau eroare a tensiunii de polarizare PFC",
+          "high_pressure_switch": "Protecție – presostat de înaltă presiune",
+          "low_pressure": "Protecție la presiune scăzută",
+          "outdoor_temperature_sensor": "Defecțiune a senzorului de temperatură exterioară",
+          "defrost_sensor": "Defecțiune a senzorului de dezghețare al unității exterioare",
+          "discharge_sensor": "Defecțiune a senzorului de temperatură de la refularea compresorului",
+          "suction_sensor": "Defecțiune a senzorului de temperatură al agentului frigorific aspirat",
+          "indoor_unit_communication": "Eroare de comunicație între unitatea exterioară și cea interioară",
+          "driver_communication": "Eroare de comunicație între placa de acționare și placa principală",
+          "fan_driver_communication": "Eroare de comunicație între placa principală și modulul de acționare a ventilatorului DC",
+          "unit_count": "Numărul de unități exterioare sau adresa sunt setate greșit",
+          "eeprom": "Defecțiune a memoriei EEPROM sau a setării comutatoarelor DIP de pe placa principală",
+          "four_way_valve": "Eroare la comutarea vanei cu patru căi",
+          "discharge_temperature_high": "Temperatura de refulare a compresorului este prea ridicată",
+          "high_pressure_sensor": "Defecțiune a senzorului de înaltă presiune",
+          "high_pressure": "Protecție la presiune ridicată",
+          "discharge_temperature_low": "Temperatura de refulare a compresorului este prea scăzută"
+        }
+      },
+      "idu_error": {
+        "name": "Defecțiune a unității interioare",
+        "state": {
+          "no_error": "Fără defecțiuni",
+          "expansion_board_communication": "Eroare de comunicație cu placa de extensie",
+          "floor_heating_inlet_sensor": "Defecțiune a senzorului de temperatură a apei la intrarea încălzirii în pardoseală (TWI_FLH)",
+          "solar_sensor": "Defecțiune a senzorului de temperatură solar (Tsolar)",
+          "final_outlet_sensor": "Defecțiune a senzorului de temperatură a apei la ieșirea finală (Two2)",
+          "inlet_sensor": "Defecțiune a senzorului de temperatură a apei la intrare (Twi)",
+          "outlet_sensor": "Defecțiune a senzorului de temperatură a apei la ieșire (Two1)",
+          "water_tank_sensor": "Defecțiune a senzorului de temperatură din boilerul ACM (Twt)",
+          "anti_freezing_low_pressure": "Protecție antiîngheț – presostat de joasă presiune (AFLP)",
+          "flow_switch_early_closing": "Defecțiune a fluxostatului de apă – închidere prematură",
+          "refrigerant_liquid_sensor": "Defecțiune a senzorului de temperatură a agentului frigorific lichid (Tici)",
+          "refrigerant_gas_sensor": "Defecțiune a senzorului de temperatură a agentului frigorific gazos (Tico)",
+          "water_pump": "Defecțiune a pompei de apă a unității interioare",
+          "water_flow": "Defecțiune a debitului de apă",
+          "eeprom": "Defecțiune a memoriei EEPROM",
+          "outdoor_unit_communication": "Eroare de comunicație între unitatea interioară și cea exterioară",
+          "controller_communication": "Eroare de comunicație între controler și unitatea interioară",
+          "electric_heating_overheat": "Protecția încălzirii electrice la supraîncălzire"
+        }
+      },
+      "odu_software": {
+        "name": "Software-ul unității exterioare"
+      },
+      "idu_software": {
+        "name": "Software-ul unității interioare"
+      },
+      "target_water_temperature": {
+        "name": "Temperatura țintă a apei din zona principală"
+      },
+      "second_zone_target_water_temperature": {
+        "name": "Temperatura țintă a apei din a doua zonă"
+      },
+      "buffer_tank_temperature": {
+        "name": "Temperatura apei din rezervorul tampon"
+      },
+      "under_floor_heating_inlet_water_temperature": {
+        "name": "Temperatura apei la intrarea încălzirii în pardoseală"
+      },
+      "solar_temperature": {
+        "name": "Temperatura apei din sistemul solar"
+      },
+      "water_flow": {
+        "name": "Debitul de apă"
+      },
+      "clock_deviation": {
+        "name": "Abaterea ceasului pompei de căldură"
+      },
+      "total_power_consumption_daily": {
+        "name": "Consum de energie electrică - zilnic"
+      },
+      "wired_controller_software": {
+        "name": "Versiunea software a controlerului cu fir"
+      },
+      "t_pump_on": {
+        "name": "Intervalul pompei de circulație – durata de pornire"
+      },
+      "t_pump_off": {
+        "name": "Intervalul pompei de circulație – durata de oprire"
+      }
+    },
+    "binary_sensor": {
+      "magnetic_valve_1_1": {
+        "name": "Vană cu trei căi încălzire/ACM – ieșirea 1 (MV1_1)"
+      },
+      "magnetic_valve_1_2": {
+        "name": "Vană cu trei căi încălzire/ACM – ieșirea 2 (MV1_2)"
+      },
+      "magnetic_valve_2": {
+        "name": "Vană cu două căi radiatoare / ventiloconvector (MV2)"
+      },
+      "internal_water_pump": {
+        "name": "Pompă de circulație internă"
+      },
+      "external_water_pump": {
+        "name": "Pompă de circulație externă"
+      },
+      "water_pump_for_dhw": {
+        "name": "Pompă de circulație ACM"
+      },
+      "pipe_backup_heater": {
+        "name": "Rezistență de rezervă în linie"
+      },
+      "tank_backup_heater": {
+        "name": "Rezistență de rezervă în boiler"
+      },
+      "magnetic_valve_3_1": {
+        "name": "Vană de amestec pentru încălzirea în pardoseală – ieșirea 1 (MV3_1)"
+      },
+      "magnetic_valve_3_2": {
+        "name": "Vană de amestec pentru încălzirea în pardoseală – ieșirea 2 (MV3_2)"
+      },
+      "water_pump_s": {
+        "name": "Pompă de circulație a circuitului solar"
+      },
+      "water_pump_flh": {
+        "name": "Pompă de circulație pentru încălzirea în pardoseală"
+      },
+      "plate_e_heater": {
+        "name": "Încălzire electrică a schimbătorului (protecție antiîngheț)"
+      },
+      "et_e_heater": {
+        "name": "Încălzire electrică a vasului de expansiune (ET)"
+      },
+      "gas": {
+        "name": "Sursă de căldură suplimentară – cazan pe gaz (AHS)"
+      },
+      "defrost": {
+        "name": "Dezghețarea unității exterioare"
+      },
+      "chassis_heater": {
+        "name": "Încălzirea tăvii unității exterioare"
+      },
+      "pipe_backup_heater_1": {
+        "name": "Rezistență de rezervă în linie 1"
+      },
+      "pipe_backup_heater_2": {
+        "name": "Rezistență de rezervă în linie 2"
+      }
+    },
+    "switch": {
+      "on_off": {
+        "name": "ON/OFF"
+      },
+      "dhw_mode_on_off": {
+        "name": "Permiterea încălzirii ACM"
+      },
+      "dhw_desinfect": {
+        "name": "Permiterea dezinfecției periodice a boilerului ACM"
+      },
+      "dhw_priority_on_off": {
+        "name": "Prioritatea încălzirii ACM față de încălzire și răcire"
+      },
+      "dhw_pump_on_off": {
+        "name": "Permiterea pompei de circulație ACM"
+      },
+      "cool_mode_on_off": {
+        "name": "Permiterea modului de răcire"
+      },
+      "heat_mode_on_off": {
+        "name": "Permiterea modului de încălzire"
+      }
+    },
+    "select": {
+      "indoor_unit_operating_mode": {
+        "name": "Mod de funcționare",
+        "state": {
+          "auto": "Auto",
+          "cooling": "Răcire",
+          "heating": "Încălzire"
+        }
+      },
+      "silent_mode": {
+        "name": "Mod silențios",
+        "state": {
+          "off": "Dezactivat",
+          "type_1": "Tip 1",
+          "type_2": "Tip 2"
+        }
+      },
+      "c_emission_1": {
+        "name": "Tipul corpurilor de răcire din zona 1",
+        "state": {
+          "radiators": "Radiatoare",
+          "floor_heating": "Încălzire în pardoseală",
+          "fan_coil_unit": "Ventiloconvector"
+        }
+      },
+      "c_emission_2": {
+        "name": "Tipul corpurilor de răcire din zona 2",
+        "state": {
+          "radiators": "Radiatoare",
+          "floor_heating": "Încălzire în pardoseală",
+          "fan_coil_unit": "Ventiloconvector"
+        }
+      },
+      "h_emission_1": {
+        "name": "Tipul corpurilor de încălzire din zona 1",
+        "state": {
+          "radiators": "Radiatoare",
+          "floor_heating": "Încălzire în pardoseală",
+          "fan_coil_unit": "Ventiloconvector"
+        }
+      },
+      "h_emission_2": {
+        "name": "Tipul corpurilor de încălzire din zona 2",
+        "state": {
+          "radiators": "Radiatoare",
+          "floor_heating": "Încălzire în pardoseală",
+          "fan_coil_unit": "Ventiloconvector"
+        }
+      }
+    },
+    "number": {
+      "temperature_setpoint": {
+        "name": "Setarea temperaturii"
+      },
+      "tao_dhwmax": {
+        "name": "Temperatura exterioară maximă pentru încălzirea ACM cu pompa de căldură"
+      },
+      "tao_dhwmin": {
+        "name": "Temperatura exterioară minimă pentru încălzirea ACM cu pompa de căldură"
+      },
+      "twt_di": {
+        "name": "Temperatura apei la dezinfecția ACM"
+      },
+      "t_tbh_delay": {
+        "name": "Întârzierea pornirii rezistenței din boilerul ACM după pornirea compresorului"
+      },
+      "t_di_hightemp": {
+        "name": "Durata de menținere a temperaturii de dezinfecție"
+      },
+      "t_di_max": {
+        "name": "Durata totală maximă a ciclului de dezinfecție"
+      },
+      "t_dhwhp_restrict": {
+        "name": "Timpul rezervat încălzirii/răcirii între două încălziri ACM"
+      },
+      "t_dhwhp_max": {
+        "name": "Durata continuă maximă de încălzire ACM cu pompa de căldură"
+      },
+      "dhw_pump_run_time": {
+        "name": "Durata de funcționare a pompei de circulație ACM după pornire"
+      },
+      "tao_cmax": {
+        "name": "Temperatura exterioară maximă pentru răcire"
+      },
+      "tao_cmin": {
+        "name": "Temperatura exterioară minimă pentru răcire"
+      },
+      "tsetac_c1": {
+        "name": "Curba de răcire – temperatura apei în punctul 1"
+      },
+      "tsetac_c2": {
+        "name": "Curba de răcire – temperatura apei în punctul 2"
+      },
+      "tao_c1": {
+        "name": "Curba de răcire – temperatura exterioară în punctul 1"
+      },
+      "tao_c2": {
+        "name": "Curba de răcire – temperatura exterioară în punctul 2"
+      },
+      "dtsc_off": {
+        "name": "Histerezis de oprire la răcire"
+      },
+      "dtsc_on": {
+        "name": "Histerezis de pornire la răcire"
+      },
+      "tao_autocmin": {
+        "name": "Modul Auto – temperatura exterioară peste care pompa răcește"
+      },
+      "tao_autohmax": {
+        "name": "Modul Auto – temperatura exterioară sub care pompa încălzește"
+      },
+      "tao_hmax": {
+        "name": "Temperatura exterioară maximă pentru încălzire"
+      },
+      "tao_hmin": {
+        "name": "Temperatura exterioară minimă pentru încălzire"
+      },
+      "tsetac_h1": {
+        "name": "Curba de încălzire – temperatura apei în punctul 1"
+      },
+      "tsetac_h2": {
+        "name": "Curba de încălzire – temperatura apei în punctul 2"
+      },
+      "tao_h1": {
+        "name": "Curba de încălzire – temperatura exterioară în punctul 1"
+      },
+      "tao_h2": {
+        "name": "Curba de încălzire – temperatura exterioară în punctul 2"
+      },
+      "dtsh_off": {
+        "name": "Histerezis de oprire la încălzire"
+      },
+      "dtsh_on": {
+        "name": "Histerezis de pornire la încălzire"
+      },
+      "power_input_setting": {
+        "name": "Setarea puterii"
+      },
+      "tao_pump_on": {
+        "name": "Temperatura exterioară sub care pornește pompa de circulație (protecție antiîngheț)"
+      }
+    }
+  },
+  "exceptions": {
+    "write_failed": {
+      "message": "{name}: dispozitivul nu a confirmat valoarea {value} în registrul {address} după {attempts} încercări."
+    },
+    "device_offline": {
+      "message": "{name}: dispozitivul este offline, valoarea nu poate fi scrisă."
+    },
+    "heating_not_enabled": {
+      "message": "Modul Încălzire nu poate fi utilizat deoarece încălzirea nu este permisă. Pentru a utiliza acest mod, permiteți mai întâi încălzirea."
+    },
+    "cooling_not_enabled": {
+      "message": "Modul Răcire nu poate fi utilizat deoarece răcirea nu este permisă. Pentru a utiliza acest mod, permiteți mai întâi răcirea."
+    },
+    "cooling_in_use": {
+      "message": "În prezent este selectat modul de funcționare Răcire, de aceea răcirea nu poate fi dezactivată. Schimbați mai întâi modul de funcționare în Auto sau Încălzire, apoi puteți dezactiva răcirea."
+    },
+    "heating_in_use": {
+      "message": "În prezent este selectat modul de funcționare Încălzire, de aceea încălzirea nu poate fi dezactivată. Schimbați mai întâi modul de funcționare în Auto sau Răcire, apoi puteți dezactiva încălzirea."
+    },
+    "write_in_progress": {
+      "message": "Se scrie în pompa de căldură, așteptați finalizarea."
+    },
+    "auto_mode_off": {
+      "message": "În modul Auto temperatura nu poate fi modificată când pompa de căldură este oprită. Porniți pompa de căldură sau selectați modul Încălzire ori Răcire."
+    },
+    "auto_mode_undecided": {
+      "message": "Pompa de căldură nu a decis încă dacă va încălzi sau va răci, de aceea temperatura nu poate fi modificată deocamdată. Încercați din nou peste puțin timp."
+    },
+    "write_cancelled": {
+      "message": "Pornirea a fost anulată deoarece pompa de căldură a fost oprită între timp."
+    }
+  }
+}

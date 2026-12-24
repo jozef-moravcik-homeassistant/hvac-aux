@@ -1,0 +1,641 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "AUX device",
+        "description": "Basic settings of the heat pump or air conditioner",
+        "data": {
+          "name": "Device name",
+          "model": "Model",
+          "modbus_device_id": "Modbus Device ID"
+        }
+      },
+      "modbus_connection_type": {
+        "title": "Modbus connection",
+        "description": "Select the type of Modbus connection",
+        "data": {
+          "modbus_connection_type": "Connection Type"
+        }
+      },
+      "modbus_existing_node": {
+        "title": "Existing Modbus Node",
+        "description": "Select an existing Modbus node defined in the system",
+        "data": {
+          "modbus_node_name": "Modbus Node"
+        }
+      },
+      "modbus_usb": {
+        "title": "Modbus – USB port (serial)",
+        "description": "Configure the Modbus serial (USB) connection",
+        "data": {
+          "port": "USB Port (port)",
+          "baudrate": "Baud Rate (baudrate)",
+          "bytesize": "Data Size (bytesize)",
+          "stopbits": "Stop Bits (stopbits)",
+          "parity": "Parity (parity)",
+          "delay": "Delay in seconds (delay)",
+          "message_wait_millisecond": "Message Wait in milliseconds (message_wait_millisecond)",
+          "timeout": "Timeout in seconds (timeout)"
+        }
+      },
+      "modbus_tcp": {
+        "title": "Modbus – TCP server",
+        "description": "Configure the Modbus TCP connection",
+        "data": {
+          "host": "IP Address / Hostname (host)",
+          "port": "Port (port)",
+          "message_wait_millisecond": "Message Wait in milliseconds (message_wait_millisecond)",
+          "timeout": "Timeout in seconds (timeout)",
+          "rtu_conversion": "RTU over TCP/UDP (converter in transparent mode)"
+        },
+        "data_description": {
+          "rtu_conversion": "Enable only if the converter has its own Modbus TCP → RTU conversion turned OFF (transparent mode). If the converter converts Modbus TCP to RTU itself, leave this disabled."
+        }
+      },
+      "modbus_udp": {
+        "title": "Modbus – UDP server",
+        "description": "Configure the Modbus UDP connection",
+        "data": {
+          "host": "IP Address / Hostname (host)",
+          "port": "Port (port)",
+          "message_wait_millisecond": "Message Wait in milliseconds (message_wait_millisecond)",
+          "timeout": "Timeout in seconds (timeout)",
+          "rtu_conversion": "RTU over TCP/UDP (converter in transparent mode)"
+        },
+        "data_description": {
+          "rtu_conversion": "Enable only if the converter has its own Modbus TCP → RTU conversion turned OFF (transparent mode). If the converter converts Modbus TCP to RTU itself, leave this disabled."
+        }
+      },
+      "communication": {
+        "title": "Communication",
+        "description": "Reading and writing of data",
+        "data": {
+          "interval": "Interval [s]",
+          "write_attempts": "Number of write attempts"
+        },
+        "data_description": {
+          "interval": "How often the data are read from the device (5 to 60 s).",
+          "write_attempts": "How many times a write is repeated until the device confirms the new value (5 to 100)."
+        }
+      }
+    },
+    "error": {
+      "no_modbus_nodes": "No Modbus nodes found in the system. Please define at least one Modbus hub first.",
+      "no_serial_ports": "No free serial ports found. All ports may already be in use.",
+      "already_configured": "This device (same connection and Device ID) is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "AUX device",
+        "description": "Basic settings of the heat pump or air conditioner",
+        "data": {
+          "model": "Model",
+          "modbus_device_id": "Modbus Device ID"
+        }
+      },
+      "modbus_connection_type": {
+        "title": "Modbus connection",
+        "description": "Select the type of Modbus connection",
+        "data": {
+          "modbus_connection_type": "Connection Type"
+        }
+      },
+      "modbus_existing_node": {
+        "title": "Existing Modbus Node",
+        "description": "Select an existing Modbus node defined in the system",
+        "data": {
+          "modbus_node_name": "Modbus Node"
+        }
+      },
+      "modbus_usb": {
+        "title": "Modbus – USB port (serial)",
+        "description": "Configure the Modbus serial (USB) connection",
+        "data": {
+          "port": "USB Port (port)",
+          "baudrate": "Baud Rate (baudrate)",
+          "bytesize": "Data Size (bytesize)",
+          "stopbits": "Stop Bits (stopbits)",
+          "parity": "Parity (parity)",
+          "delay": "Delay in seconds (delay)",
+          "message_wait_millisecond": "Message Wait in milliseconds (message_wait_millisecond)",
+          "timeout": "Timeout in seconds (timeout)"
+        }
+      },
+      "modbus_tcp": {
+        "title": "Modbus – TCP server",
+        "description": "Configure the Modbus TCP connection",
+        "data": {
+          "host": "IP Address / Hostname (host)",
+          "port": "Port (port)",
+          "message_wait_millisecond": "Message Wait in milliseconds (message_wait_millisecond)",
+          "timeout": "Timeout in seconds (timeout)",
+          "rtu_conversion": "RTU over TCP/UDP (converter in transparent mode)"
+        },
+        "data_description": {
+          "rtu_conversion": "Enable only if the converter has its own Modbus TCP → RTU conversion turned OFF (transparent mode). If the converter converts Modbus TCP to RTU itself, leave this disabled."
+        }
+      },
+      "modbus_udp": {
+        "title": "Modbus – UDP server",
+        "description": "Configure the Modbus UDP connection",
+        "data": {
+          "host": "IP Address / Hostname (host)",
+          "port": "Port (port)",
+          "message_wait_millisecond": "Message Wait in milliseconds (message_wait_millisecond)",
+          "timeout": "Timeout in seconds (timeout)",
+          "rtu_conversion": "RTU over TCP/UDP (converter in transparent mode)"
+        },
+        "data_description": {
+          "rtu_conversion": "Enable only if the converter has its own Modbus TCP → RTU conversion turned OFF (transparent mode). If the converter converts Modbus TCP to RTU itself, leave this disabled."
+        }
+      },
+      "communication": {
+        "title": "Communication",
+        "description": "Reading and writing of data",
+        "data": {
+          "interval": "Interval [s]",
+          "write_attempts": "Number of write attempts"
+        },
+        "data_description": {
+          "interval": "How often the data are read from the device (5 to 60 s).",
+          "write_attempts": "How many times a write is repeated until the device confirms the new value (5 to 100)."
+        }
+      }
+    },
+    "error": {
+      "no_modbus_nodes": "No Modbus nodes found in the system. Please define at least one Modbus hub first.",
+      "no_serial_ports": "No free serial ports found. All ports may already be in use.",
+      "already_configured": "This device (same connection and Device ID) is already configured."
+    }
+  },
+  "selector": {
+    "modbus_connection_type": {
+      "options": {
+        "existing_node": "Existing Modbus Node",
+        "usb": "USB Port",
+        "tcp": "TCP Server",
+        "udp": "UDP Server"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "communication_status": {
+        "name": "Communication status",
+        "state": {
+          "0": "Offline",
+          "1": "Online"
+        }
+      },
+      "power_of_outdoor_unit": {
+        "name": "Outdoor unit rated power"
+      },
+      "output_heating_power": {
+        "name": "Current heating power"
+      },
+      "output_heating_energy_daily": {
+        "name": "Heating energy produced - daily"
+      },
+      "output_cooling_power": {
+        "name": "Current cooling power"
+      },
+      "output_cooling_energy_daily": {
+        "name": "Cooling energy produced - daily"
+      },
+      "heating_cop_daily": {
+        "name": "Heating COP - daily"
+      },
+      "cooling_cop_daily": {
+        "name": "Cooling COP - daily"
+      },
+      "outdoor_unit_operating_mode": {
+        "name": "Outdoor unit operating mode",
+        "state": {
+          "stop": "Stop",
+          "cooling": "Cooling",
+          "heating": "Heating",
+          "dhw": "DHW"
+        }
+      },
+      "compressor_frequency": {
+        "name": "Compressor frequency"
+      },
+      "fan_speed": {
+        "name": "Fan speed"
+      },
+      "expansion_valve": {
+        "name": "Expansion valve opening"
+      },
+      "compressor_current": {
+        "name": "Compressor input current"
+      },
+      "target_frequency": {
+        "name": "Target frequency"
+      },
+      "dc_bus_voltage": {
+        "name": "Inverter DC bus voltage"
+      },
+      "inverter_input_current": {
+        "name": "Inverter input current"
+      },
+      "inverter_module_temperature": {
+        "name": "Inverter module temperature"
+      },
+      "suction_temperature": {
+        "name": "Compressor suction temperature"
+      },
+      "discharge_temperature": {
+        "name": "Compressor discharge temperature"
+      },
+      "outdoor_exchanger_temperature": {
+        "name": "Outdoor exchanger temperature"
+      },
+      "outdoor_temperature": {
+        "name": "Outdoor temperature"
+      },
+      "compressor_pressure": {
+        "name": "Refrigerant pressure"
+      },
+      "two_b": {
+        "name": "Final outlet water temperature (after the heater)"
+      },
+      "plate_water_input_temperature": {
+        "name": "Exchanger inlet water temperature"
+      },
+      "plate_water_output_temperature": {
+        "name": "Exchanger outlet water temperature"
+      },
+      "water_tank_temperature": {
+        "name": "DHW tank temperature"
+      },
+      "plate_fluid_output_temperature": {
+        "name": "Exchanger outlet refrigerant temperature"
+      },
+      "plate_fluid_input_temperature": {
+        "name": "Exchanger inlet refrigerant temperature"
+      },
+      "room_temperature": {
+        "name": "Room temperature"
+      },
+      "odu_error_code": {
+        "name": "Outdoor unit error code"
+      },
+      "idu_error_code": {
+        "name": "Indoor unit error code"
+      },
+      "odu_error": {
+        "name": "Outdoor unit error",
+        "state": {
+          "no_error": "No error",
+          "forced_operation": "Forced or fixed frequency operation",
+          "module_protection": "Module protection or compressor phase current bias voltage fault",
+          "driver_hardware": "Compressor drive hardware protection or drive EEPROM fault",
+          "driver_software_protection": "Driver module software protection",
+          "overcurrent": "Overcurrent protection",
+          "ac_voltage": "AC overvoltage or undervoltage protection",
+          "module_temperature_sensor": "IPM/PFC module temperature sensor fault",
+          "module_overheat": "IPM/PFC module overheat protection",
+          "fan": "Outdoor DC fan fault",
+          "compressor_start": "Compressor start or out of step fault",
+          "pfc": "PFC protection or PFC bias voltage fault",
+          "high_pressure_switch": "High pressure switch protection",
+          "low_pressure": "Low pressure protection",
+          "outdoor_temperature_sensor": "Outdoor temperature sensor fault",
+          "defrost_sensor": "Outdoor defrost sensor fault",
+          "discharge_sensor": "Compressor discharge temperature sensor fault",
+          "suction_sensor": "Return gas temperature sensor fault",
+          "indoor_unit_communication": "Communication fault between the outdoor and indoor unit",
+          "driver_communication": "Communication fault between the driver board and main board",
+          "fan_driver_communication": "Communication fault between the main board and DC fan drive module",
+          "unit_count": "Wrong number of outdoor units or address setting",
+          "eeprom": "Main board EEPROM or DIP switch setting fault",
+          "four_way_valve": "Four-way valve reversing fault",
+          "discharge_temperature_high": "Compressor discharge temperature too high",
+          "high_pressure_sensor": "High pressure sensor fault",
+          "high_pressure": "High pressure protection",
+          "discharge_temperature_low": "Compressor discharge temperature too low"
+        }
+      },
+      "idu_error": {
+        "name": "Indoor unit error",
+        "state": {
+          "no_error": "No error",
+          "expansion_board_communication": "Expansion board communication fault",
+          "floor_heating_inlet_sensor": "Floor heating water inlet temperature sensor (TWI_FLH) fault",
+          "solar_sensor": "Solar temperature sensor (Tsolar) fault",
+          "final_outlet_sensor": "Final outlet water temperature sensor (Two2) fault",
+          "inlet_sensor": "Inlet water temperature sensor (Twi) fault",
+          "outlet_sensor": "Outlet water temperature sensor (Two1) fault",
+          "water_tank_sensor": "Water tank temperature sensor (Twt) fault",
+          "anti_freezing_low_pressure": "Anti-freezing low pressure switch (AFLP) protection",
+          "flow_switch_early_closing": "Early closing fault of the water flow switch",
+          "refrigerant_liquid_sensor": "Refrigerant liquid temperature sensor (Tici) fault",
+          "refrigerant_gas_sensor": "Refrigerant gas temperature sensor (Tico) fault",
+          "water_pump": "Indoor unit water pump fault",
+          "water_flow": "Water flow fault",
+          "eeprom": "EEPROM fault",
+          "outdoor_unit_communication": "Communication fault between the indoor and outdoor unit",
+          "controller_communication": "Communication fault between the controller and indoor unit",
+          "electric_heating_overheat": "Electric heating overheat protection"
+        }
+      },
+      "odu_software": {
+        "name": "Outdoor unit software"
+      },
+      "idu_software": {
+        "name": "Indoor unit software"
+      },
+      "target_water_temperature": {
+        "name": "Main zone target water temperature"
+      },
+      "second_zone_target_water_temperature": {
+        "name": "Second zone target water temperature"
+      },
+      "buffer_tank_temperature": {
+        "name": "Buffer tank temperature"
+      },
+      "under_floor_heating_inlet_water_temperature": {
+        "name": "Underfloor heating inlet water temperature"
+      },
+      "solar_temperature": {
+        "name": "Solar water temperature"
+      },
+      "water_flow": {
+        "name": "Water flow"
+      },
+      "clock_deviation": {
+        "name": "Heat pump clock deviation"
+      },
+      "total_power_consumption_daily": {
+        "name": "Electricity consumption - daily"
+      },
+      "wired_controller_software": {
+        "name": "Wired controller software"
+      },
+      "t_pump_on": {
+        "name": "Circulation pump interval – on time"
+      },
+      "t_pump_off": {
+        "name": "Circulation pump interval – off time"
+      }
+    },
+    "binary_sensor": {
+      "magnetic_valve_1_1": {
+        "name": "3-way valve heating/DHW – output 1 (MV1_1)"
+      },
+      "magnetic_valve_1_2": {
+        "name": "3-way valve heating/DHW – output 2 (MV1_2)"
+      },
+      "magnetic_valve_2": {
+        "name": "2-way valve radiators/fan coil (MV2)"
+      },
+      "internal_water_pump": {
+        "name": "Internal circulation pump"
+      },
+      "external_water_pump": {
+        "name": "External circulation pump"
+      },
+      "water_pump_for_dhw": {
+        "name": "DHW circulation pump"
+      },
+      "pipe_backup_heater": {
+        "name": "Inline backup heater"
+      },
+      "tank_backup_heater": {
+        "name": "DHW tank backup heater"
+      },
+      "magnetic_valve_3_1": {
+        "name": "Underfloor heating mixing valve – output 1 (MV3_1)"
+      },
+      "magnetic_valve_3_2": {
+        "name": "Underfloor heating mixing valve – output 2 (MV3_2)"
+      },
+      "water_pump_s": {
+        "name": "Solar circulation pump"
+      },
+      "water_pump_flh": {
+        "name": "Underfloor heating circulation pump"
+      },
+      "plate_e_heater": {
+        "name": "Exchanger electric heater (freeze protection)"
+      },
+      "et_e_heater": {
+        "name": "Expansion tank electric heater (ET)"
+      },
+      "gas": {
+        "name": "Additional heat source – gas boiler (AHS)"
+      },
+      "defrost": {
+        "name": "Outdoor unit defrost"
+      },
+      "chassis_heater": {
+        "name": "Outdoor unit base pan heater"
+      },
+      "pipe_backup_heater_1": {
+        "name": "Inline backup heater 1"
+      },
+      "pipe_backup_heater_2": {
+        "name": "Inline backup heater 2"
+      }
+    },
+    "switch": {
+      "on_off": {
+        "name": "ON/OFF"
+      },
+      "dhw_mode_on_off": {
+        "name": "Enable DHW heating"
+      },
+      "dhw_desinfect": {
+        "name": "Enable periodic DHW tank disinfection"
+      },
+      "dhw_priority_on_off": {
+        "name": "DHW heating priority over heating and cooling"
+      },
+      "dhw_pump_on_off": {
+        "name": "Enable DHW circulation pump"
+      },
+      "cool_mode_on_off": {
+        "name": "Enable cooling"
+      },
+      "heat_mode_on_off": {
+        "name": "Enable heating"
+      }
+    },
+    "select": {
+      "indoor_unit_operating_mode": {
+        "name": "Operating mode",
+        "state": {
+          "auto": "Auto",
+          "cooling": "Cooling",
+          "heating": "Heating"
+        }
+      },
+      "silent_mode": {
+        "name": "Silent mode",
+        "state": {
+          "off": "OFF",
+          "type_1": "Type-1",
+          "type_2": "Type-2"
+        }
+      },
+      "c_emission_1": {
+        "name": "Zone 1 cooling emitter type",
+        "state": {
+          "radiators": "Radiators",
+          "floor_heating": "Floor heating",
+          "fan_coil_unit": "Fan coil unit"
+        }
+      },
+      "c_emission_2": {
+        "name": "Zone 2 cooling emitter type",
+        "state": {
+          "radiators": "Radiators",
+          "floor_heating": "Floor heating",
+          "fan_coil_unit": "Fan coil unit"
+        }
+      },
+      "h_emission_1": {
+        "name": "Zone 1 heating emitter type",
+        "state": {
+          "radiators": "Radiators",
+          "floor_heating": "Floor heating",
+          "fan_coil_unit": "Fan coil unit"
+        }
+      },
+      "h_emission_2": {
+        "name": "Zone 2 heating emitter type",
+        "state": {
+          "radiators": "Radiators",
+          "floor_heating": "Floor heating",
+          "fan_coil_unit": "Fan coil unit"
+        }
+      }
+    },
+    "number": {
+      "temperature_setpoint": {
+        "name": "Temperature setpoint"
+      },
+      "tao_dhwmax": {
+        "name": "Maximum outdoor temperature for DHW heating by the heat pump"
+      },
+      "tao_dhwmin": {
+        "name": "Minimum outdoor temperature for DHW heating by the heat pump"
+      },
+      "twt_di": {
+        "name": "DHW disinfection temperature"
+      },
+      "t_tbh_delay": {
+        "name": "DHW tank heater switch-on delay after compressor start"
+      },
+      "t_di_hightemp": {
+        "name": "Disinfection temperature hold time"
+      },
+      "t_di_max": {
+        "name": "Maximum total time of the disinfection cycle"
+      },
+      "t_dhwhp_restrict": {
+        "name": "Time reserved for heating/cooling between two DHW cycles"
+      },
+      "t_dhwhp_max": {
+        "name": "Maximum continuous time of DHW heating by the heat pump"
+      },
+      "dhw_pump_run_time": {
+        "name": "DHW circulation pump run time after start"
+      },
+      "tao_cmax": {
+        "name": "Maximum outdoor temperature for cooling"
+      },
+      "tao_cmin": {
+        "name": "Minimum outdoor temperature for cooling"
+      },
+      "tsetac_c1": {
+        "name": "Cooling curve – water temperature at point 1"
+      },
+      "tsetac_c2": {
+        "name": "Cooling curve – water temperature at point 2"
+      },
+      "tao_c1": {
+        "name": "Cooling curve – outdoor temperature at point 1"
+      },
+      "tao_c2": {
+        "name": "Cooling curve – outdoor temperature at point 2"
+      },
+      "dtsc_off": {
+        "name": "Cooling switch-off hysteresis"
+      },
+      "dtsc_on": {
+        "name": "Cooling switch-on hysteresis"
+      },
+      "tao_autocmin": {
+        "name": "Automatic mode – outdoor temperature above which the unit cools"
+      },
+      "tao_autohmax": {
+        "name": "Automatic mode – outdoor temperature below which the unit heats"
+      },
+      "tao_hmax": {
+        "name": "Maximum outdoor temperature for heating"
+      },
+      "tao_hmin": {
+        "name": "Minimum outdoor temperature for heating"
+      },
+      "tsetac_h1": {
+        "name": "Heating curve – water temperature at point 1"
+      },
+      "tsetac_h2": {
+        "name": "Heating curve – water temperature at point 2"
+      },
+      "tao_h1": {
+        "name": "Heating curve – outdoor temperature at point 1"
+      },
+      "tao_h2": {
+        "name": "Heating curve – outdoor temperature at point 2"
+      },
+      "dtsh_off": {
+        "name": "Heating switch-off hysteresis"
+      },
+      "dtsh_on": {
+        "name": "Heating switch-on hysteresis"
+      },
+      "power_input_setting": {
+        "name": "Power setting"
+      },
+      "tao_pump_on": {
+        "name": "Outdoor temperature below which the circulation pump switches on (freeze protection)"
+      }
+    }
+  },
+  "exceptions": {
+    "write_failed": {
+      "message": "{name}: the device did not confirm value {value} in register {address} after {attempts} attempts."
+    },
+    "device_offline": {
+      "message": "{name}: the device is offline, the value cannot be written."
+    },
+    "heating_not_enabled": {
+      "message": "The Heating mode cannot be used because heating is not enabled. To use this mode, enable heating first."
+    },
+    "cooling_not_enabled": {
+      "message": "The Cooling mode cannot be used because cooling is not enabled. To use this mode, enable cooling first."
+    },
+    "cooling_in_use": {
+      "message": "The Cooling operating mode is currently selected, so cooling cannot be disabled. Change the operating mode to Auto or Heating first, then you can disable cooling."
+    },
+    "heating_in_use": {
+      "message": "The Heating operating mode is currently selected, so heating cannot be disabled. Change the operating mode to Auto or Cooling first, then you can disable heating."
+    },
+    "write_in_progress": {
+      "message": "The previous change is still being written to the unit. Wait until it is finished."
+    },
+    "auto_mode_off": {
+      "message": "The target temperature cannot be changed in the Auto mode while the unit is off. Switch the unit on, or select the Heating or Cooling mode."
+    },
+    "auto_mode_undecided": {
+      "message": "The unit has not decided between heating and cooling yet, so the target temperature cannot be changed. Try again in a while."
+    },
+    "write_cancelled": {
+      "message": "Switching on was cancelled because the unit was switched off."
+    }
+  }
+}

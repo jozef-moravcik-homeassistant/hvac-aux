@@ -1,0 +1,350 @@
+{
+  "entity": {
+    "sensor": {
+      "power_of_outdoor_unit": {
+        "default": "mdi:alpha-p-circle-outline"
+      },
+      "output_heating_power": {
+        "default": "mdi:heat-wave"
+      },
+      "output_heating_energy_daily": {
+        "default": "mdi:heat-wave"
+      },
+      "output_cooling_power": {
+        "default": "mdi:snowflake"
+      },
+      "output_cooling_energy_daily": {
+        "default": "mdi:snowflake"
+      },
+      "heating_cop_daily": {
+        "default": "mdi:gauge"
+      },
+      "cooling_cop_daily": {
+        "default": "mdi:gauge"
+      },
+      "outdoor_unit_operating_mode": {
+        "default": "mdi:auto-mode"
+      },
+      "compressor_frequency": {
+        "default": "mdi:sine-wave"
+      },
+      "fan_speed": {
+        "default": "mdi:fan"
+      },
+      "expansion_valve": {
+        "default": "mdi:pipe-valve"
+      },
+      "compressor_current": {
+        "default": "mdi:current-ac"
+      },
+      "target_frequency": {
+        "default": "mdi:sine-wave"
+      },
+      "dc_bus_voltage": {
+        "default": "mdi:current-dc"
+      },
+      "inverter_input_current": {
+        "default": "mdi:current-ac"
+      },
+      "inverter_module_temperature": {
+        "default": "mdi:thermometer"
+      },
+      "suction_temperature": {
+        "default": "mdi:coolant-temperature"
+      },
+      "discharge_temperature": {
+        "default": "mdi:coolant-temperature"
+      },
+      "outdoor_exchanger_temperature": {
+        "default": "mdi:coolant-temperature"
+      },
+      "outdoor_temperature": {
+        "default": "mdi:sun-thermometer-outline"
+      },
+      "compressor_pressure": {
+        "default": "mdi:gauge-full"
+      },
+      "two_b": {
+        "default": "mdi:thermometer-water"
+      },
+      "plate_water_input_temperature": {
+        "default": "mdi:thermometer-water"
+      },
+      "plate_water_output_temperature": {
+        "default": "mdi:thermometer-water"
+      },
+      "water_tank_temperature": {
+        "default": "mdi:storage-tank"
+      },
+      "plate_fluid_output_temperature": {
+        "default": "mdi:thermometer-lines"
+      },
+      "plate_fluid_input_temperature": {
+        "default": "mdi:thermometer-lines"
+      },
+      "room_temperature": {
+        "default": "mdi:home-thermometer-outline"
+      },
+      "odu_error_code": {
+        "default": "mdi:alert-outline"
+      },
+      "idu_error_code": {
+        "default": "mdi:alert-outline"
+      },
+      "odu_error": {
+        "default": "mdi:alert-circle-outline",
+        "state": {
+          "no_error": "mdi:check-circle-outline"
+        }
+      },
+      "idu_error": {
+        "default": "mdi:alert-circle-outline",
+        "state": {
+          "no_error": "mdi:check-circle-outline"
+        }
+      },
+      "odu_software": {
+        "default": "mdi:information-variant-circle-outline"
+      },
+      "idu_software": {
+        "default": "mdi:information-variant-circle-outline"
+      },
+      "target_water_temperature": {
+        "default": "mdi:thermometer-water"
+      },
+      "second_zone_target_water_temperature": {
+        "default": "mdi:thermometer-water"
+      },
+      "buffer_tank_temperature": {
+        "default": "mdi:thermometer-water"
+      },
+      "under_floor_heating_inlet_water_temperature": {
+        "default": "mdi:thermometer-water"
+      },
+      "solar_temperature": {
+        "default": "mdi:sun-thermometer"
+      },
+      "water_flow": {
+        "default": "mdi:waves-arrow-right"
+      },
+      "clock_deviation": {
+        "default": "mdi:clock-alert-outline"
+      },
+      "total_power_consumption_daily": {
+        "default": "mdi:lightning-bolt"
+      },
+      "wired_controller_software": {
+        "default": "mdi:information-variant-circle-outline"
+      },
+      "t_pump_on": {
+        "default": "mdi:av-timer"
+      },
+      "t_pump_off": {
+        "default": "mdi:av-timer"
+      },
+      "communication_status": {
+        "default": "mdi:lan-disconnect",
+        "state": {
+          "1": "mdi:lan-connect"
+        }
+      }
+    },
+    "binary_sensor": {
+      "magnetic_valve_1_1": {
+        "default": "mdi:pipe-valve"
+      },
+      "magnetic_valve_1_2": {
+        "default": "mdi:pipe-valve"
+      },
+      "magnetic_valve_2": {
+        "default": "mdi:pipe-valve"
+      },
+      "internal_water_pump": {
+        "default": "mdi:pump"
+      },
+      "external_water_pump": {
+        "default": "mdi:pump"
+      },
+      "water_pump_for_dhw": {
+        "default": "mdi:pump"
+      },
+      "pipe_backup_heater": {
+        "default": "mdi:heating-coil"
+      },
+      "tank_backup_heater": {
+        "default": "mdi:heating-coil"
+      },
+      "magnetic_valve_3_1": {
+        "default": "mdi:pipe-valve"
+      },
+      "magnetic_valve_3_2": {
+        "default": "mdi:pipe-valve"
+      },
+      "water_pump_s": {
+        "default": "mdi:pump"
+      },
+      "water_pump_flh": {
+        "default": "mdi:pump"
+      },
+      "plate_e_heater": {
+        "default": "mdi:heat-wave"
+      },
+      "et_e_heater": {
+        "default": "mdi:heat-wave"
+      },
+      "gas": {
+        "default": "mdi:fire"
+      },
+      "defrost": {
+        "default": "mdi:car-defrost-rear"
+      },
+      "chassis_heater": {
+        "default": "mdi:heat-wave"
+      },
+      "pipe_backup_heater_1": {
+        "default": "mdi:heating-coil"
+      },
+      "pipe_backup_heater_2": {
+        "default": "mdi:heating-coil"
+      }
+    },
+    "switch": {
+      "on_off": {
+        "default": "mdi:heat-pump",
+        "state": {
+          "off": "mdi:heat-pump-outline"
+        }
+      },
+      "dhw_mode_on_off": {
+        "default": "mdi:water-thermometer-outline"
+      },
+      "dhw_desinfect": {
+        "default": "mdi:bacteria-outline"
+      },
+      "dhw_priority_on_off": {
+        "default": "mdi:priority-high"
+      },
+      "dhw_pump_on_off": {
+        "default": "mdi:pump"
+      },
+      "cool_mode_on_off": {
+        "default": "mdi:air-conditioner"
+      },
+      "heat_mode_on_off": {
+        "default": "mdi:heat-wave"
+      }
+    },
+    "select": {
+      "indoor_unit_operating_mode": {
+        "default": "mdi:format-list-numbered"
+      },
+      "silent_mode": {
+        "default": "mdi:fan-chevron-down"
+      },
+      "c_emission_1": {
+        "default": "mdi:radiator"
+      },
+      "c_emission_2": {
+        "default": "mdi:radiator"
+      },
+      "h_emission_1": {
+        "default": "mdi:radiator"
+      },
+      "h_emission_2": {
+        "default": "mdi:radiator"
+      }
+    },
+    "number": {
+      "temperature_setpoint": {
+        "default": "mdi:thermostat"
+      },
+      "tao_dhwmax": {
+        "default": "mdi:thermometer-high"
+      },
+      "tao_dhwmin": {
+        "default": "mdi:thermometer-low"
+      },
+      "twt_di": {
+        "default": "mdi:thermometer-alert"
+      },
+      "t_tbh_delay": {
+        "default": "mdi:timer-sand"
+      },
+      "t_di_hightemp": {
+        "default": "mdi:timer-sand"
+      },
+      "t_di_max": {
+        "default": "mdi:clock-alert-outline"
+      },
+      "t_dhwhp_restrict": {
+        "default": "mdi:timer-pause-outline"
+      },
+      "t_dhwhp_max": {
+        "default": "mdi:timer-alert-outline"
+      },
+      "dhw_pump_run_time": {
+        "default": "mdi:timer-sand"
+      },
+      "tao_cmax": {
+        "default": "mdi:thermometer-high"
+      },
+      "tao_cmin": {
+        "default": "mdi:thermometer-low"
+      },
+      "tsetac_c1": {
+        "default": "mdi:thermometer"
+      },
+      "tsetac_c2": {
+        "default": "mdi:thermometer"
+      },
+      "tao_c1": {
+        "default": "mdi:thermometer"
+      },
+      "tao_c2": {
+        "default": "mdi:thermometer"
+      },
+      "dtsc_off": {
+        "default": "mdi:thermometer"
+      },
+      "dtsc_on": {
+        "default": "mdi:thermometer"
+      },
+      "tao_autocmin": {
+        "default": "mdi:snowflake-thermometer"
+      },
+      "tao_autohmax": {
+        "default": "mdi:sun-thermometer"
+      },
+      "tao_hmax": {
+        "default": "mdi:thermometer-high"
+      },
+      "tao_hmin": {
+        "default": "mdi:thermometer-low"
+      },
+      "tsetac_h1": {
+        "default": "mdi:thermometer"
+      },
+      "tsetac_h2": {
+        "default": "mdi:thermometer"
+      },
+      "tao_h1": {
+        "default": "mdi:thermometer"
+      },
+      "tao_h2": {
+        "default": "mdi:thermometer"
+      },
+      "dtsh_off": {
+        "default": "mdi:thermometer"
+      },
+      "dtsh_on": {
+        "default": "mdi:thermometer"
+      },
+      "power_input_setting": {
+        "default": "mdi:car-speed-limiter"
+      },
+      "tao_pump_on": {
+        "default": "mdi:thermometer-chevron-up"
+      }
+    }
+  }
+}

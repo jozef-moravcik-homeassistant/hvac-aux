@@ -1,0 +1,641 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Dispositivo AUX",
+        "description": "Impostazioni di base della pompa di calore o del climatizzatore",
+        "data": {
+          "name": "Nome del dispositivo",
+          "model": "Modello",
+          "modbus_device_id": "Modbus Device ID"
+        }
+      },
+      "modbus_connection_type": {
+        "title": "Connessione Modbus",
+        "description": "Selezionare il tipo di connessione Modbus",
+        "data": {
+          "modbus_connection_type": "Tipo di connessione"
+        }
+      },
+      "modbus_existing_node": {
+        "title": "Modbus Node esistente",
+        "description": "Selezionare un Modbus Node esistente definito nel sistema",
+        "data": {
+          "modbus_node_name": "Modbus Node"
+        }
+      },
+      "modbus_usb": {
+        "title": "Modbus – porta USB (seriale)",
+        "description": "Configurazione della connessione Modbus seriale (USB)",
+        "data": {
+          "port": "Porta USB (port)",
+          "baudrate": "Velocità di trasmissione (baudrate)",
+          "bytesize": "Dimensione dei dati (bytesize)",
+          "stopbits": "Bit di stop (stopbits)",
+          "parity": "Parità (parity)",
+          "delay": "Ritardo in secondi (delay)",
+          "message_wait_millisecond": "Attesa tra i messaggi in millisecondi (message_wait_millisecond)",
+          "timeout": "Timeout in secondi (timeout)"
+        }
+      },
+      "modbus_tcp": {
+        "title": "Modbus – server TCP",
+        "description": "Configurazione della connessione Modbus TCP",
+        "data": {
+          "host": "Indirizzo IP / nome host (host)",
+          "port": "Porta (port)",
+          "message_wait_millisecond": "Attesa tra i messaggi in millisecondi (message_wait_millisecond)",
+          "timeout": "Timeout in secondi (timeout)",
+          "rtu_conversion": "RTU over TCP/UDP (convertitore in modalità trasparente)"
+        },
+        "data_description": {
+          "rtu_conversion": "Attivare solo se la conversione Modbus TCP → RTU del convertitore è disattivata (modalità trasparente). Se il convertitore converte da solo Modbus TCP in RTU, lasciare disattivato."
+        }
+      },
+      "modbus_udp": {
+        "title": "Modbus – server UDP",
+        "description": "Configurazione della connessione Modbus UDP",
+        "data": {
+          "host": "Indirizzo IP / nome host (host)",
+          "port": "Porta (port)",
+          "message_wait_millisecond": "Attesa tra i messaggi in millisecondi (message_wait_millisecond)",
+          "timeout": "Timeout in secondi (timeout)",
+          "rtu_conversion": "RTU over TCP/UDP (convertitore in modalità trasparente)"
+        },
+        "data_description": {
+          "rtu_conversion": "Attivare solo se la conversione Modbus TCP → RTU del convertitore è disattivata (modalità trasparente). Se il convertitore converte da solo Modbus TCP in RTU, lasciare disattivato."
+        }
+      },
+      "communication": {
+        "title": "Comunicazione",
+        "description": "Lettura e scrittura dei dati",
+        "data": {
+          "interval": "Intervallo [s]",
+          "write_attempts": "Numero di tentativi di scrittura"
+        },
+        "data_description": {
+          "interval": "Ogni quanto vengono letti i dati dal dispositivo (da 5 a 60 s).",
+          "write_attempts": "Quante volte viene ripetuta la scrittura finché il dispositivo non conferma il nuovo valore (da 5 a 100)."
+        }
+      }
+    },
+    "error": {
+      "no_modbus_nodes": "Nessun Modbus Node trovato nel sistema. Definire prima almeno un hub Modbus.",
+      "no_serial_ports": "Nessuna porta seriale libera trovata. Tutte le porte potrebbero essere già in uso.",
+      "already_configured": "Questo dispositivo (stessa connessione e stesso Device ID) è già configurato."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Dispositivo AUX",
+        "description": "Impostazioni di base della pompa di calore o del climatizzatore",
+        "data": {
+          "model": "Modello",
+          "modbus_device_id": "Modbus Device ID"
+        }
+      },
+      "modbus_connection_type": {
+        "title": "Connessione Modbus",
+        "description": "Selezionare il tipo di connessione Modbus",
+        "data": {
+          "modbus_connection_type": "Tipo di connessione"
+        }
+      },
+      "modbus_existing_node": {
+        "title": "Modbus Node esistente",
+        "description": "Selezionare un Modbus Node esistente definito nel sistema",
+        "data": {
+          "modbus_node_name": "Modbus Node"
+        }
+      },
+      "modbus_usb": {
+        "title": "Modbus – porta USB (seriale)",
+        "description": "Configurazione della connessione Modbus seriale (USB)",
+        "data": {
+          "port": "Porta USB (port)",
+          "baudrate": "Velocità di trasmissione (baudrate)",
+          "bytesize": "Dimensione dei dati (bytesize)",
+          "stopbits": "Bit di stop (stopbits)",
+          "parity": "Parità (parity)",
+          "delay": "Ritardo in secondi (delay)",
+          "message_wait_millisecond": "Attesa tra i messaggi in millisecondi (message_wait_millisecond)",
+          "timeout": "Timeout in secondi (timeout)"
+        }
+      },
+      "modbus_tcp": {
+        "title": "Modbus – server TCP",
+        "description": "Configurazione della connessione Modbus TCP",
+        "data": {
+          "host": "Indirizzo IP / nome host (host)",
+          "port": "Porta (port)",
+          "message_wait_millisecond": "Attesa tra i messaggi in millisecondi (message_wait_millisecond)",
+          "timeout": "Timeout in secondi (timeout)",
+          "rtu_conversion": "RTU over TCP/UDP (convertitore in modalità trasparente)"
+        },
+        "data_description": {
+          "rtu_conversion": "Attivare solo se la conversione Modbus TCP → RTU del convertitore è disattivata (modalità trasparente). Se il convertitore converte da solo Modbus TCP in RTU, lasciare disattivato."
+        }
+      },
+      "modbus_udp": {
+        "title": "Modbus – server UDP",
+        "description": "Configurazione della connessione Modbus UDP",
+        "data": {
+          "host": "Indirizzo IP / nome host (host)",
+          "port": "Porta (port)",
+          "message_wait_millisecond": "Attesa tra i messaggi in millisecondi (message_wait_millisecond)",
+          "timeout": "Timeout in secondi (timeout)",
+          "rtu_conversion": "RTU over TCP/UDP (convertitore in modalità trasparente)"
+        },
+        "data_description": {
+          "rtu_conversion": "Attivare solo se la conversione Modbus TCP → RTU del convertitore è disattivata (modalità trasparente). Se il convertitore converte da solo Modbus TCP in RTU, lasciare disattivato."
+        }
+      },
+      "communication": {
+        "title": "Comunicazione",
+        "description": "Lettura e scrittura dei dati",
+        "data": {
+          "interval": "Intervallo [s]",
+          "write_attempts": "Numero di tentativi di scrittura"
+        },
+        "data_description": {
+          "interval": "Ogni quanto vengono letti i dati dal dispositivo (da 5 a 60 s).",
+          "write_attempts": "Quante volte viene ripetuta la scrittura finché il dispositivo non conferma il nuovo valore (da 5 a 100)."
+        }
+      }
+    },
+    "error": {
+      "no_modbus_nodes": "Nessun Modbus Node trovato nel sistema. Definire prima almeno un hub Modbus.",
+      "no_serial_ports": "Nessuna porta seriale libera trovata. Tutte le porte potrebbero essere già in uso.",
+      "already_configured": "Questo dispositivo (stessa connessione e stesso Device ID) è già configurato."
+    }
+  },
+  "selector": {
+    "modbus_connection_type": {
+      "options": {
+        "existing_node": "Modbus Node esistente",
+        "usb": "Porta USB",
+        "tcp": "Server TCP",
+        "udp": "Server UDP"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "communication_status": {
+        "name": "Stato della comunicazione",
+        "state": {
+          "0": "Offline",
+          "1": "Online"
+        }
+      },
+      "power_of_outdoor_unit": {
+        "name": "Potenza nominale dell’unità esterna"
+      },
+      "output_heating_power": {
+        "name": "Potenza termica attuale"
+      },
+      "output_heating_energy_daily": {
+        "name": "Energia termica prodotta - giornaliera"
+      },
+      "output_cooling_power": {
+        "name": "Potenza frigorifera attuale"
+      },
+      "output_cooling_energy_daily": {
+        "name": "Energia frigorifera prodotta - giornaliera"
+      },
+      "heating_cop_daily": {
+        "name": "COP riscaldamento - giornaliero"
+      },
+      "cooling_cop_daily": {
+        "name": "COP raffrescamento - giornaliero"
+      },
+      "outdoor_unit_operating_mode": {
+        "name": "Modalità di funzionamento dell’unità esterna",
+        "state": {
+          "stop": "Arresto",
+          "cooling": "Raffrescamento",
+          "heating": "Riscaldamento",
+          "dhw": "ACS"
+        }
+      },
+      "compressor_frequency": {
+        "name": "Frequenza del compressore"
+      },
+      "fan_speed": {
+        "name": "Velocità del ventilatore"
+      },
+      "expansion_valve": {
+        "name": "Apertura della valvola di espansione"
+      },
+      "compressor_current": {
+        "name": "Corrente di ingresso del compressore"
+      },
+      "target_frequency": {
+        "name": "Frequenza obiettivo"
+      },
+      "dc_bus_voltage": {
+        "name": "Tensione del bus DC dell’inverter"
+      },
+      "inverter_input_current": {
+        "name": "Corrente di ingresso dell’inverter"
+      },
+      "inverter_module_temperature": {
+        "name": "Temperatura del modulo inverter"
+      },
+      "suction_temperature": {
+        "name": "Temperatura del refrigerante all’ingresso del compressore"
+      },
+      "discharge_temperature": {
+        "name": "Temperatura del refrigerante all’uscita del compressore"
+      },
+      "outdoor_exchanger_temperature": {
+        "name": "Temperatura dello scambiatore esterno"
+      },
+      "outdoor_temperature": {
+        "name": "Temperatura esterna"
+      },
+      "compressor_pressure": {
+        "name": "Pressione del refrigerante nel circuito del compressore"
+      },
+      "two_b": {
+        "name": "Temperatura dell’acqua all’uscita finale (dopo la resistenza)"
+      },
+      "plate_water_input_temperature": {
+        "name": "Temperatura dell’acqua all’ingresso dello scambiatore"
+      },
+      "plate_water_output_temperature": {
+        "name": "Temperatura dell’acqua all’uscita dello scambiatore"
+      },
+      "water_tank_temperature": {
+        "name": "Temperatura dell’acqua nel bollitore ACS"
+      },
+      "plate_fluid_output_temperature": {
+        "name": "Temperatura del refrigerante all’uscita dello scambiatore"
+      },
+      "plate_fluid_input_temperature": {
+        "name": "Temperatura del refrigerante all’ingresso dello scambiatore"
+      },
+      "room_temperature": {
+        "name": "Temperatura ambiente"
+      },
+      "odu_error_code": {
+        "name": "Codice di errore dell’unità esterna"
+      },
+      "idu_error_code": {
+        "name": "Codice di errore dell’unità interna"
+      },
+      "odu_error": {
+        "name": "Guasto dell’unità esterna",
+        "state": {
+          "no_error": "Nessun guasto",
+          "forced_operation": "Funzionamento forzato o a frequenza fissa",
+          "module_protection": "Protezione del modulo di potenza o errore di misura della corrente di fase del compressore",
+          "driver_hardware": "Protezione hardware dell’azionamento del compressore o guasto della sua memoria EEPROM",
+          "driver_software_protection": "Protezione software del modulo di azionamento",
+          "overcurrent": "Protezione da sovracorrente",
+          "ac_voltage": "Protezione da sovratensione o sottotensione di rete",
+          "module_temperature_sensor": "Guasto del sensore di temperatura del modulo IPM/PFC",
+          "module_overheat": "Protezione del modulo IPM/PFC da surriscaldamento",
+          "fan": "Guasto del ventilatore DC dell’unità esterna",
+          "compressor_start": "Errore di avviamento o perdita di sincronismo del compressore",
+          "pfc": "Protezione PFC o errore della tensione di polarizzazione PFC",
+          "high_pressure_switch": "Protezione – pressostato di alta pressione",
+          "low_pressure": "Protezione da bassa pressione",
+          "outdoor_temperature_sensor": "Guasto del sensore di temperatura esterna",
+          "defrost_sensor": "Guasto del sensore di sbrinamento dell’unità esterna",
+          "discharge_sensor": "Guasto del sensore di temperatura di mandata del compressore",
+          "suction_sensor": "Guasto del sensore di temperatura del refrigerante aspirato",
+          "indoor_unit_communication": "Errore di comunicazione tra unità esterna e unità interna",
+          "driver_communication": "Errore di comunicazione tra scheda di azionamento e scheda principale",
+          "fan_driver_communication": "Errore di comunicazione tra la scheda principale e il modulo di azionamento del ventilatore DC",
+          "unit_count": "Numero di unità esterne o indirizzo impostato in modo errato",
+          "eeprom": "Guasto della memoria EEPROM o dei DIP switch della scheda principale",
+          "four_way_valve": "Errore di commutazione della valvola a quattro vie",
+          "discharge_temperature_high": "Temperatura di mandata del compressore troppo alta",
+          "high_pressure_sensor": "Guasto del sensore di alta pressione",
+          "high_pressure": "Protezione da alta pressione",
+          "discharge_temperature_low": "Temperatura di mandata del compressore troppo bassa"
+        }
+      },
+      "idu_error": {
+        "name": "Guasto dell’unità interna",
+        "state": {
+          "no_error": "Nessun guasto",
+          "expansion_board_communication": "Errore di comunicazione con la scheda di espansione",
+          "floor_heating_inlet_sensor": "Guasto del sensore di temperatura dell’acqua all’ingresso del riscaldamento a pavimento (TWI_FLH)",
+          "solar_sensor": "Guasto del sensore di temperatura solare (Tsolar)",
+          "final_outlet_sensor": "Guasto del sensore di temperatura dell’acqua all’uscita finale (Two2)",
+          "inlet_sensor": "Guasto del sensore di temperatura dell’acqua in ingresso (Twi)",
+          "outlet_sensor": "Guasto del sensore di temperatura dell’acqua in uscita (Two1)",
+          "water_tank_sensor": "Guasto del sensore di temperatura del bollitore ACS (Twt)",
+          "anti_freezing_low_pressure": "Protezione antigelo – pressostato di bassa pressione (AFLP)",
+          "flow_switch_early_closing": "Guasto del flussostato dell’acqua – chiusura prematura",
+          "refrigerant_liquid_sensor": "Guasto del sensore di temperatura del refrigerante liquido (Tici)",
+          "refrigerant_gas_sensor": "Guasto del sensore di temperatura del refrigerante gassoso (Tico)",
+          "water_pump": "Guasto della pompa dell’acqua dell’unità interna",
+          "water_flow": "Guasto del flusso d’acqua",
+          "eeprom": "Guasto della memoria EEPROM",
+          "outdoor_unit_communication": "Errore di comunicazione tra unità interna e unità esterna",
+          "controller_communication": "Errore di comunicazione tra comando e unità interna",
+          "electric_heating_overheat": "Protezione della resistenza elettrica da surriscaldamento"
+        }
+      },
+      "odu_software": {
+        "name": "Software dell’unità esterna"
+      },
+      "idu_software": {
+        "name": "Software dell’unità interna"
+      },
+      "target_water_temperature": {
+        "name": "Temperatura obiettivo dell’acqua della zona principale"
+      },
+      "second_zone_target_water_temperature": {
+        "name": "Temperatura obiettivo dell’acqua della seconda zona"
+      },
+      "buffer_tank_temperature": {
+        "name": "Temperatura dell’acqua nell’accumulo inerziale"
+      },
+      "under_floor_heating_inlet_water_temperature": {
+        "name": "Temperatura dell’acqua all’ingresso del riscaldamento a pavimento"
+      },
+      "solar_temperature": {
+        "name": "Temperatura dell’acqua dell’impianto solare"
+      },
+      "water_flow": {
+        "name": "Portata d’acqua"
+      },
+      "clock_deviation": {
+        "name": "Scostamento dell’orologio della pompa di calore"
+      },
+      "total_power_consumption_daily": {
+        "name": "Consumo elettrico - giornaliero"
+      },
+      "wired_controller_software": {
+        "name": "Versione software del comando a filo"
+      },
+      "t_pump_on": {
+        "name": "Intervallo della pompa di circolazione – tempo di accensione"
+      },
+      "t_pump_off": {
+        "name": "Intervallo della pompa di circolazione – tempo di spegnimento"
+      }
+    },
+    "binary_sensor": {
+      "magnetic_valve_1_1": {
+        "name": "Valvola a tre vie riscaldamento/ACS – uscita 1 (MV1_1)"
+      },
+      "magnetic_valve_1_2": {
+        "name": "Valvola a tre vie riscaldamento/ACS – uscita 2 (MV1_2)"
+      },
+      "magnetic_valve_2": {
+        "name": "Valvola a due vie radiatori / fan coil (MV2)"
+      },
+      "internal_water_pump": {
+        "name": "Pompa di circolazione interna"
+      },
+      "external_water_pump": {
+        "name": "Pompa di circolazione esterna"
+      },
+      "water_pump_for_dhw": {
+        "name": "Pompa di ricircolo ACS"
+      },
+      "pipe_backup_heater": {
+        "name": "Resistenza di riserva in linea"
+      },
+      "tank_backup_heater": {
+        "name": "Resistenza di riserva nel bollitore"
+      },
+      "magnetic_valve_3_1": {
+        "name": "Valvola miscelatrice del riscaldamento a pavimento – uscita 1 (MV3_1)"
+      },
+      "magnetic_valve_3_2": {
+        "name": "Valvola miscelatrice del riscaldamento a pavimento – uscita 2 (MV3_2)"
+      },
+      "water_pump_s": {
+        "name": "Pompa di circolazione del circuito solare"
+      },
+      "water_pump_flh": {
+        "name": "Pompa di circolazione del riscaldamento a pavimento"
+      },
+      "plate_e_heater": {
+        "name": "Resistenza elettrica dello scambiatore (protezione antigelo)"
+      },
+      "et_e_heater": {
+        "name": "Resistenza elettrica del vaso di espansione (ET)"
+      },
+      "gas": {
+        "name": "Fonte di calore aggiuntiva – caldaia a gas (AHS)"
+      },
+      "defrost": {
+        "name": "Sbrinamento dell’unità esterna"
+      },
+      "chassis_heater": {
+        "name": "Resistenza della vaschetta dell’unità esterna"
+      },
+      "pipe_backup_heater_1": {
+        "name": "Resistenza di riserva in linea 1"
+      },
+      "pipe_backup_heater_2": {
+        "name": "Resistenza di riserva in linea 2"
+      }
+    },
+    "switch": {
+      "on_off": {
+        "name": "ON/OFF"
+      },
+      "dhw_mode_on_off": {
+        "name": "Abilitazione della produzione di ACS"
+      },
+      "dhw_desinfect": {
+        "name": "Abilitazione della disinfezione periodica del bollitore ACS"
+      },
+      "dhw_priority_on_off": {
+        "name": "Priorità dell’ACS su riscaldamento e raffrescamento"
+      },
+      "dhw_pump_on_off": {
+        "name": "Abilitazione della pompa di ricircolo ACS"
+      },
+      "cool_mode_on_off": {
+        "name": "Abilitazione del raffrescamento"
+      },
+      "heat_mode_on_off": {
+        "name": "Abilitazione del riscaldamento"
+      }
+    },
+    "select": {
+      "indoor_unit_operating_mode": {
+        "name": "Modalità di funzionamento",
+        "state": {
+          "auto": "Auto",
+          "cooling": "Raffrescamento",
+          "heating": "Riscaldamento"
+        }
+      },
+      "silent_mode": {
+        "name": "Modalità silenziosa",
+        "state": {
+          "off": "Disattivata",
+          "type_1": "Tipo 1",
+          "type_2": "Tipo 2"
+        }
+      },
+      "c_emission_1": {
+        "name": "Tipo di terminali di raffrescamento della zona 1",
+        "state": {
+          "radiators": "Radiatori",
+          "floor_heating": "Riscaldamento a pavimento",
+          "fan_coil_unit": "Fan coil"
+        }
+      },
+      "c_emission_2": {
+        "name": "Tipo di terminali di raffrescamento della zona 2",
+        "state": {
+          "radiators": "Radiatori",
+          "floor_heating": "Riscaldamento a pavimento",
+          "fan_coil_unit": "Fan coil"
+        }
+      },
+      "h_emission_1": {
+        "name": "Tipo di terminali di riscaldamento della zona 1",
+        "state": {
+          "radiators": "Radiatori",
+          "floor_heating": "Riscaldamento a pavimento",
+          "fan_coil_unit": "Fan coil"
+        }
+      },
+      "h_emission_2": {
+        "name": "Tipo di terminali di riscaldamento della zona 2",
+        "state": {
+          "radiators": "Radiatori",
+          "floor_heating": "Riscaldamento a pavimento",
+          "fan_coil_unit": "Fan coil"
+        }
+      }
+    },
+    "number": {
+      "temperature_setpoint": {
+        "name": "Impostazione della temperatura"
+      },
+      "tao_dhwmax": {
+        "name": "Temperatura esterna massima per la produzione di ACS con la pompa di calore"
+      },
+      "tao_dhwmin": {
+        "name": "Temperatura esterna minima per la produzione di ACS con la pompa di calore"
+      },
+      "twt_di": {
+        "name": "Temperatura dell’acqua durante la disinfezione ACS"
+      },
+      "t_tbh_delay": {
+        "name": "Ritardo di accensione della resistenza nel bollitore ACS dopo l’avvio del compressore"
+      },
+      "t_di_hightemp": {
+        "name": "Tempo di mantenimento della temperatura di disinfezione"
+      },
+      "t_di_max": {
+        "name": "Durata totale massima del ciclo di disinfezione"
+      },
+      "t_dhwhp_restrict": {
+        "name": "Tempo riservato a riscaldamento/raffrescamento tra due produzioni di ACS"
+      },
+      "t_dhwhp_max": {
+        "name": "Durata continua massima della produzione di ACS con la pompa di calore"
+      },
+      "dhw_pump_run_time": {
+        "name": "Tempo di funzionamento della pompa di ricircolo ACS dopo l’avvio"
+      },
+      "tao_cmax": {
+        "name": "Temperatura esterna massima per il raffrescamento"
+      },
+      "tao_cmin": {
+        "name": "Temperatura esterna minima per il raffrescamento"
+      },
+      "tsetac_c1": {
+        "name": "Curva climatica di raffrescamento – temperatura dell’acqua al punto 1"
+      },
+      "tsetac_c2": {
+        "name": "Curva climatica di raffrescamento – temperatura dell’acqua al punto 2"
+      },
+      "tao_c1": {
+        "name": "Curva climatica di raffrescamento – temperatura esterna al punto 1"
+      },
+      "tao_c2": {
+        "name": "Curva climatica di raffrescamento – temperatura esterna al punto 2"
+      },
+      "dtsc_off": {
+        "name": "Isteresi di spegnimento in raffrescamento"
+      },
+      "dtsc_on": {
+        "name": "Isteresi di accensione in raffrescamento"
+      },
+      "tao_autocmin": {
+        "name": "Modalità Auto – temperatura esterna sopra la quale la pompa raffresca"
+      },
+      "tao_autohmax": {
+        "name": "Modalità Auto – temperatura esterna sotto la quale la pompa riscalda"
+      },
+      "tao_hmax": {
+        "name": "Temperatura esterna massima per il riscaldamento"
+      },
+      "tao_hmin": {
+        "name": "Temperatura esterna minima per il riscaldamento"
+      },
+      "tsetac_h1": {
+        "name": "Curva climatica di riscaldamento – temperatura dell’acqua al punto 1"
+      },
+      "tsetac_h2": {
+        "name": "Curva climatica di riscaldamento – temperatura dell’acqua al punto 2"
+      },
+      "tao_h1": {
+        "name": "Curva climatica di riscaldamento – temperatura esterna al punto 1"
+      },
+      "tao_h2": {
+        "name": "Curva climatica di riscaldamento – temperatura esterna al punto 2"
+      },
+      "dtsh_off": {
+        "name": "Isteresi di spegnimento in riscaldamento"
+      },
+      "dtsh_on": {
+        "name": "Isteresi di accensione in riscaldamento"
+      },
+      "power_input_setting": {
+        "name": "Impostazione della potenza"
+      },
+      "tao_pump_on": {
+        "name": "Temperatura esterna sotto la quale si accende la pompa di circolazione (protezione antigelo)"
+      }
+    }
+  },
+  "exceptions": {
+    "write_failed": {
+      "message": "{name}: il dispositivo non ha confermato il valore {value} nel registro {address} dopo {attempts} tentativi."
+    },
+    "device_offline": {
+      "message": "{name}: il dispositivo è offline, impossibile scrivere il valore."
+    },
+    "heating_not_enabled": {
+      "message": "La modalità Riscaldamento non può essere utilizzata perché il riscaldamento non è abilitato. Per utilizzare questa modalità, abilitare prima il riscaldamento."
+    },
+    "cooling_not_enabled": {
+      "message": "La modalità Raffrescamento non può essere utilizzata perché il raffrescamento non è abilitato. Per utilizzare questa modalità, abilitare prima il raffrescamento."
+    },
+    "cooling_in_use": {
+      "message": "Attualmente è selezionata la modalità di funzionamento Raffrescamento, quindi il raffrescamento non può essere disabilitato. Impostare prima la modalità di funzionamento su Auto o Riscaldamento, poi sarà possibile disabilitare il raffrescamento."
+    },
+    "heating_in_use": {
+      "message": "Attualmente è selezionata la modalità di funzionamento Riscaldamento, quindi il riscaldamento non può essere disabilitato. Impostare prima la modalità di funzionamento su Auto o Raffrescamento, poi sarà possibile disabilitare il riscaldamento."
+    },
+    "write_in_progress": {
+      "message": "È in corso la scrittura nella pompa di calore, attendere il completamento."
+    },
+    "auto_mode_off": {
+      "message": "In modalità Auto la temperatura non può essere modificata quando la pompa di calore è spenta. Accendere la pompa di calore oppure selezionare la modalità Riscaldamento o Raffrescamento."
+    },
+    "auto_mode_undecided": {
+      "message": "La pompa di calore non ha ancora deciso se riscaldare o raffrescare, quindi per ora la temperatura non può essere modificata. Riprovare tra poco."
+    },
+    "write_cancelled": {
+      "message": "L’accensione è stata annullata perché nel frattempo la pompa di calore è stata spenta."
+    }
+  }
+}

@@ -1,0 +1,641 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Urządzenie AUX",
+        "description": "Podstawowe ustawienia pompy ciepła lub klimatyzatora",
+        "data": {
+          "name": "Nazwa urządzenia",
+          "model": "Model",
+          "modbus_device_id": "Modbus Device ID"
+        }
+      },
+      "modbus_connection_type": {
+        "title": "Połączenie Modbus",
+        "description": "Wybierz typ połączenia Modbus",
+        "data": {
+          "modbus_connection_type": "Typ połączenia"
+        }
+      },
+      "modbus_existing_node": {
+        "title": "Istniejący Modbus Node",
+        "description": "Wybierz istniejący Modbus node zdefiniowany w systemie",
+        "data": {
+          "modbus_node_name": "Modbus Node"
+        }
+      },
+      "modbus_usb": {
+        "title": "Modbus – port USB (szeregowy)",
+        "description": "Konfiguracja szeregowego (USB) połączenia Modbus",
+        "data": {
+          "port": "Port USB (port)",
+          "baudrate": "Prędkość transmisji (baudrate)",
+          "bytesize": "Rozmiar danych (bytesize)",
+          "stopbits": "Bity stopu (stopbits)",
+          "parity": "Parzystość (parity)",
+          "delay": "Opóźnienie w sekundach (delay)",
+          "message_wait_millisecond": "Oczekiwanie na wiadomość w milisekundach (message_wait_millisecond)",
+          "timeout": "Limit czasu w sekundach (timeout)"
+        }
+      },
+      "modbus_tcp": {
+        "title": "Modbus – serwer TCP",
+        "description": "Konfiguracja połączenia Modbus TCP",
+        "data": {
+          "host": "Adres IP / nazwa hosta (host)",
+          "port": "Port (port)",
+          "message_wait_millisecond": "Oczekiwanie na wiadomość w milisekundach (message_wait_millisecond)",
+          "timeout": "Limit czasu w sekundach (timeout)",
+          "rtu_conversion": "RTU over TCP/UDP (konwerter w trybie przezroczystym)"
+        },
+        "data_description": {
+          "rtu_conversion": "Włącz tylko wtedy, gdy konwerter ma wyłączoną własną konwersję Modbus TCP → RTU (tryb przezroczysty). Jeśli konwerter sam konwertuje Modbus TCP na RTU, pozostaw wyłączone."
+        }
+      },
+      "modbus_udp": {
+        "title": "Modbus – serwer UDP",
+        "description": "Konfiguracja połączenia Modbus UDP",
+        "data": {
+          "host": "Adres IP / nazwa hosta (host)",
+          "port": "Port (port)",
+          "message_wait_millisecond": "Oczekiwanie na wiadomość w milisekundach (message_wait_millisecond)",
+          "timeout": "Limit czasu w sekundach (timeout)",
+          "rtu_conversion": "RTU over TCP/UDP (konwerter w trybie przezroczystym)"
+        },
+        "data_description": {
+          "rtu_conversion": "Włącz tylko wtedy, gdy konwerter ma wyłączoną własną konwersję Modbus TCP → RTU (tryb przezroczysty). Jeśli konwerter sam konwertuje Modbus TCP na RTU, pozostaw wyłączone."
+        }
+      },
+      "communication": {
+        "title": "Komunikacja",
+        "description": "Odczyt i zapis danych",
+        "data": {
+          "interval": "Interwał [s]",
+          "write_attempts": "Liczba prób zapisu"
+        },
+        "data_description": {
+          "interval": "Jak często odczytywane są dane z urządzenia (od 5 do 60 s).",
+          "write_attempts": "Ile razy zapis jest powtarzany, zanim urządzenie potwierdzi nową wartość (od 5 do 100)."
+        }
+      }
+    },
+    "error": {
+      "no_modbus_nodes": "W systemie nie znaleziono żadnych węzłów Modbus. Najpierw zdefiniuj co najmniej jeden hub Modbus.",
+      "no_serial_ports": "Nie znaleziono wolnych portów szeregowych. Wszystkie porty mogą być już używane.",
+      "already_configured": "To urządzenie (to samo połączenie i Device ID) jest już skonfigurowane."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Urządzenie AUX",
+        "description": "Podstawowe ustawienia pompy ciepła lub klimatyzatora",
+        "data": {
+          "model": "Model",
+          "modbus_device_id": "Modbus Device ID"
+        }
+      },
+      "modbus_connection_type": {
+        "title": "Połączenie Modbus",
+        "description": "Wybierz typ połączenia Modbus",
+        "data": {
+          "modbus_connection_type": "Typ połączenia"
+        }
+      },
+      "modbus_existing_node": {
+        "title": "Istniejący Modbus Node",
+        "description": "Wybierz istniejący Modbus node zdefiniowany w systemie",
+        "data": {
+          "modbus_node_name": "Modbus Node"
+        }
+      },
+      "modbus_usb": {
+        "title": "Modbus – port USB (szeregowy)",
+        "description": "Konfiguracja szeregowego (USB) połączenia Modbus",
+        "data": {
+          "port": "Port USB (port)",
+          "baudrate": "Prędkość transmisji (baudrate)",
+          "bytesize": "Rozmiar danych (bytesize)",
+          "stopbits": "Bity stopu (stopbits)",
+          "parity": "Parzystość (parity)",
+          "delay": "Opóźnienie w sekundach (delay)",
+          "message_wait_millisecond": "Oczekiwanie na wiadomość w milisekundach (message_wait_millisecond)",
+          "timeout": "Limit czasu w sekundach (timeout)"
+        }
+      },
+      "modbus_tcp": {
+        "title": "Modbus – serwer TCP",
+        "description": "Konfiguracja połączenia Modbus TCP",
+        "data": {
+          "host": "Adres IP / nazwa hosta (host)",
+          "port": "Port (port)",
+          "message_wait_millisecond": "Oczekiwanie na wiadomość w milisekundach (message_wait_millisecond)",
+          "timeout": "Limit czasu w sekundach (timeout)",
+          "rtu_conversion": "RTU over TCP/UDP (konwerter w trybie przezroczystym)"
+        },
+        "data_description": {
+          "rtu_conversion": "Włącz tylko wtedy, gdy konwerter ma wyłączoną własną konwersję Modbus TCP → RTU (tryb przezroczysty). Jeśli konwerter sam konwertuje Modbus TCP na RTU, pozostaw wyłączone."
+        }
+      },
+      "modbus_udp": {
+        "title": "Modbus – serwer UDP",
+        "description": "Konfiguracja połączenia Modbus UDP",
+        "data": {
+          "host": "Adres IP / nazwa hosta (host)",
+          "port": "Port (port)",
+          "message_wait_millisecond": "Oczekiwanie na wiadomość w milisekundach (message_wait_millisecond)",
+          "timeout": "Limit czasu w sekundach (timeout)",
+          "rtu_conversion": "RTU over TCP/UDP (konwerter w trybie przezroczystym)"
+        },
+        "data_description": {
+          "rtu_conversion": "Włącz tylko wtedy, gdy konwerter ma wyłączoną własną konwersję Modbus TCP → RTU (tryb przezroczysty). Jeśli konwerter sam konwertuje Modbus TCP na RTU, pozostaw wyłączone."
+        }
+      },
+      "communication": {
+        "title": "Komunikacja",
+        "description": "Odczyt i zapis danych",
+        "data": {
+          "interval": "Interwał [s]",
+          "write_attempts": "Liczba prób zapisu"
+        },
+        "data_description": {
+          "interval": "Jak często odczytywane są dane z urządzenia (od 5 do 60 s).",
+          "write_attempts": "Ile razy zapis jest powtarzany, zanim urządzenie potwierdzi nową wartość (od 5 do 100)."
+        }
+      }
+    },
+    "error": {
+      "no_modbus_nodes": "W systemie nie znaleziono żadnych węzłów Modbus. Najpierw zdefiniuj co najmniej jeden hub Modbus.",
+      "no_serial_ports": "Nie znaleziono wolnych portów szeregowych. Wszystkie porty mogą być już używane.",
+      "already_configured": "To urządzenie (to samo połączenie i Device ID) jest już skonfigurowane."
+    }
+  },
+  "selector": {
+    "modbus_connection_type": {
+      "options": {
+        "existing_node": "Istniejący Modbus Node",
+        "usb": "Port USB",
+        "tcp": "Serwer TCP",
+        "udp": "Serwer UDP"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "communication_status": {
+        "name": "Stan komunikacji",
+        "state": {
+          "0": "Offline",
+          "1": "Online"
+        }
+      },
+      "power_of_outdoor_unit": {
+        "name": "Moc znamionowa jednostki zewnętrznej"
+      },
+      "output_heating_power": {
+        "name": "Aktualna moc grzewcza"
+      },
+      "output_heating_energy_daily": {
+        "name": "Wyprodukowana energia cieplna - dzienna"
+      },
+      "output_cooling_power": {
+        "name": "Aktualna moc chłodnicza"
+      },
+      "output_cooling_energy_daily": {
+        "name": "Wyprodukowana energia chłodnicza - dzienna"
+      },
+      "heating_cop_daily": {
+        "name": "COP ogrzewania - dzienny"
+      },
+      "cooling_cop_daily": {
+        "name": "COP chłodzenia - dzienny"
+      },
+      "outdoor_unit_operating_mode": {
+        "name": "Tryb pracy jednostki zewnętrznej",
+        "state": {
+          "stop": "Stop",
+          "cooling": "Chłodzenie",
+          "heating": "Ogrzewanie",
+          "dhw": "CWU"
+        }
+      },
+      "compressor_frequency": {
+        "name": "Częstotliwość sprężarki"
+      },
+      "fan_speed": {
+        "name": "Prędkość obrotowa wentylatora"
+      },
+      "expansion_valve": {
+        "name": "Stopień otwarcia zaworu rozprężnego"
+      },
+      "compressor_current": {
+        "name": "Prąd wejściowy sprężarki"
+      },
+      "target_frequency": {
+        "name": "Częstotliwość docelowa"
+      },
+      "dc_bus_voltage": {
+        "name": "Napięcie szyny DC falownika"
+      },
+      "inverter_input_current": {
+        "name": "Prąd wejściowy falownika"
+      },
+      "inverter_module_temperature": {
+        "name": "Temperatura modułu falownika"
+      },
+      "suction_temperature": {
+        "name": "Temperatura czynnika na wlocie do sprężarki"
+      },
+      "discharge_temperature": {
+        "name": "Temperatura czynnika na wylocie ze sprężarki"
+      },
+      "outdoor_exchanger_temperature": {
+        "name": "Temperatura wymiennika zewnętrznego"
+      },
+      "outdoor_temperature": {
+        "name": "Temperatura zewnętrzna"
+      },
+      "compressor_pressure": {
+        "name": "Ciśnienie czynnika w obiegu sprężarki"
+      },
+      "two_b": {
+        "name": "Temperatura wody na wyjściu końcowym (za grzałką)"
+      },
+      "plate_water_input_temperature": {
+        "name": "Temperatura wody na wejściu do wymiennika"
+      },
+      "plate_water_output_temperature": {
+        "name": "Temperatura wody na wyjściu z wymiennika"
+      },
+      "water_tank_temperature": {
+        "name": "Temperatura wody w zasobniku CWU"
+      },
+      "plate_fluid_output_temperature": {
+        "name": "Temperatura czynnika na wyjściu z wymiennika"
+      },
+      "plate_fluid_input_temperature": {
+        "name": "Temperatura czynnika na wejściu do wymiennika"
+      },
+      "room_temperature": {
+        "name": "Temperatura pokojowa"
+      },
+      "odu_error_code": {
+        "name": "Kod błędu jednostki zewnętrznej"
+      },
+      "idu_error_code": {
+        "name": "Kod błędu jednostki wewnętrznej"
+      },
+      "odu_error": {
+        "name": "Usterka jednostki zewnętrznej",
+        "state": {
+          "no_error": "Brak usterki",
+          "forced_operation": "Praca wymuszona lub praca ze stałą częstotliwością",
+          "module_protection": "Zabezpieczenie modułu mocy lub błąd pomiaru prądu fazowego sprężarki",
+          "driver_hardware": "Zabezpieczenie sprzętowe napędu sprężarki lub usterka jego pamięci EEPROM",
+          "driver_software_protection": "Zabezpieczenie programowe modułu napędu",
+          "overcurrent": "Zabezpieczenie nadprądowe",
+          "ac_voltage": "Zabezpieczenie przed zbyt wysokim lub zbyt niskim napięciem sieci",
+          "module_temperature_sensor": "Usterka czujnika temperatury modułu IPM/PFC",
+          "module_overheat": "Zabezpieczenie modułu IPM/PFC przed przegrzaniem",
+          "fan": "Usterka wentylatora DC jednostki zewnętrznej",
+          "compressor_start": "Błąd rozruchu lub utrata synchronizacji sprężarki",
+          "pfc": "Zabezpieczenie PFC lub błąd napięcia polaryzacji PFC",
+          "high_pressure_switch": "Zabezpieczenie – presostat wysokiego ciśnienia",
+          "low_pressure": "Zabezpieczenie przed niskim ciśnieniem",
+          "outdoor_temperature_sensor": "Usterka czujnika temperatury zewnętrznej",
+          "defrost_sensor": "Usterka czujnika odszraniania jednostki zewnętrznej",
+          "discharge_sensor": "Usterka czujnika temperatury na tłoczeniu sprężarki",
+          "suction_sensor": "Usterka czujnika temperatury zasysanego czynnika",
+          "indoor_unit_communication": "Błąd komunikacji między jednostką zewnętrzną a wewnętrzną",
+          "driver_communication": "Błąd komunikacji między płytą napędu a płytą główną",
+          "fan_driver_communication": "Błąd komunikacji między płytą główną a modułem napędu wentylatora DC",
+          "unit_count": "Nieprawidłowe ustawienie liczby jednostek zewnętrznych lub adresu",
+          "eeprom": "Usterka pamięci EEPROM lub ustawienia przełączników płyty głównej",
+          "four_way_valve": "Usterka przełączania zaworu czterodrogowego",
+          "discharge_temperature_high": "Zbyt wysoka temperatura na tłoczeniu sprężarki",
+          "high_pressure_sensor": "Usterka czujnika wysokiego ciśnienia",
+          "high_pressure": "Zabezpieczenie przed wysokim ciśnieniem",
+          "discharge_temperature_low": "Zbyt niska temperatura na tłoczeniu sprężarki"
+        }
+      },
+      "idu_error": {
+        "name": "Usterka jednostki wewnętrznej",
+        "state": {
+          "no_error": "Brak usterki",
+          "expansion_board_communication": "Błąd komunikacji z płytą rozszerzeń",
+          "floor_heating_inlet_sensor": "Usterka czujnika temperatury wody na wejściu ogrzewania podłogowego (TWI_FLH)",
+          "solar_sensor": "Usterka czujnika temperatury instalacji solarnej (Tsolar)",
+          "final_outlet_sensor": "Usterka czujnika temperatury wody na wyjściu końcowym (Two2)",
+          "inlet_sensor": "Usterka czujnika temperatury wody na wejściu (Twi)",
+          "outlet_sensor": "Usterka czujnika temperatury wody na wyjściu (Two1)",
+          "water_tank_sensor": "Usterka czujnika temperatury wody w zasobniku CWU (Twt)",
+          "anti_freezing_low_pressure": "Ochrona przed zamarzaniem – presostat niskiego ciśnienia (AFLP)",
+          "flow_switch_early_closing": "Usterka czujnika przepływu wody – przedwczesne zwarcie",
+          "refrigerant_liquid_sensor": "Usterka czujnika temperatury ciekłego czynnika (Tici)",
+          "refrigerant_gas_sensor": "Usterka czujnika temperatury gazowego czynnika (Tico)",
+          "water_pump": "Usterka pompy wody jednostki wewnętrznej",
+          "water_flow": "Usterka przepływu wody",
+          "eeprom": "Usterka pamięci EEPROM",
+          "outdoor_unit_communication": "Błąd komunikacji między jednostką wewnętrzną a zewnętrzną",
+          "controller_communication": "Błąd komunikacji między sterownikiem a jednostką wewnętrzną",
+          "electric_heating_overheat": "Zabezpieczenie grzałki elektrycznej przed przegrzaniem"
+        }
+      },
+      "odu_software": {
+        "name": "Oprogramowanie jednostki zewnętrznej"
+      },
+      "idu_software": {
+        "name": "Oprogramowanie jednostki wewnętrznej"
+      },
+      "target_water_temperature": {
+        "name": "Docelowa temperatura wody strefy głównej"
+      },
+      "second_zone_target_water_temperature": {
+        "name": "Docelowa temperatura wody drugiej strefy"
+      },
+      "buffer_tank_temperature": {
+        "name": "Temperatura wody w zbiorniku buforowym"
+      },
+      "under_floor_heating_inlet_water_temperature": {
+        "name": "Temperatura wody na wejściu ogrzewania podłogowego"
+      },
+      "solar_temperature": {
+        "name": "Temperatura wody z instalacji solarnej"
+      },
+      "water_flow": {
+        "name": "Przepływ wody"
+      },
+      "clock_deviation": {
+        "name": "Odchyłka zegara pompy ciepła"
+      },
+      "total_power_consumption_daily": {
+        "name": "Zużycie energii elektrycznej - dzienne"
+      },
+      "wired_controller_software": {
+        "name": "Wersja oprogramowania sterownika przewodowego"
+      },
+      "t_pump_on": {
+        "name": "Interwał pracy pompy obiegowej – czas włączenia"
+      },
+      "t_pump_off": {
+        "name": "Interwał pracy pompy obiegowej – czas wyłączenia"
+      }
+    },
+    "binary_sensor": {
+      "magnetic_valve_1_1": {
+        "name": "Zawór trójdrogowy ogrzewanie/CWU – wyjście 1 (MV1_1)"
+      },
+      "magnetic_valve_1_2": {
+        "name": "Zawór trójdrogowy ogrzewanie/CWU – wyjście 2 (MV1_2)"
+      },
+      "magnetic_valve_2": {
+        "name": "Zawór dwudrogowy grzejniki / klimakonwektor (MV2)"
+      },
+      "internal_water_pump": {
+        "name": "Wewnętrzna pompa obiegowa"
+      },
+      "external_water_pump": {
+        "name": "Zewnętrzna pompa obiegowa"
+      },
+      "water_pump_for_dhw": {
+        "name": "Pompa cyrkulacyjna CWU"
+      },
+      "pipe_backup_heater": {
+        "name": "Zapasowa grzałka przepływowa"
+      },
+      "tank_backup_heater": {
+        "name": "Zapasowa grzałka w zasobniku"
+      },
+      "magnetic_valve_3_1": {
+        "name": "Zawór mieszający ogrzewania podłogowego – wyjście 1 (MV3_1)"
+      },
+      "magnetic_valve_3_2": {
+        "name": "Zawór mieszający ogrzewania podłogowego – wyjście 2 (MV3_2)"
+      },
+      "water_pump_s": {
+        "name": "Pompa obiegowa instalacji solarnej"
+      },
+      "water_pump_flh": {
+        "name": "Pompa obiegowa ogrzewania podłogowego"
+      },
+      "plate_e_heater": {
+        "name": "Grzałka elektryczna wymiennika (ochrona przed zamarzaniem)"
+      },
+      "et_e_heater": {
+        "name": "Grzałka elektryczna naczynia wzbiorczego (ET)"
+      },
+      "gas": {
+        "name": "Dodatkowe źródło ciepła – kocioł gazowy (AHS)"
+      },
+      "defrost": {
+        "name": "Odszranianie jednostki zewnętrznej"
+      },
+      "chassis_heater": {
+        "name": "Grzałka tacy jednostki zewnętrznej"
+      },
+      "pipe_backup_heater_1": {
+        "name": "Zapasowa grzałka przepływowa 1"
+      },
+      "pipe_backup_heater_2": {
+        "name": "Zapasowa grzałka przepływowa 2"
+      }
+    },
+    "switch": {
+      "on_off": {
+        "name": "ON/OFF"
+      },
+      "dhw_mode_on_off": {
+        "name": "Zezwolenie na podgrzewanie CWU"
+      },
+      "dhw_desinfect": {
+        "name": "Zezwolenie na okresową dezynfekcję zasobnika CWU"
+      },
+      "dhw_priority_on_off": {
+        "name": "Priorytet podgrzewania CWU przed ogrzewaniem i chłodzeniem"
+      },
+      "dhw_pump_on_off": {
+        "name": "Zezwolenie na pracę pompy cyrkulacyjnej CWU"
+      },
+      "cool_mode_on_off": {
+        "name": "Zezwolenie na tryb chłodzenia"
+      },
+      "heat_mode_on_off": {
+        "name": "Zezwolenie na tryb ogrzewania"
+      }
+    },
+    "select": {
+      "indoor_unit_operating_mode": {
+        "name": "Tryb pracy",
+        "state": {
+          "auto": "Auto",
+          "cooling": "Chłodzenie",
+          "heating": "Ogrzewanie"
+        }
+      },
+      "silent_mode": {
+        "name": "Tryb cichy",
+        "state": {
+          "off": "Wyłączony",
+          "type_1": "Typ 1",
+          "type_2": "Typ 2"
+        }
+      },
+      "c_emission_1": {
+        "name": "Typ odbiorników chłodzenia w strefie 1",
+        "state": {
+          "radiators": "Grzejniki",
+          "floor_heating": "Ogrzewanie podłogowe",
+          "fan_coil_unit": "Klimakonwektor"
+        }
+      },
+      "c_emission_2": {
+        "name": "Typ odbiorników chłodzenia w strefie 2",
+        "state": {
+          "radiators": "Grzejniki",
+          "floor_heating": "Ogrzewanie podłogowe",
+          "fan_coil_unit": "Klimakonwektor"
+        }
+      },
+      "h_emission_1": {
+        "name": "Typ odbiorników ciepła w strefie 1",
+        "state": {
+          "radiators": "Grzejniki",
+          "floor_heating": "Ogrzewanie podłogowe",
+          "fan_coil_unit": "Klimakonwektor"
+        }
+      },
+      "h_emission_2": {
+        "name": "Typ odbiorników ciepła w strefie 2",
+        "state": {
+          "radiators": "Grzejniki",
+          "floor_heating": "Ogrzewanie podłogowe",
+          "fan_coil_unit": "Klimakonwektor"
+        }
+      }
+    },
+    "number": {
+      "temperature_setpoint": {
+        "name": "Ustawienie temperatury"
+      },
+      "tao_dhwmax": {
+        "name": "Maksymalna temperatura zewnętrzna dla podgrzewania CWU pompą ciepła"
+      },
+      "tao_dhwmin": {
+        "name": "Minimalna temperatura zewnętrzna dla podgrzewania CWU pompą ciepła"
+      },
+      "twt_di": {
+        "name": "Temperatura wody podczas dezynfekcji CWU"
+      },
+      "t_tbh_delay": {
+        "name": "Opóźnienie włączenia grzałki w zasobniku CWU po starcie sprężarki"
+      },
+      "t_di_hightemp": {
+        "name": "Czas utrzymania temperatury dezynfekcji"
+      },
+      "t_di_max": {
+        "name": "Maksymalny całkowity czas cyklu dezynfekcji"
+      },
+      "t_dhwhp_restrict": {
+        "name": "Czas przeznaczony na ogrzewanie/chłodzenie między dwoma podgrzewaniami CWU"
+      },
+      "t_dhwhp_max": {
+        "name": "Maksymalny ciągły czas podgrzewania CWU pompą ciepła"
+      },
+      "dhw_pump_run_time": {
+        "name": "Czas pracy pompy cyrkulacyjnej CWU po uruchomieniu"
+      },
+      "tao_cmax": {
+        "name": "Maksymalna temperatura zewnętrzna dla chłodzenia"
+      },
+      "tao_cmin": {
+        "name": "Minimalna temperatura zewnętrzna dla chłodzenia"
+      },
+      "tsetac_c1": {
+        "name": "Krzywa chłodzenia – temperatura wody w punkcie 1"
+      },
+      "tsetac_c2": {
+        "name": "Krzywa chłodzenia – temperatura wody w punkcie 2"
+      },
+      "tao_c1": {
+        "name": "Krzywa chłodzenia – temperatura zewnętrzna w punkcie 1"
+      },
+      "tao_c2": {
+        "name": "Krzywa chłodzenia – temperatura zewnętrzna w punkcie 2"
+      },
+      "dtsc_off": {
+        "name": "Histereza wyłączenia przy chłodzeniu"
+      },
+      "dtsc_on": {
+        "name": "Histereza włączenia przy chłodzeniu"
+      },
+      "tao_autocmin": {
+        "name": "Tryb Auto – temperatura zewnętrzna, powyżej której pompa chłodzi"
+      },
+      "tao_autohmax": {
+        "name": "Tryb Auto – temperatura zewnętrzna, poniżej której pompa grzeje"
+      },
+      "tao_hmax": {
+        "name": "Maksymalna temperatura zewnętrzna dla ogrzewania"
+      },
+      "tao_hmin": {
+        "name": "Minimalna temperatura zewnętrzna dla ogrzewania"
+      },
+      "tsetac_h1": {
+        "name": "Krzywa grzewcza – temperatura wody w punkcie 1"
+      },
+      "tsetac_h2": {
+        "name": "Krzywa grzewcza – temperatura wody w punkcie 2"
+      },
+      "tao_h1": {
+        "name": "Krzywa grzewcza – temperatura zewnętrzna w punkcie 1"
+      },
+      "tao_h2": {
+        "name": "Krzywa grzewcza – temperatura zewnętrzna w punkcie 2"
+      },
+      "dtsh_off": {
+        "name": "Histereza wyłączenia przy ogrzewaniu"
+      },
+      "dtsh_on": {
+        "name": "Histereza włączenia przy ogrzewaniu"
+      },
+      "power_input_setting": {
+        "name": "Ustawienie mocy"
+      },
+      "tao_pump_on": {
+        "name": "Temperatura zewnętrzna, poniżej której włącza się pompa obiegowa (ochrona przed zamarzaniem)"
+      }
+    }
+  },
+  "exceptions": {
+    "write_failed": {
+      "message": "{name}: urządzenie nie potwierdziło wartości {value} w rejestrze {address} po {attempts} próbach."
+    },
+    "device_offline": {
+      "message": "{name}: urządzenie jest offline, nie można zapisać wartości."
+    },
+    "heating_not_enabled": {
+      "message": "Nie można użyć trybu Ogrzewanie, ponieważ ogrzewanie nie jest dozwolone. Aby użyć tego trybu, najpierw zezwól na ogrzewanie."
+    },
+    "cooling_not_enabled": {
+      "message": "Nie można użyć trybu Chłodzenie, ponieważ chłodzenie nie jest dozwolone. Aby użyć tego trybu, najpierw zezwól na chłodzenie."
+    },
+    "cooling_in_use": {
+      "message": "Obecnie wybrany jest tryb pracy Chłodzenie, dlatego nie można wyłączyć zezwolenia na chłodzenie. Najpierw zmień tryb pracy na Auto lub Ogrzewanie, a potem możesz wyłączyć zezwolenie na chłodzenie."
+    },
+    "heating_in_use": {
+      "message": "Obecnie wybrany jest tryb pracy Ogrzewanie, dlatego nie można wyłączyć zezwolenia na ogrzewanie. Najpierw zmień tryb pracy na Auto lub Chłodzenie, a potem możesz wyłączyć zezwolenie na ogrzewanie."
+    },
+    "write_in_progress": {
+      "message": "Trwa zapis do pompy ciepła, poczekaj na jego zakończenie."
+    },
+    "auto_mode_off": {
+      "message": "W trybie Auto nie można zmienić temperatury, gdy pompa ciepła jest wyłączona. Włącz pompę ciepła albo wybierz tryb Ogrzewanie lub Chłodzenie."
+    },
+    "auto_mode_undecided": {
+      "message": "Pompa ciepła jeszcze nie zdecydowała, czy będzie grzać, czy chłodzić, dlatego temperatury na razie nie można zmienić. Spróbuj ponownie za chwilę."
+    },
+    "write_cancelled": {
+      "message": "Włączanie zostało anulowane, ponieważ pompa ciepła została w międzyczasie wyłączona."
+    }
+  }
+}
