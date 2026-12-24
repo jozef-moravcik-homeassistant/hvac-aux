@@ -14,7 +14,7 @@ email: jozef.moravcik@moravcik.eu
 ---
 
 <p align="center">
-  <img src="docs/images/banner.png" width="567" alt="AUX heat pumps for Home Assistant">
+  <img src="docs/images/banner.png" width="850" alt="AUX heat pumps for Home Assistant">
 </p>
 
 ## 📋 Introduction
