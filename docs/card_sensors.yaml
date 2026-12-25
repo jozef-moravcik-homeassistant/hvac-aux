@@ -69,6 +69,7 @@ entities:
     name:
       type: entity
   - type: divider
+  # Only the 4kW to 10kW models. Delete these three lines for the 12kW to 16kW models.
   - entity: sensor.hvac_aux_1_inverter_input_current
     name:
       type: entity

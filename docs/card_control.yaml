@@ -25,3 +25,30 @@ entities:
   - entity: number.hvac_aux_1_power_input_setting
     name:
       type: entity
+# Needs card-mod from HACS. Without it, the card works, but the rows are not locked.
+card_mod:
+  style: |
+    /* Lock the row while its value is being written to the heat pump.
+       The heat pump can be switched off even while it is being switched on. */
+    {% for row in config.entities if row.entity is defined and state_attr(row.entity, 'write_in_progress') %}
+    #states > *:nth-child({{ config.entities.index(row) + 1 }}) {
+      pointer-events: {{ 'auto' if state_attr(row.entity, 'write_cancellable') else 'none' }};
+      opacity: 0.4;
+    }
+    {% endfor %}
+    /* Lock the temperature while the heat pump is off in the automatic mode */
+    {% for row in config.entities if row.entity is defined and state_attr(row.entity, 'setpoint_locked') and not state_attr(row.entity, 'write_in_progress') %}
+    #states > *:nth-child({{ config.entities.index(row) + 1 }}) {
+      pointer-events: none;
+    }
+    #states > *:nth-child({{ config.entities.index(row) + 1 }}) > * {
+      opacity: 0.4;
+    }
+    #states > *:nth-child({{ config.entities.index(row) + 1 }})::after {
+      content: "In the automatic mode, the temperature can be set only after the heat pump is switched on.";
+      display: block;
+      padding: 0 8px 4px 56px;
+      font-size: 13px;
+      color: var(--secondary-text-color);
+    }
+    {% endfor %}

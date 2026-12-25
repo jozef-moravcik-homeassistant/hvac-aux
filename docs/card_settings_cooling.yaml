@@ -42,3 +42,13 @@ entities:
   - entity: select.hvac_aux_1_c_emission_2
     name:
       type: entity
+# Needs card-mod from HACS. Without it, the card works, but the rows are not locked.
+card_mod:
+  style: |
+    /* Lock the row while its value is being written to the heat pump */
+    {% for row in config.entities if row.entity is defined and state_attr(row.entity, 'write_in_progress') %}
+    #states > *:nth-child({{ config.entities.index(row) + 1 }}) {
+      pointer-events: none;
+      opacity: 0.4;
+    }
+    {% endfor %}

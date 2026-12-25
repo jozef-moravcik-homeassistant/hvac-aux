@@ -7,7 +7,7 @@ email: jozef.moravcik@moravcik.eu
 # ♨️ HVAC AUX - AUX Heat Pump Integration for Home Assistant
 ## Local monitoring and control of AUX heat pumps over Modbus
 
-[![Version](https://img.shields.io/badge/version-1.0.0-blue.svg)](https://github.com/jozef-moravcik-homeassistant/hvac-aux/releases)
+[![Version](https://img.shields.io/badge/version-1.0.1-blue.svg)](https://github.com/jozef-moravcik-homeassistant/hvac-aux/releases)
 [![HACS](https://img.shields.io/badge/HACS-Custom-orange.svg)](https://github.com/hacs/integration)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
@@ -26,7 +26,7 @@ On top of the data provided by the unit, the integration calculates the energy d
 ### ✨ Key Features
 
 - 🏠 **100 % local communication** – The integration communicates with the device exclusively over the local Modbus line. No cloud and no account are needed.
-- 📡 **Complete monitoring** – 56 sensors are read from the AUX device at regular intervals, from the operating state through temperatures to error messages.
+- 📡 **Complete monitoring** – Up to 56 sensors (depending on the model) are read from the AUX device at regular intervals, from the operating state through temperatures to error messages.
 - 🎛️ **Control and configuration** – The heat pump can be controlled and fully configured from Home Assistant, with 43 adjustable settings. Every change is verified by reading it back from the device.
 - ⚡ **Energy data** – The integration calculates energy data that AUX devices do not provide over Modbus from the source data of the unit, including the daily COP of heating and cooling.
 - 🩺 **Connection monitoring** – The connection is checked continuously. During an outage, reading is suspended until the device responds again, so the Modbus line is not overloaded and the log is not flooded with errors.
@@ -52,6 +52,8 @@ On top of the data provided by the unit, the integration calculates the energy d
    - [Sensors](#sensors)
    - [Settings](#settings)
    - [Entity IDs](#entity-ids)
+   - [Attributes](#attributes)
+   - [Locking of a setting during a write](#locking-of-a-setting-during-a-write)
 5. [Energy Data and COP](#-energy-data-and-cop)
 6. [Operating Modes](#-operating-modes)
 7. [Connection Outage](#-connection-outage)
@@ -62,13 +64,17 @@ On top of the data provided by the unit, the integration calculates the energy d
 
 ## 🧩 Supported Devices
 
-| Model | Default Modbus Device ID |
-|-------|--------------------------|
-| **AUX Heat Pump 12kW** | 128 |
-| **AUX Heat Pump 14kW** | 128 |
-| **AUX Heat Pump 16kW** | 128 |
+| Model | Default Modbus Device ID | Inverter input current |
+|-------|--------------------------|------------------------|
+| **ACHP-H04/4R3HA** (Heat Pump 4kW, split) | 128 | ✅ |
+| **ACHP-H06/4R3HA** (Heat Pump 6kW, split) | 128 | ✅ |
+| **ACHP-H08/4R3HA** (Heat Pump 8kW, split) | 128 | ✅ |
+| **ACHP-H10/4R3HA** (Heat Pump 10kW, split) | 128 | ✅ |
+| **ACHP-H12/5R3HA** (Heat Pump 12kW, split) | 128 | – |
+| **ACHP-H14/5R3HA** (Heat Pump 14kW, split) | 128 | – |
+| **ACHP-H16/5R3HA** (Heat Pump 16kW, split) | 128 | – |
 
-All three models offer the same functions. You can add any number of devices.
+All models offer the same functions. The only difference is the sensor *Inverter input current*: the 12 kW to 16 kW models always report 0 there, so the entity is not created for them. You can add any number of devices.
 
 > ℹ️ Support for AUX air conditioners is planned for future versions.
 
@@ -128,8 +134,12 @@ All parameters except the device name can be changed later with the **Configure*
 | Parameter | Default | Description |
 |-----------|---------|-------------|
 | **Device name** | AUX Heat Pump | Name of the device in Home Assistant |
-| **Model** | AUX Heat Pump 16kW | Model of the heat pump |
+| **Model** | ACHP-H16/5R3HA (Heat Pump 16kW, split) | Model of the heat pump, see the list below |
 | **Modbus Device ID** | 128 | Modbus address of the heat pump (1-254) |
+
+The parameter **Model** offers all supported heat pumps:
+
+![Configuration: list of models](docs/images/config_device_models.png)
 
 ### Modbus Connection
 
@@ -198,7 +208,9 @@ The setting **RTU over TCP/UDP** must be the *opposite* of the conversion settin
 | Parameter | Default | Description |
 |-----------|---------|-------------|
 | **Interval [s]** | 5 | How often the operating data are read (5-60 s). The settings of the heat pump change rarely, so they are read once a minute. |
-| **Number of write attempts** | 30 | How many times a write is repeated until the heat pump confirms the new value (5-100) |
+| **Number of write attempts** | 10 | How many times a write is repeated until the heat pump confirms the new value (5-100) |
+
+The heat pump shows a new value only a few seconds after it was written. The integration therefore reads the changed register repeatedly and confirms the change as soon as the new value appears. Only if it does not appear within 8 seconds is the write repeated.
 
 ---
 
@@ -213,6 +225,8 @@ The code of each card is linked below its picture. To use it:
 
 > ℹ️ The blue headers in the pictures are additional styling of the example dashboard and are not part of the code.
 
+> 🔒 The cards with settings contain a `card_mod` section, which locks a row while its value is being written, see [Locking of a setting during a write](#locking-of-a-setting-during-a-write).
+
 > 💡 The number in the entity IDs (`hvac_aux_1_...`) is the number of the device. Change it if you want to show another device.
 
 ### Control
@@ -226,6 +240,8 @@ The code of each card is linked below its picture. To use it:
 ![Card: Heat pump sensors](docs/images/card_sensors.png)
 
 📄 Code of this card: [card_sensors.yaml](docs/card_sensors.yaml)
+
+> ℹ️ *Inverter input current* exists only for the 4 kW to 10 kW models. For the other models, delete it from the code of the card.
 
 ### Settings
 
@@ -267,13 +283,55 @@ The code of each card is linked below its picture. To use it:
 
 Entity IDs have the form `<platform>.hvac_aux_<number>_<key>`, e.g. `sensor.hvac_aux_1_outdoor_temperature`. They depend neither on the device name nor on the language, so automations and dashboards keep working when either is changed.
 
-Most entities also have these attributes:
+### Attributes
 
-| Attribute | Description |
-|-----------|-------------|
-| `modbus_register_address` | Address of the Modbus register |
-| `service_code` | Code used in the documentation and on the display of the heat pump |
-| `access` | `R` = read only, `W/R` = can be changed |
+Besides their value, the entities have attributes. You can see them in **Developer tools** → **States** and use them in templates, automations and cards.
+
+**Description of the entity**
+
+| Attribute | Entities | Description |
+|-----------|----------|-------------|
+| `modbus_register_address` | All entities read from the heat pump | Address of the Modbus register |
+| `service_code` | Those that have a code | Code used in the documentation and on the display of the heat pump |
+| `access` | All entities read from the heat pump | `R` = read only, `W/R` = can be changed |
+| `last_measured` | *Heat pump clock deviation* | When the deviation of the clock was last measured |
+
+**State of a write**
+
+| Attribute | Entities | Description |
+|-----------|----------|-------------|
+| `write_in_progress` | All that can be changed | `true` from the moment you change the value until the heat pump confirms it or all attempts fail. Meanwhile, another change of the entity is refused with an error message. |
+| `write_cancellable` | Switch *ON/OFF* of the heat pump | `true` while the heat pump is being switched on. It can be switched off immediately, without waiting for the end of the write. |
+| `setpoint_locked` | *Temperature setpoint* | `true` when the heat pump is switched off in the automatic mode. It accepts no target temperature then. |
+
+Some settings depend on each other and are therefore locked together: while the operating mode is being changed, `write_in_progress` is also `true` for *Temperature setpoint*, *Enable heating* and *Enable cooling*. A change of any of these three locks the operating mode in the same way.
+
+> ℹ️ The attributes about writing are not stored in the history of Home Assistant, so they do not enlarge the database.
+
+### Locking of a setting during a write
+
+It takes several seconds until the heat pump confirms a new value. The example cards use the attributes above to show this: the row being written is **greyed out and cannot be clicked** until the write is finished.
+
+This requires [card-mod](https://github.com/thomasloven/lovelace-card-mod), which can be installed from HACS. Without it the cards work as well, but the rows are not locked; the integration itself still refuses another change of the same setting.
+
+To use it in your own card of the type `entities`, add this section at the end of its code:
+
+```yaml
+card_mod:
+  style: |
+    /* Lock the row while its value is being written to the heat pump */
+    {% for row in config.entities if row.entity is defined and state_attr(row.entity, 'write_in_progress') %}
+    #states > *:nth-child({{ config.entities.index(row) + 1 }}) {
+      pointer-events: none;
+      opacity: 0.4;
+    }
+    {% endfor %}
+```
+
+The card [card_control.yaml](docs/card_control.yaml) contains an extended version:
+
+- The switch *ON/OFF* stays clickable while the heat pump is being switched on (`write_cancellable`), so it can be switched off at once.
+- The target temperature is locked, with an explanation below it, while the heat pump is switched off in the automatic mode (`setpoint_locked`).
 
 ---
 
@@ -335,6 +393,8 @@ When the heat pump stops responding (e.g. during a power outage):
 | **"No Modbus nodes found"** | No hub is defined in the Modbus integration. Define one in YAML or choose another type of connection. |
 | **"No free serial ports found"** | The USB converter is not connected, or Home Assistant does not see it. |
 | **A setting cannot be changed** | The heat pump did not confirm the new value. Try again, or raise *Number of write attempts*. |
+| **"The previous change is still being written to the unit"** | The same or a dependent setting is just being written. Wait a few seconds until the write is finished. |
+| **A row of the card is greyed out** | Its value is being written, or it is the target temperature while the heat pump is off in the automatic mode, see [Attributes](#attributes). |
 | **Daily COP is 0** | The heat pump has not consumed the first kWh of the day yet. |
 
 For more details, use **Enable debug logging** and **Download diagnostics** on the page of the integration.
