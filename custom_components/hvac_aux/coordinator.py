@@ -28,8 +28,10 @@ from .const import (
     PARAMETER_RETRY_INTERVAL,
     PING_INTERVAL,
     READ_ATTEMPTS,
-    WRITE_REPEAT_DELAY,
+    WRITE_REPLACE_DELAY,
     WRITE_VERIFY_DELAY,
+    WRITE_VERIFY_INTERVAL,
+    WRITE_VERIFY_TIMEOUT,
 )
 from .profiles import DeviceProfile, RegisterBlock
 from .setpoints import SetpointMemory
@@ -77,6 +79,7 @@ class AuxCoordinator(DataUpdateCoordinator[dict[int, int]]):
         self._locks: Counter[int] = Counter()
         self._cancellable: dict[int, object] = {}
         self._latest_write: dict[int, object] = {}
+        self._active_writes: Counter[int] = Counter()
         self._closed = False
         self.setpoints = self._create_setpoint_memory()
 
@@ -270,18 +273,22 @@ class AuxCoordinator(DataUpdateCoordinator[dict[int, int]]):
         value &= 0xFFFF
         attempts = attempts or self.write_attempts
         token = self._latest_write[address] = object()
-        async with nullcontext() if urgent else self._write_lock:
-            for attempt in range(1, attempts + 1):
-                if self._latest_write[address] is not token:
-                    raise HomeAssistantError(
-                        translation_domain=DOMAIN, translation_key="write_cancelled"
-                    )
-                if self._closed or not self.online:
-                    break
-                if await self._write_once(address, value, f"{attempt}/{attempts}"):
-                    return
-                if attempt < attempts:
-                    await asyncio.sleep(WRITE_REPEAT_DELAY)
+        delay = (
+            WRITE_REPLACE_DELAY if self._active_writes[address] else WRITE_VERIFY_DELAY
+        )
+        self._active_writes[address] += 1
+        try:
+            async with nullcontext() if urgent else self._write_lock:
+                for attempt in range(1, attempts + 1):
+                    self._check_not_cancelled(address, token)
+                    if self._closed or not self.online:
+                        break
+                    if await self._write_once(
+                        address, value, token, delay, f"{attempt}/{attempts}"
+                    ):
+                        return
+        finally:
+            self._active_writes[address] -= 1
         raise HomeAssistantError(
             translation_domain=DOMAIN,
             translation_key="write_failed",
@@ -297,24 +304,43 @@ class AuxCoordinator(DataUpdateCoordinator[dict[int, int]]):
         """Stop repeating a write to the register."""
         self._latest_write[address] = object()
 
-    async def _write_once(self, address: int, value: int, attempt: str) -> bool:
-        """Write once and return whether the unit holds the value."""
+    def _check_not_cancelled(self, address: int, token: object) -> None:
+        """Raise when a newer write to the register has replaced this one."""
+        if self._latest_write[address] is not token:
+            raise HomeAssistantError(
+                translation_domain=DOMAIN, translation_key="write_cancelled"
+            )
+
+    async def _write_once(
+        self, address: int, value: int, token: object, delay: float, attempt: str
+    ) -> bool:
+        """Write once and return whether the unit shows the value in time."""
         error: ModbusError | None = None
         actual: int | None = None
         try:
             await self.connection.write(address, value)
         except ModbusError as err:
             error = err  # the unit may have taken the value anyway
-        await asyncio.sleep(WRITE_VERIFY_DELAY)
-        try:
-            actual = (await self.connection.read(address, 1))[0]
-        except ModbusError as err:
-            error = err
-        else:
-            self._registers[address] = actual
-            self._publish()
-        if actual == value:
-            return True
+        deadline = self.hass.loop.time() + WRITE_VERIFY_TIMEOUT
+        await asyncio.sleep(delay)
+        while True:
+            self._check_not_cancelled(address, token)
+            try:
+                actual = (await self.connection.read(address, 1))[0]
+            except ModbusError as err:
+                error = err
+            else:
+                # The reading may have started before a newer write
+                self._check_not_cancelled(address, token)
+                changed = self._registers.get(address) != actual
+                self._registers[address] = actual
+                if changed or actual == value:
+                    self._publish()
+                if actual == value:
+                    return True
+            if self._closed or not self.online or self.hass.loop.time() >= deadline:
+                break
+            await asyncio.sleep(WRITE_VERIFY_INTERVAL)
         _LOGGER.debug(
             "%s: writing %s to register %s not confirmed (%s), read back %s: %s",
             self.name, value, address, attempt, actual, error,

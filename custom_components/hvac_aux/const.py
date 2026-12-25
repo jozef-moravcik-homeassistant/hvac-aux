@@ -89,7 +89,7 @@ PARITIES = [
 CONF_INTERVAL = "interval"
 MIN_INTERVAL, MAX_INTERVAL, DEFAULT_INTERVAL = 5, 60, 5  # s
 CONF_WRITE_ATTEMPTS = "write_attempts"
-MIN_WRITE_ATTEMPTS, MAX_WRITE_ATTEMPTS, DEFAULT_WRITE_ATTEMPTS = 5, 100, 30
+MIN_WRITE_ATTEMPTS, MAX_WRITE_ATTEMPTS, DEFAULT_WRITE_ATTEMPTS = 5, 100, 10
 
 READ_ATTEMPTS = 5
 # While the unit is offline, only one small request is sent this often.
@@ -99,9 +99,14 @@ KEY_COMMUNICATION_STATUS = "communication_status"
 # a write. A failed one is not tried again sooner than after the other interval.
 PARAMETER_INTERVAL = 60  # s
 PARAMETER_RETRY_INTERVAL = 60  # s
-# Writing: write, wait, read back, compare; wait and repeat when different.
-WRITE_VERIFY_DELAY = 1.5  # s
-WRITE_REPEAT_DELAY = 1.2  # s
+# Writing: the unit takes a value at once but shows it 1.6 to about 5 s later, so the
+# register is read repeatedly and written again only when the value does not appear.
+WRITE_VERIFY_DELAY = 1.2  # s, from the write to the first reading
+WRITE_VERIFY_INTERVAL = 0.2  # s, between readings
+WRITE_VERIFY_TIMEOUT = 8  # s, from the write to its repetition
+# A write replacing an unfinished one: until then the register may still show the
+# value from before both of them, which would look like a confirmation.
+WRITE_REPLACE_DELAY = 6  # s
 # Automatic mode after switching on: the activity of the unit is not reliable before
 # the first time; without any activity, the target temperature decides after the other
 AUTO_SETTLE_TIME = 10  # s

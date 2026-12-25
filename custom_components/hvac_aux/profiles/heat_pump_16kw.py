@@ -2,7 +2,7 @@
 # Author: Jozef Moravcik
 # email: jozef.moravcik@moravcik.eu
 
-"""AUX Heat Pump 16kW, the base of the 12kW and 14kW models."""
+"""AUX Heat Pump 16kW, the base of all other models."""
 
 from __future__ import annotations
 
@@ -311,11 +311,6 @@ SENSORS = (
         "dc_bus_voltage", 47,
         device_class=SensorDeviceClass.VOLTAGE,
         native_unit_of_measurement=UnitOfElectricPotential.VOLT,
-    ),
-    _sensor(
-        "inverter_input_current", 48, 0.1,
-        device_class=SensorDeviceClass.CURRENT,
-        native_unit_of_measurement=UnitOfElectricCurrent.AMPERE,
     ),
     _temperature("inverter_module_temperature", 49),
     _temperature("suction_temperature", 50),
@@ -674,7 +669,7 @@ SERVICE_CODES = {
 }
 
 HEAT_PUMP_16KW = DeviceProfile(
-    name="AUX Heat Pump 16kW",
+    name="ACHP-H16/5R3HA (Heat Pump 16kW, split)",
     device_id=128,
     ping=RegisterBlock(REG_RATED_POWER, 2),
     # The controller starts about 30 s later than the outdoor unit
