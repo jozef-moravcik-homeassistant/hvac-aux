@@ -64,17 +64,19 @@ On top of the data provided by the unit, the integration calculates the energy d
 
 ## 🧩 Supported Devices
 
-| Model | Default Modbus Device ID | Inverter input current |
-|-------|--------------------------|------------------------|
-| **ACHP-H04/4R3HA** (Heat Pump 4kW, split) | 128 | ✅ |
-| **ACHP-H06/4R3HA** (Heat Pump 6kW, split) | 128 | ✅ |
-| **ACHP-H08/4R3HA** (Heat Pump 8kW, split) | 128 | ✅ |
-| **ACHP-H10/4R3HA** (Heat Pump 10kW, split) | 128 | ✅ |
-| **ACHP-H12/5R3HA** (Heat Pump 12kW, split) | 128 | – |
-| **ACHP-H14/5R3HA** (Heat Pump 14kW, split) | 128 | – |
-| **ACHP-H16/5R3HA** (Heat Pump 16kW, split) | 128 | – |
+| Model |
+|-------|
+| **ACHP-H04/4R3HA** (Heat Pump 4kW, split) |
+| **ACHP-H06/4R3HA** (Heat Pump 6kW, split) |
+| **ACHP-H08/4R3HA** (Heat Pump 8kW, split) |
+| **ACHP-H10/4R3HA** (Heat Pump 10kW, split) |
+| **ACHP-H12/5R3HA** (Heat Pump 12kW, split) |
+| **ACHP-H14/5R3HA** (Heat Pump 14kW, split) |
+| **ACHP-H16/5R3HA** (Heat Pump 16kW, split) |
 
-All models offer the same functions. The only difference is the sensor *Inverter input current*: the 12 kW to 16 kW models always report 0 there, so the entity is not created for them. You can add any number of devices.
+You can add any number of devices. The default Modbus Device ID of all models is **128**.
+
+> ℹ️ Some models do not provide certain data. The list of entities is therefore adapted automatically to the selected model of the heat pump.
 
 > ℹ️ Support for AUX air conditioners is planned for future versions.
 
