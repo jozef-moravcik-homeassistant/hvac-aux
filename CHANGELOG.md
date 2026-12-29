@@ -6,6 +6,12 @@ email: jozef.moravcik@moravcik.eu
 
 # Changelog
 
+## 1.0.2
+
+### Fixed
+
+- The integration no longer writes a guessed target temperature to the heat pump. When no temperature was remembered for an operating mode yet, the middle of the range was written (45 °C for heating, 15 °C for cooling): after the first switch to that mode, and in the automatic mode also shortly after a new installation. Now only a temperature set by the user or read from the heat pump is written; if there is none, nothing is written and the one reported by the heat pump is remembered.
+
 ## 1.0.1
 
 ### Added

@@ -37,6 +37,10 @@ class SetpointMemory:
     them only while it is switched on, so the right one is written as soon as the
     unit decides what to do.
 
+    Only a temperature set by the user or read from the unit is ever written. When none
+    is known for a mode, nothing is written and the one reported by the unit is
+    remembered instead.
+
     A temperature changed on the wired controller is remembered as well. The one
     found right after the mode was changed there is not: the unit adjusts it to the
     limits of the new mode by itself.
@@ -139,10 +143,13 @@ class SetpointMemory:
         low, high = self._limits(mode)
         return low <= value <= high
 
-    def _target(self, key: str, mode: int) -> float:
-        """Return the remembered temperature, or the middle of the range."""
+    def _target(self, mode: int) -> float | None:
+        """Return the remembered temperature, None when no usable one is known."""
+        key, limits_mode = self._key(mode)
+        if key is None:
+            return None
         value = self._setpoints.get(key)
-        return value if self._is_valid(mode, value) else sum(self._limits(mode)) / 2
+        return value if self._is_valid(limits_mode, value) else None
 
     @callback
     def observe(self) -> None:
@@ -194,7 +201,7 @@ class SetpointMemory:
             activity = self._guess_activity(registers.get(self.register))
         if activity is not None and activity != self._activity:
             self._activity = activity
-            self._restore_pending = True
+            self._restore_pending = self._target(description.auto_mode) is not None
 
     def _guess_activity(self, raw: int | None) -> int | None:
         """The unit has adjusted the temperature to the limits of its activity."""
@@ -282,8 +289,8 @@ class SetpointMemory:
         return mode not in (current, self._description.auto_mode)
 
     async def async_after_switch(self, mode: int) -> None:
-        """Write the temperature of the mode that has just been selected."""
-        await self._async_write(self._modes[mode], mode)
+        """Write the remembered temperature of the mode that has just been selected."""
+        await self._async_write_remembered(mode)
 
     async def _async_restore(self) -> None:
         """Write the temperature for what the unit has decided to do in auto."""
@@ -292,8 +299,8 @@ class SetpointMemory:
                 self._restore_pending = False
                 self._restoring = True
                 try:
-                    await self._async_write(
-                        *self._key(self._description.auto_mode), AUTO_WRITE_ATTEMPTS
+                    await self._async_write_remembered(
+                        self._description.auto_mode, AUTO_WRITE_ATTEMPTS
                     )
                 finally:
                     self._restoring = False
@@ -303,9 +310,12 @@ class SetpointMemory:
             if err.translation_key != "write_cancelled":
                 _LOGGER.warning("Cannot set the temperature of the auto mode: %s", err)
 
-    async def _async_write(
-        self, key: str, mode: int, attempts: int | None = None
+    async def _async_write_remembered(
+        self, mode: int, attempts: int | None = None
     ) -> None:
-        raw = self._number.encode(self._target(key, mode))
+        """Write the remembered temperature; never a guessed one."""
+        if (target := self._target(mode)) is None:
+            return  # the one reported by the unit is remembered after the next reading
+        raw = self._number.encode(target)
         await self._coordinator.async_write(self.register, raw, attempts=attempts)
         self.confirm()

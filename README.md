@@ -7,7 +7,7 @@ email: jozef.moravcik@moravcik.eu
 # ♨️ HVAC AUX - AUX Heat Pump Integration for Home Assistant
 ## Local monitoring and control of AUX heat pumps over Modbus
 
-[![Version](https://img.shields.io/badge/version-1.0.1-blue.svg)](https://github.com/jozef-moravcik-homeassistant/hvac-aux/releases)
+[![Version](https://img.shields.io/badge/version-1.0.2-blue.svg)](https://github.com/jozef-moravcik-homeassistant/hvac-aux/releases)
 [![HACS](https://img.shields.io/badge/HACS-Custom-orange.svg)](https://github.com/hacs/integration)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
@@ -371,7 +371,7 @@ The heat pump resets its consumption counter at midnight by its own clock. The i
 ## 🔄 Operating Modes
 
 - **Heating** and **Cooling** can be selected only when *Enable heating* or *Enable cooling* is on. The one that is in use cannot be disabled.
-- A **separate target temperature** is remembered for heating, cooling and the automatic mode, and is restored when the mode is changed.
+- A **separate target temperature** is remembered for heating, cooling and the automatic mode, and is restored when the mode is changed. Only a temperature that you have set or that was read from the heat pump is restored. When a mode is used for the first time, nothing is written: the heat pump keeps its own temperature, so check it and set the one you need.
 - In the **automatic mode**, the heat pump itself decides between heating and cooling. It accepts a target temperature only while it is switched on and has made this decision.
 
 ---
