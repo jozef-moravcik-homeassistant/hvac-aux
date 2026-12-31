@@ -8,6 +8,10 @@ email: jozef.moravcik@moravcik.eu
 
 ## 1.1.0
 
+### Added
+
+- A warning in the log with the reason when the heat pump does not communicate after the start.
+
 ### Changed
 
 - USB, TCP and UDP connections are opened by the Modbus integration of Home Assistant (`async_get_unit`), which shares one connection between all integrations that use the same port or converter. Configured devices keep their settings.

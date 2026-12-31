@@ -66,6 +66,7 @@ class AuxCoordinator(DataUpdateCoordinator[dict[int, int]]):
             update_interval=timedelta(seconds=PING_INTERVAL),
         )
         self.online = False
+        self._offline_logged = False
         self._online_interval = timedelta(seconds=int(config[CONF_INTERVAL]))
         self.profile = profile
         self.connection = connection
@@ -127,11 +128,15 @@ class AuxCoordinator(DataUpdateCoordinator[dict[int, int]]):
         if not self.online:
             _LOGGER.info("%s: communication established", self.name)
         self.online = True
+        self._offline_logged = False
         self.update_interval = self._online_interval
 
     def _set_offline(self, reason: ModbusError) -> None:
         if self.online:
             _LOGGER.warning("%s: communication lost: %s", self.name, reason)
+        elif not self._offline_logged:
+            _LOGGER.warning("%s: no communication: %s", self.name, reason)
+        self._offline_logged = True
         self.online = False
         self.update_interval = timedelta(seconds=PING_INTERVAL)
         self._registers.clear()
