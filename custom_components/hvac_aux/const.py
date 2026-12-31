@@ -26,11 +26,16 @@ CONF_MODEL = "model"
 
 # Modbus connection (the same options as Modbus Node in Heating Coil Controller)
 CONF_CONNECTION_TYPE = "modbus_connection_type"
-CONNECTION_EXISTING_NODE = "existing_node"  # deprecated, see modbus_hubs()
+CONNECTION_EXISTING_NODE = "existing_node"
 CONNECTION_USB = "usb"
 CONNECTION_TCP = "tcp"
 CONNECTION_UDP = "udp"
-CONNECTION_TYPES = [CONNECTION_USB, CONNECTION_TCP, CONNECTION_UDP]
+CONNECTION_TYPES = [
+    CONNECTION_EXISTING_NODE,
+    CONNECTION_USB,
+    CONNECTION_TCP,
+    CONNECTION_UDP,
+]
 
 # The parameters of each connection type are stored with a prefix, so that they
 # are kept when the type is switched.

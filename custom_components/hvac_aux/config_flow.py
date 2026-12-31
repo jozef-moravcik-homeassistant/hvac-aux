@@ -150,10 +150,6 @@ class AuxFlowSteps:
     ) -> ConfigFlowResult:
         """Select the type of the connection."""
         errors = {}
-        types = CONNECTION_TYPES
-        if self._config.get(CONF_CONNECTION_TYPE) == CONNECTION_EXISTING_NODE:
-            # Not offered to new devices
-            types = [CONNECTION_EXISTING_NODE, *CONNECTION_TYPES]
         if user_input is not None:
             self._config.update(user_input)
             connection_type = user_input[CONF_CONNECTION_TYPE]
@@ -173,10 +169,12 @@ class AuxFlowSteps:
                 {
                     vol.Required(
                         CONF_CONNECTION_TYPE,
-                        default=self._config.get(CONF_CONNECTION_TYPE, CONNECTION_TCP),
+                        default=self._config.get(
+                            CONF_CONNECTION_TYPE, CONNECTION_EXISTING_NODE
+                        ),
                     ): SelectSelector(
                         SelectSelectorConfig(
-                            options=types,
+                            options=CONNECTION_TYPES,
                             mode=SelectSelectorMode.LIST,
                             translation_key="modbus_connection_type",
                         )

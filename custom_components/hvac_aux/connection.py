@@ -61,8 +61,9 @@ class ModbusError(Exception):
 def modbus_hubs(hass: HomeAssistant) -> dict[str, Any]:
     """Return the YAML hubs of the core Modbus integration, keyed by name.
 
-    Deprecated, only for devices configured before version 1.1.0: core stops
-    giving access to YAML hubs in Home Assistant 2027.10.
+    A port used by such a hub cannot be opened by async_get_unit as well, so a
+    unit on the same line has to use the hub. Core has no public API for that:
+    get_hub is deprecated, therefore the hub object is used directly.
     """
     if "modbus" not in hass.config.components:
         return {}
@@ -96,7 +97,7 @@ class Connection(ABC):
 
 
 class HubConnection(Connection):
-    """Connection through a YAML hub of core Modbus (deprecated)."""
+    """Connection shared with YAML devices through a hub of core Modbus."""
 
     def __init__(self, hass: HomeAssistant, device_id: int, hub_name: str) -> None:
         """Initialize the connection."""

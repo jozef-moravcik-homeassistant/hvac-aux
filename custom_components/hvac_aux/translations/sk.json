@@ -632,11 +632,5 @@
     "unsupported_connection": {
       "message": "Modbus pripojenie tohto zariadenia používa parameter, ktorý už nie je podporovaný ({parameter}). Otvorte konfiguráciu zariadenia a vyberte iný."
     }
-  },
-  "issues": {
-    "yaml_hub_deprecated": {
-      "title": "{name}: Modbus node z YAML prestane fungovať",
-      "description": "Zariadenie **{name}** je pripojené cez Modbus node (hub) definovaný v YAML. Home Assistant ukončuje prístup integrácií k týmto hubom, preto pripojenie prestane fungovať v Home Assistant 2027.10.\n\nAko to vyriešiť:\n1. Poznačte si parametre pripojenia hubu z YAML konfigurácie.\n2. Ak hub nepoužíva žiadne iné zariadenie, odstráňte ho z YAML a reštartujte Home Assistant.\n3. Otvorte konfiguráciu zariadenia **{name}** v integrácii HVAC AUX a vyberte USB, TCP alebo UDP s rovnakými parametrami."
-    }
   }
 }
