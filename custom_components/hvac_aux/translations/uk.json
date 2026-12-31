@@ -46,7 +46,7 @@
           "port": "Порт (port)",
           "message_wait_millisecond": "Очікування повідомлення в мілісекундах (message_wait_millisecond)",
           "timeout": "Час очікування в секундах (timeout)",
-          "rtu_conversion": "RTU over TCP/UDP (перетворювач у прозорому режимі)"
+          "rtu_conversion": "RTU over TCP (перетворювач у прозорому режимі)"
         },
         "data_description": {
           "rtu_conversion": "Увімкніть лише тоді, коли в перетворювачі вимкнено власне перетворення Modbus TCP → RTU (прозорий режим). Якщо перетворювач сам перетворює Modbus TCP на RTU, залиште вимкненим."
@@ -59,11 +59,7 @@
           "host": "IP-адреса / ім’я хоста (host)",
           "port": "Порт (port)",
           "message_wait_millisecond": "Очікування повідомлення в мілісекундах (message_wait_millisecond)",
-          "timeout": "Час очікування в секундах (timeout)",
-          "rtu_conversion": "RTU over TCP/UDP (перетворювач у прозорому режимі)"
-        },
-        "data_description": {
-          "rtu_conversion": "Увімкніть лише тоді, коли в перетворювачі вимкнено власне перетворення Modbus TCP → RTU (прозорий режим). Якщо перетворювач сам перетворює Modbus TCP на RTU, залиште вимкненим."
+          "timeout": "Час очікування в секундах (timeout)"
         }
       },
       "communication": {
@@ -131,7 +127,7 @@
           "port": "Порт (port)",
           "message_wait_millisecond": "Очікування повідомлення в мілісекундах (message_wait_millisecond)",
           "timeout": "Час очікування в секундах (timeout)",
-          "rtu_conversion": "RTU over TCP/UDP (перетворювач у прозорому режимі)"
+          "rtu_conversion": "RTU over TCP (перетворювач у прозорому режимі)"
         },
         "data_description": {
           "rtu_conversion": "Увімкніть лише тоді, коли в перетворювачі вимкнено власне перетворення Modbus TCP → RTU (прозорий режим). Якщо перетворювач сам перетворює Modbus TCP на RTU, залиште вимкненим."
@@ -144,11 +140,7 @@
           "host": "IP-адреса / ім’я хоста (host)",
           "port": "Порт (port)",
           "message_wait_millisecond": "Очікування повідомлення в мілісекундах (message_wait_millisecond)",
-          "timeout": "Час очікування в секундах (timeout)",
-          "rtu_conversion": "RTU over TCP/UDP (перетворювач у прозорому режимі)"
-        },
-        "data_description": {
-          "rtu_conversion": "Увімкніть лише тоді, коли в перетворювачі вимкнено власне перетворення Modbus TCP → RTU (прозорий режим). Якщо перетворювач сам перетворює Modbus TCP на RTU, залиште вимкненим."
+          "timeout": "Час очікування в секундах (timeout)"
         }
       },
       "communication": {
@@ -636,6 +628,15 @@
     },
     "write_cancelled": {
       "message": "Увімкнення скасовано, оскільки насос тим часом вимкнули."
+    },
+    "unsupported_connection": {
+      "message": "З’єднання Modbus цього пристрою використовує параметр, який більше не підтримується ({parameter}). Відкрийте конфігурацію пристрою та виберіть інший."
+    }
+  },
+  "issues": {
+    "yaml_hub_deprecated": {
+      "title": "{name}: Modbus Node із YAML перестане працювати",
+      "description": "Пристрій **{name}** підключено через Modbus Node (хаб), визначений у YAML. Home Assistant припиняє доступ інтеграцій до цих хабів, тому з’єднання перестане працювати в Home Assistant 2027.10.\n\nЯк це виправити:\n1. Запишіть параметри з’єднання хаба з конфігурації YAML.\n2. Якщо хаб не використовує жоден інший пристрій, видаліть його з YAML і перезапустіть Home Assistant.\n3. Відкрийте конфігурацію пристрою **{name}** в інтеграції HVAC AUX і виберіть USB, TCP або UDP з тими самими параметрами."
     }
   }
 }

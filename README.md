@@ -7,7 +7,7 @@ email: jozef.moravcik@moravcik.eu
 # ♨️ HVAC AUX - AUX Heat Pump Integration for Home Assistant
 ## Local monitoring and control of AUX heat pumps over Modbus
 
-[![Version](https://img.shields.io/badge/version-1.0.2-blue.svg)](https://github.com/jozef-moravcik-homeassistant/hvac-aux/releases)
+[![Version](https://img.shields.io/badge/version-1.1.0-blue.svg)](https://github.com/jozef-moravcik-homeassistant/hvac-aux/releases)
 [![HACS](https://img.shields.io/badge/HACS-Custom-orange.svg)](https://github.com/hacs/integration)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
@@ -30,7 +30,7 @@ On top of the data provided by the unit, the integration calculates the energy d
 - 🎛️ **Control and configuration** – The heat pump can be controlled and fully configured from Home Assistant, with 43 adjustable settings. Every change is verified by reading it back from the device.
 - ⚡ **Energy data** – The integration calculates energy data that AUX devices do not provide over Modbus from the source data of the unit, including the daily COP of heating and cooling.
 - 🩺 **Connection monitoring** – The connection is checked continuously. During an outage, reading is suspended until the device responds again, so the Modbus line is not overloaded and the log is not flooded with errors.
-- 🔌 **Flexible connection** – USB, TCP, UDP, or a Modbus hub already defined in Home Assistant and shared with other devices.
+- 🔌 **Flexible connection** – USB, TCP or UDP. The connection is opened by the Modbus integration of Home Assistant and shared with other integrations that use it in the same way.
 - 🚀 **Planned extension** – This version supports AUX heat pumps. Support for AUX air conditioners is planned for future versions.
 - 🌍 **10 languages** – English, Slovak, Czech, Polish, Ukrainian, German, French, Romanian, Spanish and Italian.
 
@@ -149,20 +149,13 @@ The parameter **Model** offers all supported heat pumps:
 
 | Connection | Description |
 |------------|-------------|
-| **Existing Modbus Node** | A hub of the Home Assistant **Modbus** integration (defined in YAML). Use it when other Modbus devices are connected to the same line. |
 | **USB Port** | USB/RS485 converter connected directly to the Home Assistant host |
 | **TCP Server** | Ethernet/RS485 converter or gateway, over TCP |
-| **UDP Server** | Ethernet/RS485 converter or gateway, over UDP |
+| **UDP Server** | Ethernet/RS485 converter or gateway, over UDP (the gateway must convert Modbus to RTU itself) |
 
----
+Several devices can use the same port or converter: enter the same connection parameters for each of them. Home Assistant opens a single connection and the devices take turns.
 
-**Existing Modbus Node (shared HUB)**
-
-![Configuration: Existing Modbus Node](docs/images/config_modbus_existing_node.png)
-
-| Parameter | Description |
-|-----------|-------------|
-| **Modbus Node** | The `name:` of the hub in your Modbus YAML. The list shows all available hubs. |
+> ⚠️ **Existing Modbus Node** (a hub defined in YAML) is no longer offered to new devices, because Home Assistant is ending access to these hubs in version 2027.10. Devices already configured this way keep working until then, and Home Assistant shows how to change the connection in **Settings → Repairs**.
 
 ---
 
@@ -178,7 +171,7 @@ The parameter **Model** offers all supported heat pumps:
 | **Message Wait in milliseconds** | 100 | Pause between two Modbus messages |
 | **Timeout in seconds** | 1 | How long to wait for the response (decimal values allowed) |
 
-> 💡 A USB port can be opened by only one program at a time. If the same converter is also used by a hub of the Modbus integration, use **Existing Modbus Node** instead of **USB Port**.
+> 💡 A USB port can be opened by only one program at a time. It cannot be shared with a hub defined in the YAML configuration of the Modbus integration.
 
 ---
 
@@ -192,11 +185,11 @@ The parameter **Model** offers all supported heat pumps:
 | **Port** | 502 | Port of the converter or gateway |
 | **Message Wait in milliseconds** | 100 | Pause between two Modbus messages |
 | **Timeout in seconds** | 1 | How long to wait for the response (decimal values allowed) |
-| **RTU over TCP/UDP** | OFF | See below |
+| **RTU over TCP** | OFF | Only for TCP, see below |
 
-The setting **RTU over TCP/UDP** must be the *opposite* of the conversion setting of the gateway:
+The setting **RTU over TCP** must be the *opposite* of the conversion setting of the gateway:
 
-| Gateway "Modbus TCP ⇄ RTU conversion" | Integration "RTU over TCP/UDP" | Result |
+| Gateway "Modbus TCP ⇄ RTU conversion" | Integration "RTU over TCP" | Result |
 |---|---|---|
 | ON (gateway converts) | **OFF** | ✅ works |
 | OFF (transparent mode) | **ON** | ✅ works |
@@ -391,8 +384,8 @@ When the heat pump stops responding (e.g. during a power outage):
 
 | Problem | Solution |
 |---------|----------|
-| **Communication status is Offline** | Check the wiring (A/B), the Modbus Device ID and the parameters of the line. With an Ethernet converter, check the setting *RTU over TCP/UDP*. |
-| **"No Modbus nodes found"** | No hub is defined in the Modbus integration. Define one in YAML or choose another type of connection. |
+| **Communication status is Offline** | Check the wiring (A/B), the Modbus Device ID and the parameters of the line. With an Ethernet converter, check the setting *RTU over TCP*. |
+| **"The device is already in use" / setup is retried** | Another device uses the same port or converter with different connection parameters. Set the same ones for both. |
 | **"No free serial ports found"** | The USB converter is not connected, or Home Assistant does not see it. |
 | **A setting cannot be changed** | The heat pump did not confirm the new value. Try again, or raise *Number of write attempts*. |
 | **"The previous change is still being written to the unit"** | The same or a dependent setting is just being written. Wait a few seconds until the write is finished. |

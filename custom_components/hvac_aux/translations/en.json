@@ -46,7 +46,7 @@
           "port": "Port (port)",
           "message_wait_millisecond": "Message Wait in milliseconds (message_wait_millisecond)",
           "timeout": "Timeout in seconds (timeout)",
-          "rtu_conversion": "RTU over TCP/UDP (converter in transparent mode)"
+          "rtu_conversion": "RTU over TCP (converter in transparent mode)"
         },
         "data_description": {
           "rtu_conversion": "Enable only if the converter has its own Modbus TCP → RTU conversion turned OFF (transparent mode). If the converter converts Modbus TCP to RTU itself, leave this disabled."
@@ -59,11 +59,7 @@
           "host": "IP Address / Hostname (host)",
           "port": "Port (port)",
           "message_wait_millisecond": "Message Wait in milliseconds (message_wait_millisecond)",
-          "timeout": "Timeout in seconds (timeout)",
-          "rtu_conversion": "RTU over TCP/UDP (converter in transparent mode)"
-        },
-        "data_description": {
-          "rtu_conversion": "Enable only if the converter has its own Modbus TCP → RTU conversion turned OFF (transparent mode). If the converter converts Modbus TCP to RTU itself, leave this disabled."
+          "timeout": "Timeout in seconds (timeout)"
         }
       },
       "communication": {
@@ -131,7 +127,7 @@
           "port": "Port (port)",
           "message_wait_millisecond": "Message Wait in milliseconds (message_wait_millisecond)",
           "timeout": "Timeout in seconds (timeout)",
-          "rtu_conversion": "RTU over TCP/UDP (converter in transparent mode)"
+          "rtu_conversion": "RTU over TCP (converter in transparent mode)"
         },
         "data_description": {
           "rtu_conversion": "Enable only if the converter has its own Modbus TCP → RTU conversion turned OFF (transparent mode). If the converter converts Modbus TCP to RTU itself, leave this disabled."
@@ -144,11 +140,7 @@
           "host": "IP Address / Hostname (host)",
           "port": "Port (port)",
           "message_wait_millisecond": "Message Wait in milliseconds (message_wait_millisecond)",
-          "timeout": "Timeout in seconds (timeout)",
-          "rtu_conversion": "RTU over TCP/UDP (converter in transparent mode)"
-        },
-        "data_description": {
-          "rtu_conversion": "Enable only if the converter has its own Modbus TCP → RTU conversion turned OFF (transparent mode). If the converter converts Modbus TCP to RTU itself, leave this disabled."
+          "timeout": "Timeout in seconds (timeout)"
         }
       },
       "communication": {
@@ -636,6 +628,15 @@
     },
     "write_cancelled": {
       "message": "Switching on was cancelled because the unit was switched off."
+    },
+    "unsupported_connection": {
+      "message": "The Modbus connection of this device uses a parameter that is no longer supported ({parameter}). Open the configuration of the device and select another one."
+    }
+  },
+  "issues": {
+    "yaml_hub_deprecated": {
+      "title": "{name}: the Modbus node from YAML will stop working",
+      "description": "The device **{name}** is connected through a Modbus node (hub) defined in YAML. Home Assistant is ending access to these hubs for integrations, so the connection stops working in Home Assistant 2027.10.\n\nTo fix this:\n1. Note the connection parameters of the hub in your YAML configuration.\n2. If no other device uses the hub, remove it from YAML and restart Home Assistant.\n3. Open the configuration of **{name}** in the HVAC AUX integration and select USB, TCP or UDP with the same parameters."
     }
   }
 }

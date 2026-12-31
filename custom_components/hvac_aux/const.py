@@ -26,16 +26,11 @@ CONF_MODEL = "model"
 
 # Modbus connection (the same options as Modbus Node in Heating Coil Controller)
 CONF_CONNECTION_TYPE = "modbus_connection_type"
-CONNECTION_EXISTING_NODE = "existing_node"
+CONNECTION_EXISTING_NODE = "existing_node"  # deprecated, see modbus_hubs()
 CONNECTION_USB = "usb"
 CONNECTION_TCP = "tcp"
 CONNECTION_UDP = "udp"
-CONNECTION_TYPES = [
-    CONNECTION_EXISTING_NODE,
-    CONNECTION_USB,
-    CONNECTION_TCP,
-    CONNECTION_UDP,
-]
+CONNECTION_TYPES = [CONNECTION_USB, CONNECTION_TCP, CONNECTION_UDP]
 
 # The parameters of each connection type are stored with a prefix, so that they
 # are kept when the type is switched.
@@ -76,13 +71,12 @@ BAUDRATES = [
     300, 600, 1200, 2400, 4800, 9600, 14400, 19200, 38400, 56000, 57600, 115200,
     128000, 230400, 256000,
 ]
-BYTESIZES = [5, 6, 7, 8]
+BYTESIZES = ["7", "8"]
 STOPBITS = [1, 2]
 PARITIES = [
     {"value": "N", "label": "N – None"},
     {"value": "E", "label": "E – Even"},
     {"value": "O", "label": "O – Odd"},
-    {"value": "M", "label": "M – Mark"},
 ]
 
 # Communication settings

@@ -11,10 +11,21 @@ import logging
 
 from homeassistant.const import Platform
 from homeassistant.core import HomeAssistant, callback
-from homeassistant.helpers import entity_registry as er
+from homeassistant.exceptions import (
+    ConfigEntryError,
+    ConfigEntryNotReady,
+    HomeAssistantError,
+)
+from homeassistant.helpers import entity_registry as er, issue_registry as ir
 
 from .connection import create_connection
-from .const import CONF_MODEL, DOMAIN, KEY_COMMUNICATION_STATUS
+from .const import (
+    CONF_CONNECTION_TYPE,
+    CONF_MODEL,
+    CONNECTION_EXISTING_NODE,
+    DOMAIN,
+    KEY_COMMUNICATION_STATUS,
+)
 from .coordinator import AuxConfigEntry, AuxCoordinator
 from .profiles import PROFILES, DeviceProfile
 from .setpoints import setpoint_store
@@ -110,13 +121,46 @@ async def async_migrate_entry(hass: HomeAssistant, entry: AuxConfigEntry) -> boo
     return True
 
 
+def _yaml_hub_issue_id(entry: AuxConfigEntry) -> str:
+    return f"yaml_hub_deprecated_{entry.entry_id}"
+
+
+def _update_yaml_hub_issue(
+    hass: HomeAssistant, entry: AuxConfigEntry, connection_type: str
+) -> None:
+    """Tell the user of a YAML hub to select another type of connection."""
+    if connection_type != CONNECTION_EXISTING_NODE:
+        ir.async_delete_issue(hass, DOMAIN, _yaml_hub_issue_id(entry))
+        return
+    ir.async_create_issue(
+        hass,
+        DOMAIN,
+        _yaml_hub_issue_id(entry),
+        breaks_in_ha_version="2027.10.0",
+        is_fixable=False,
+        severity=ir.IssueSeverity.WARNING,
+        translation_key="yaml_hub_deprecated",
+        translation_placeholders={"name": entry.title},
+    )
+
+
 async def async_setup_entry(hass: HomeAssistant, entry: AuxConfigEntry) -> bool:
     """Set up one AUX unit."""
     config = {**entry.data, **entry.options}
     profile = PROFILES[config[CONF_MODEL]]
-    coordinator = AuxCoordinator(
-        hass, entry, config, profile, create_connection(hass, config)
-    )
+    _update_yaml_hub_issue(hass, entry, config[CONF_CONNECTION_TYPE])
+    try:
+        connection = create_connection(hass, entry, config)
+    except ValueError as err:
+        raise ConfigEntryError(
+            translation_domain=DOMAIN,
+            translation_key="unsupported_connection",
+            translation_placeholders={"parameter": str(err)},
+        ) from err
+    except HomeAssistantError as err:
+        # Used by another device with different parameters
+        raise ConfigEntryNotReady(str(err)) from err
+    coordinator = AuxCoordinator(hass, entry, config, profile, connection)
     try:
         if coordinator.setpoints is not None:
             await coordinator.setpoints.async_load()
@@ -145,7 +189,8 @@ async def async_unload_entry(hass: HomeAssistant, entry: AuxConfigEntry) -> bool
 
 
 async def async_remove_entry(hass: HomeAssistant, entry: AuxConfigEntry) -> None:
-    """Delete the stored target temperatures of a removed unit."""
+    """Delete what was stored for a removed unit."""
+    ir.async_delete_issue(hass, DOMAIN, _yaml_hub_issue_id(entry))
     await setpoint_store(hass, entry.entry_id).async_remove()
 
 

@@ -6,6 +6,21 @@ email: jozef.moravcik@moravcik.eu
 
 # Changelog
 
+## 1.1.0
+
+### Changed
+
+- USB, TCP and UDP connections are opened by the Modbus integration of Home Assistant (`async_get_unit`), which shares one connection between all integrations that use the same port or converter. Configured devices keep their settings.
+- The integration does not need its own Modbus library any more.
+
+### Deprecated
+
+- **Existing Modbus Node** (a hub defined in YAML) is no longer offered to new devices, because Home Assistant is ending access to these hubs in version 2027.10. Devices already configured this way keep working until then, and a repair issue explains how to change the connection.
+
+### Removed
+
+- RTU over UDP, 5 and 6 data bits and parity *Mark*, which the Modbus integration of Home Assistant does not support. A device with such a setting has to be reconfigured.
+
 ## 1.0.2
 
 ### Fixed

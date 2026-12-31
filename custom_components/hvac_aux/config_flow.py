@@ -150,6 +150,10 @@ class AuxFlowSteps:
     ) -> ConfigFlowResult:
         """Select the type of the connection."""
         errors = {}
+        types = CONNECTION_TYPES
+        if self._config.get(CONF_CONNECTION_TYPE) == CONNECTION_EXISTING_NODE:
+            # Not offered to new devices
+            types = [CONNECTION_EXISTING_NODE, *CONNECTION_TYPES]
         if user_input is not None:
             self._config.update(user_input)
             connection_type = user_input[CONF_CONNECTION_TYPE]
@@ -169,12 +173,10 @@ class AuxFlowSteps:
                 {
                     vol.Required(
                         CONF_CONNECTION_TYPE,
-                        default=self._config.get(
-                            CONF_CONNECTION_TYPE, CONNECTION_EXISTING_NODE
-                        ),
+                        default=self._config.get(CONF_CONNECTION_TYPE, CONNECTION_TCP),
                     ): SelectSelector(
                         SelectSelectorConfig(
-                            options=CONNECTION_TYPES,
+                            options=types,
                             mode=SelectSelectorMode.LIST,
                             translation_key="modbus_connection_type",
                         )
@@ -271,7 +273,6 @@ class AuxFlowSteps:
             CONF_PORT: (DEFAULT_TCP_PORT, _number(1, 65535)),
             CONF_MESSAGE_WAIT: (DEFAULT_MESSAGE_WAIT, _number(0, 10000)),
             CONF_TIMEOUT: (DEFAULT_TIMEOUT, _number(0.1, 300, 0.1)),
-            CONF_RTU_CONVERSION: (DEFAULT_RTU_CONVERSION, BooleanSelector()),
         }
 
     async def async_step_modbus_tcp(
@@ -279,13 +280,21 @@ class AuxFlowSteps:
     ) -> ConfigFlowResult:
         """Set the parameters of a TCP connection."""
         return await self._connection_step(
-            CONNECTION_TCP, self._network_fields(), user_input
+            CONNECTION_TCP,
+            {
+                **self._network_fields(),
+                CONF_RTU_CONVERSION: (DEFAULT_RTU_CONVERSION, BooleanSelector()),
+            },
+            user_input,
         )
 
     async def async_step_modbus_udp(
         self, user_input: dict[str, Any] | None = None
     ) -> ConfigFlowResult:
         """Set the parameters of a UDP connection."""
+        if user_input is not None:
+            # RTU over UDP was possible before version 1.1.0
+            self._config.pop(PREFIXES[CONNECTION_UDP] + CONF_RTU_CONVERSION, None)
         return await self._connection_step(
             CONNECTION_UDP, self._network_fields(), user_input
         )

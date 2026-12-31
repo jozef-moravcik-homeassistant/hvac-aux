@@ -46,7 +46,7 @@
           "port": "Port (port)",
           "message_wait_millisecond": "Čakanie správy v milisekundách (message_wait_millisecond)",
           "timeout": "Timeout v sekundách (timeout)",
-          "rtu_conversion": "RTU over TCP/UDP (prevodník v transparentnom režime)"
+          "rtu_conversion": "RTU over TCP (prevodník v transparentnom režime)"
         },
         "data_description": {
           "rtu_conversion": "Zapnite iba vtedy, ak má prevodník vypnutú vlastnú konverziu Modbus TCP → RTU (transparentný režim). Ak prevodník konvertuje Modbus TCP na RTU sám, nechajte vypnuté."
@@ -59,11 +59,7 @@
           "host": "IP adresa / Hostname (host)",
           "port": "Port (port)",
           "message_wait_millisecond": "Čakanie správy v milisekundách (message_wait_millisecond)",
-          "timeout": "Timeout v sekundách (timeout)",
-          "rtu_conversion": "RTU over TCP/UDP (prevodník v transparentnom režime)"
-        },
-        "data_description": {
-          "rtu_conversion": "Zapnite iba vtedy, ak má prevodník vypnutú vlastnú konverziu Modbus TCP → RTU (transparentný režim). Ak prevodník konvertuje Modbus TCP na RTU sám, nechajte vypnuté."
+          "timeout": "Timeout v sekundách (timeout)"
         }
       },
       "communication": {
@@ -131,7 +127,7 @@
           "port": "Port (port)",
           "message_wait_millisecond": "Čakanie správy v milisekundách (message_wait_millisecond)",
           "timeout": "Timeout v sekundách (timeout)",
-          "rtu_conversion": "RTU over TCP/UDP (prevodník v transparentnom režime)"
+          "rtu_conversion": "RTU over TCP (prevodník v transparentnom režime)"
         },
         "data_description": {
           "rtu_conversion": "Zapnite iba vtedy, ak má prevodník vypnutú vlastnú konverziu Modbus TCP → RTU (transparentný režim). Ak prevodník konvertuje Modbus TCP na RTU sám, nechajte vypnuté."
@@ -144,11 +140,7 @@
           "host": "IP adresa / Hostname (host)",
           "port": "Port (port)",
           "message_wait_millisecond": "Čakanie správy v milisekundách (message_wait_millisecond)",
-          "timeout": "Timeout v sekundách (timeout)",
-          "rtu_conversion": "RTU over TCP/UDP (prevodník v transparentnom režime)"
-        },
-        "data_description": {
-          "rtu_conversion": "Zapnite iba vtedy, ak má prevodník vypnutú vlastnú konverziu Modbus TCP → RTU (transparentný režim). Ak prevodník konvertuje Modbus TCP na RTU sám, nechajte vypnuté."
+          "timeout": "Timeout v sekundách (timeout)"
         }
       },
       "communication": {
@@ -636,6 +628,15 @@
     },
     "write_cancelled": {
       "message": "Zapínanie bolo zrušené, lebo čerpadlo bolo medzitým vypnuté."
+    },
+    "unsupported_connection": {
+      "message": "Modbus pripojenie tohto zariadenia používa parameter, ktorý už nie je podporovaný ({parameter}). Otvorte konfiguráciu zariadenia a vyberte iný."
+    }
+  },
+  "issues": {
+    "yaml_hub_deprecated": {
+      "title": "{name}: Modbus node z YAML prestane fungovať",
+      "description": "Zariadenie **{name}** je pripojené cez Modbus node (hub) definovaný v YAML. Home Assistant ukončuje prístup integrácií k týmto hubom, preto pripojenie prestane fungovať v Home Assistant 2027.10.\n\nAko to vyriešiť:\n1. Poznačte si parametre pripojenia hubu z YAML konfigurácie.\n2. Ak hub nepoužíva žiadne iné zariadenie, odstráňte ho z YAML a reštartujte Home Assistant.\n3. Otvorte konfiguráciu zariadenia **{name}** v integrácii HVAC AUX a vyberte USB, TCP alebo UDP s rovnakými parametrami."
     }
   }
 }
